@@ -1,103 +1,68 @@
-# llama.cpp
+# voxnexus-mt.cpp
 
-![llama.cpp](https://raw.githubusercontent.com/ggml-org/llama-brand/refs/heads/master/logo/svg/cover/llama-cpp/cover-llama-cpp-dark.svg)
+On-device machine translation with the VoxNexus translation model `voxnexus-mt`, in C/C++, based on [llama.cpp](https://github.com/ggml-org/llama.cpp).
 
-<div align="center">
+- **Model**: `voxnexus-mt` 0.6B, an encoder-decoder model of the T5Gemma 2 architecture (12 encoder and 6 decoder layers, 33 languages, Q4_0 quantization-aware trained, 378 MB). The GGUF files will be published on Hugging Face.
+- **Library**: `libvoxnexus-mt`, a small C API (load once, translate, stream, cancel), see [tools/voxnexus-mt/voxnexus-mt.h](tools/voxnexus-mt/voxnexus-mt.h).
+- **Tools**: `voxnexus-mt-cli` (translate text, files or stdin), `voxnexus-mt-bench` (latency and memory benchmark), `voxnexus-mt-simple` (minimal C example).
+- **Platforms**: Linux x86-64 and Android arm64-v8a are tested; one Android build selects the CPU code for the phone (NEON, dotprod, i8mm, SVE) at run time. GPU backends of llama.cpp (CUDA tested) can be used with `--n-gpu-layers -1`.
+- **Converter**: `convert_hf_to_gguf.py` converts `T5Gemma2ForConditionalGeneration` checkpoints to GGUF.
 
-<b>LLM inference in C/C++</b>
-
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Release](https://img.shields.io/github/v/release/ggml-org/llama.cpp?color=brightgreen)](https://github.com/ggml-org/llama.cpp/releases?q=tag:v1)
-[![Nightly](https://img.shields.io/github/v/release/ggml-org/llama.cpp?label=nightly&filter=b*&color=orange)](https://github.com/ggml-org/llama.cpp/releases?q=b)
-[![Server](https://img.shields.io/github/actions/workflow/status/ggml-org/llama.cpp/server.yml?label=Server)](https://github.com/ggml-org/llama.cpp/actions/workflows/server.yml)
-[![Docker](https://img.shields.io/github/actions/workflow/status/ggml-org/llama.cpp/docker.yml?label=Docker)](https://github.com/ggml-org/llama.cpp/actions/workflows/docker.yml)
-[![Winget](https://img.shields.io/github/actions/workflow/status/ggml-org/llama.cpp/winget.yml?label=Winget)](https://github.com/ggml-org/llama.cpp/actions/workflows/winget.yml)
-
-[v1.0.0](https://huggingface.co/blog/ggml-org/llama-cpp-v1) / [ggml](https://github.com/ggml-org/ggml) / [ops](https://github.com/ggml-org/llama.cpp/blob/master/docs/ops.md) / [maintainer PRs](https://github.com/ggml-org/llama.cpp/pulls?q=is%3Apr%20is%3Aopen%20draft%3AFalse%20(author%3Asanmai%20OR%20author%3Argerganov%20OR%20author%3AKitaitiMakoto%20OR%20author%3Adanbev%20OR%20author%3Aaldehir%20OR%20author%3Amax-krasnyansky%20OR%20author%3ACISC%20OR%20author%3Aggerganov%20OR%20author%3Aam17an%20OR%20author%3Ajhen0409%20OR%20author%3Abartowski1182%20OR%20author%3Anikwen%20OR%20author%3Ahipudding%20OR%20author%3Aravi9%20OR%20author%3AServeurpersoCom%20OR%20author%3Athelittlefireman%20OR%20author%3Apwilkin%20OR%20author%3Areeselevine%20OR%20author%3Angxson%20OR%20author%3Ajeffbolznv%20OR%20author%3Amarty1885%20OR%20author%3A0cc4m%20OR%20author%3ATitaniumtown%20OR%20author%3Aangt%20OR%20author%3AIMbackK%20OR%20author%3Aarthw%20OR%20author%3AJohannesGaessler%20OR%20author%3AORippler%20OR%20author%3Aruixiang63%20OR%20author%3Axctan%20OR%20author%3AmasterFoad%20OR%20author%3Aallozaur%20OR%20author%3AAndreas-Krebbel%20OR%20author%3Ayomaytk%20OR%20author%3Aaendk%20OR%20author%3Awine99%20OR%20author%3Agaugarg-nv%20OR%20author%3Ataronaeo%20OR%20author%3Aforforever73%20OR%20author%3Achaxu01%20OR%20author%3Alhez%20OR%20author%3AAlekseiNikiforovIBM%20OR%20author%3Anetrunnereve%20OR%20author%3Afairydreaming%20OR%20author%3Aynankani)%20sort%3Aupdated-desc) / [dev stats](https://github.com/ggml-org/llama.cpp-dev) / [lib llama API](https://github.com/ggml-org/llama.cpp/issues/9289) / [llama-server REST API](https://github.com/ggml-org/llama.cpp/issues/9291)
-
-</div>
-
-## Description
-
-The main goal of `llama.cpp` is to enable LLM (and MLLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware - locally and in the cloud.
-
-The `llama.cpp` project is built on top of the [ggml](https://github.com/ggml-org/ggml) library.
+Status: version 0.1.0, not released yet.
 
 ## Quick start
 
-A few options to get `llama.cpp` installed on your machine:
+```sh
+git clone <this repository> voxnexus-mt.cpp
+cd voxnexus-mt.cpp
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j --target voxnexus-mt-cli
 
-```bash
-# curl
-curl -LsSf https://llama.app/install.sh | sh
-
-# powershell
-irm https://llama.app/install.ps1 | iex
+./build/bin/voxnexus-mt-cli --model ./voxnexus-mt-0.6b-Q4_0.gguf --source zh --target en --text "请问最近的地铁站在哪里？"
+# Where is the nearest subway station?
 ```
 
-- Visit https://llama.app and follow the instructions
-- Run with Docker - see our [Docker documentation](docs/docker.md)
-- Download pre-built binaries from the [releases page](https://github.com/ggml-org/llama.cpp/releases)
-- Build from source by cloning this repository - check out [our build guide](docs/build.md)
-
-Once installed:
+To convert a Hugging Face checkpoint instead of downloading a GGUF:
 
 ```sh
-# Download and run a model directly from Hugging Face
-llama cli -hf ggml-org/Qwen3.5-0.8B-GGUF
-
-# Launch OpenAI-compatible API server
-llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF
+pip install -r requirements/requirements-convert_hf_to_gguf.txt
+python convert_hf_to_gguf.py ./voxnexus-mt-hf --outtype f32 --outfile voxnexus-mt-0.6b-F32.gguf
+cmake --build build -j --target llama-quantize
+./build/bin/llama-quantize --pure voxnexus-mt-0.6b-F32.gguf voxnexus-mt-0.6b-Q4_0.gguf Q4_0
 ```
 
-<table align="center">
-    <tr>
-        <td align="center" width=50%>
-            <img width="1310" height="888" alt="VLM session with `llama cli`" src="https://github.com/user-attachments/assets/88726b48-1713-48aa-a525-95a02e78afc4" />
-            <i>VLM session with <b>llama cli</b></i>
-        </td>
-        <td align="center">
-            <img width="1392" height="958" alt="Llama Chat, the built-in chat app, against `llama serve` running Qwen 3.6" src="https://github.com/user-attachments/assets/b402f972-2e32-4def-8771-8d849f08cf2e" />
-            <i>Llama Chat, the built-in chat app, against <b>llama serve</b></i>
-        </td>
-    </tr>
-<table>
+The C API, the languages, the Android build, the error codes and the benchmark are documented in [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md).
 
-## Documentation
+## Performance
 
-#### Tools
+One thread on one big core of each phone, Q4_0, 6 requests (English <-> Chinese, short, medium and long), medians of 6 rounds after 2 warm-up calls per request (5 rounds on the A05s):
 
-- [cli](tools/cli/README.md)
-- [completion](tools/completion/README.md)
-- [server](tools/server/README.md)
-- [Text-to-speech (TTS) models](docs/multimodal/tts.md)
-- [GBNF grammars](grammars/README.md)
+| phone | decode | 6 requests | peak PSS |
+| --- | --- | --- | --- |
+| Galaxy S25 Ultra (Snapdragon 8 Elite) | 175 tok/s | 3208 ms | 520 MiB |
+| Pixel 10 (Tensor G5) | 131 tok/s | 4207 ms | 507 MiB |
+| Galaxy A34 (Dimensity 1080) | 62 tok/s | 9806 ms | 563 MiB |
+| Galaxy A05s (Snapdragon 680) | 12.4 tok/s | 64691 ms | 431 MiB |
 
-#### Development
+Desktop and GPU numbers, the setup and the effect of each optimization are in [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md#performance).
 
-- [How to build](docs/build.md)
-- [Running on Docker](docs/docker.md)
-- [Build on Android](docs/android.md)
-- [Multi-GPU usage](docs/multi-gpu.md)
-- [Performance troubleshooting](docs/development/token_generation_performance_tips.md)
-- [GGML tips & tricks](https://github.com/ggml-org/llama.cpp/wiki/GGML-Tips-&-Tricks)
-- [XCFramework](docs/xcframework.md)
-- [Completions](docs/completions.md)
-- [Models](docs/models.md)
-- [Release process](docs/release.md)
+## Relationship to llama.cpp
 
-## Contributing
+This repository is a downstream version of [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp), based on upstream commit `af5c583` (b12670 + 9 commits). It is not affiliated with or endorsed by the llama.cpp project. It adds:
 
-- Contributors can open PRs
-- Collaborators will be invited based on contributions
-- Maintainers can push to branches in the `llama.cpp` repo and merge PRs into the `master` branch
-- Any help with managing issues, PRs and projects is very appreciated!
-- Read the [CONTRIBUTING.md](CONTRIBUTING.md) for more information
+- the T5Gemma 2 architecture: `src/models/t5gemma2.cpp`, the GGUF names in `src/llama-arch.*` and `gguf-py`, the converter in `conversion/t5gemma2.py`
+- encoder-decoder support in `src/llama-context.cpp` and `src/llama-graph.cpp`: the encoder output keys/values are computed once per request and the decoder graph is reused between steps
+- CPU and loading changes: a padded copy of the output matrix for the tiled CPU kernels, file pages of repacked weights released during loading, AMX Q4_0 prefetching and conversion threads, the per-row flash attention kernel in SVE builds
+- the `voxnexus-mt` library and tools in `tools/voxnexus-mt/`
 
-## Acknowledgements
+Everything else is llama.cpp as of that commit and works as documented upstream (see the [upstream README](https://github.com/ggml-org/llama.cpp/blob/af5c58347fdbc2cd19e65b278e81c8f528f8a175/README.md) and [docs/](docs/)). How upstream releases are merged is described in [docs/upstream-sync.md](docs/upstream-sync.md). Problems that also occur with upstream llama.cpp should be reported there.
 
-- [yhirose/cpp-httplib](https://github.com/yhirose/cpp-httplib) - Single-header HTTP server, used by `llama-server` - MIT license
-- [nothings/stb](https://github.com/nothings/stb) - Single-header image format decoder, used by multimodal subsystem - Public domain
-- [nlohmann/json](https://github.com/nlohmann/json) - Single-header JSON library, used by various tools/examples - MIT License
-- [mackron/miniaudio](https://github.com/mackron/miniaudio) - Single-header audio format decoder, used by multimodal subsystem - Public domain
-- [sheredom/subprocess.h](https://github.com/sheredom/subprocess.h) - Single-header process launching solution for C and C++ - Public domain
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## License
+
+The code is MIT licensed (see [LICENSE](LICENSE)), like llama.cpp.
+
+The model weights are not part of this repository and not covered by this license. `voxnexus-mt` is derived from Google's T5Gemma 2 weights and is distributed under the Gemma Terms of Use: Gemma is provided under and subject to the Gemma Terms of Use found at https://ai.google.dev/gemma/terms.

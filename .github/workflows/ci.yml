@@ -1,0 +1,155 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  push:
+    # all branches; tags run release.yml
+    branches:
+      - '**'
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  GGML_NLOOP: 3
+  GGML_N_THREADS: 1
+  GGML_SCHED_DEBUG_REALLOC: 1
+  LLAMA_ARG_LOG_COLORS: 1
+  LLAMA_ARG_LOG_PREFIX: 1
+  LLAMA_ARG_LOG_TIMESTAMPS: 1
+
+jobs:
+  ubuntu-cpu:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone
+        uses: actions/checkout@v6
+
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential libssl-dev
+
+      - name: Build
+        run: |
+          cmake -B build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DGGML_NATIVE=OFF \
+            -DLLAMA_FATAL_WARNINGS=ON
+          cmake --build build --config Release -j $(nproc)
+
+      - name: Test
+        run: |
+          ctest --test-dir build -L main --output-on-failure --timeout 900
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Convert a tiny random T5Gemma 2 model and run it
+        run: |
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu torch numpy safetensors tokenizers sentencepiece transformers pyyaml
+          python tools/voxnexus-mt/tests/make-tiny-model.py tiny-hf
+          python convert_hf_to_gguf.py tiny-hf --outtype f32 --outfile tiny-f32.gguf
+          ./build/bin/llama-quantize --pure tiny-f32.gguf tiny-q4_0.gguf Q4_0
+          ./build/bin/voxnexus-mt-cli -m tiny-q4_0.gguf --list-languages
+          # random weights: only checks that the converted file loads and runs, and that runs are deterministic
+          a=$(./build/bin/voxnexus-mt-cli -m tiny-q4_0.gguf -s en -t zh --text "the cat sat on the mat." --max-output-tokens 16)
+          b=$(./build/bin/voxnexus-mt-cli -m tiny-q4_0.gguf -s en -t zh --text "the cat sat on the mat." --max-output-tokens 16)
+          test "$a" = "$b"
+
+  macos-arm64:
+    runs-on: macos-latest
+
+    steps:
+      - name: Clone
+        uses: actions/checkout@v6
+
+      - name: Build
+        run: |
+          cmake -B build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_BUILD_RPATH="@loader_path" \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=13.3 \
+            -DLLAMA_FATAL_WARNINGS=ON \
+            -DLLAMA_OPENSSL=OFF \
+            -DGGML_METAL_EMBED_LIBRARY=OFF \
+            -DGGML_METAL_SHADER_DEBUG=ON
+          cmake --build build --config Release -j $(sysctl -n hw.logicalcpu)
+
+      - name: Test
+        run: |
+          # the Metal paravirtual device of the hosted runners is not supported by these tests
+          # ref: https://github.com/ggml-org/llama.cpp/pull/19802#issuecomment-4013704023
+          ctest --test-dir build -L main -E "test-llama-context|test-speculative-rejection-sampling" --output-on-failure --timeout 900
+
+  windows-msvc:
+    runs-on: windows-latest
+
+    steps:
+      - name: Clone
+        uses: actions/checkout@v6
+
+      - name: Build
+        run: |
+          cmake -S . -B build `
+            -DGGML_NATIVE=OFF `
+            -DBUILD_SHARED_LIBS=OFF `
+            -DLLAMA_OPENSSL=OFF
+          cmake --build build --config Release -j ${env:NUMBER_OF_PROCESSORS}
+
+      - name: Test
+        run: |
+          ctest --test-dir build -L main -C Release --output-on-failure --timeout 900
+
+  android-arm64:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone
+        uses: actions/checkout@v6
+
+      - name: Build
+        run: |
+          # use the newest NDK that is installed on the runner image
+          export ANDROID_NDK="${ANDROID_NDK_LATEST_HOME:?no NDK on the runner}"
+          grep Pkg.Revision "$ANDROID_NDK/source.properties"
+          cmake -B build \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-28 \
+            -DANDROID_STL=c++_shared \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DLLAMA_FATAL_WARNINGS=ON \
+            -DGGML_BACKEND_DL=ON \
+            -DGGML_NATIVE=OFF \
+            -DGGML_CPU_ALL_VARIANTS=ON \
+            -DGGML_OPENMP=OFF \
+            -DGGML_LLAMAFILE=OFF \
+            -DLLAMA_OPENSSL=OFF
+          cmake --build build --config Release -j $(nproc)
+
+  python:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: flake8
+        run: |
+          # flake8-no-print 0.1.1 pins flake8 4.0.1, which does not run on Python 3.12+
+          pip install flake8==4.0.1 flake8-no-print==0.1.1
+          flake8 convert_hf_to_gguf.py conversion gguf-py

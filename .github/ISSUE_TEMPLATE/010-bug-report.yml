@@ -1,0 +1,66 @@
+name: Bug report
+description: Something in voxnexus-mt (library, CLI, converter or T5Gemma2 support) does not work as expected.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Thanks for the report. Please fill in the real commands and output from your system.
+        If the problem also happens with an unmodified upstream llama.cpp build, please report it to llama.cpp instead (see the link on the previous page).
+        Do not report security vulnerabilities here, see SECURITY.md.
+  - type: textarea
+    id: version
+    attributes:
+      label: Version or commit
+      description: Release tag, or the output of `git rev-parse --short HEAD` if you built from source.
+      placeholder: v0.1.0 or 1a2b3c4d
+    validations:
+      required: true
+  - type: textarea
+    id: platform
+    attributes:
+      label: OS and device
+      description: Operating system and version, CPU or SoC, RAM. For Android also the device model and API level.
+      placeholder: Android 14 (API 34), Pixel 8, Tensor G3, 8 GB RAM
+    validations:
+      required: true
+  - type: textarea
+    id: build
+    attributes:
+      label: Build flags
+      description: The CMake command line you used, or the name of the release package you downloaded.
+      placeholder: cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: model
+    attributes:
+      label: Model file
+      description: GGUF file name, quantization type and where it came from (download link, or the converter and `llama-quantize` commands you ran).
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command, or the API calls with their parameters if you use the library.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Full output including stderr. Add `--verbose` if the tool supports it. For long logs, attach a file.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Expected behavior and other details
+      description: What you expected to happen, steps to reproduce, and whether an earlier version worked.
+    validations:
+      required: false
