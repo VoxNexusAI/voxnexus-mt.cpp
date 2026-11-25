@@ -551,6 +551,49 @@ llama_context::llama_context(
         memory.reset(model.create_memory(params_mem, cparams));
     }
 
+    // per-layer keys/values of the encoder output, placed like the KV cache of the layer
+    // env: LLAMA_CROSS_KV_DISABLE=1 computes them from the encoder output at every decoder step instead
+    const char * env_cross_kv_disable = getenv("LLAMA_CROSS_KV_DISABLE");
+    const bool cross_kv_disable = env_cross_kv_disable != nullptr && atoi(env_cross_kv_disable) != 0;
+    if (!hparams.vocab_only && hparams.dec_cross_kv && !model.no_alloc() && !cross_kv_disable) {
+        std::map<ggml_backend_buffer_type_t, ggml_context_ptr> ctx_map;
+
+        for (uint32_t il = 0; il < hparams.dec_n_layer; ++il) {
+            ggml_backend_buffer_type_t buft = cparams.offload_kqv ?
+                ggml_backend_dev_buffer_type(model.dev_layer(il)) : ggml_backend_cpu_buffer_type();
+
+            auto & ctx = ctx_map[buft];
+            if (!ctx) {
+                ggml_init_params ip = {
+                    /*.mem_size   =*/ 2*hparams.dec_n_layer*ggml_tensor_overhead(),
+                    /*.mem_buffer =*/ nullptr,
+                    /*.no_alloc   =*/ true,
+                };
+                ctx.reset(ggml_init(ip));
+            }
+
+            // F16 whatever the KV cache type, the attention applies the transforms of a quantized cache (see build_attn_merged)
+            cross.k.push_back(ggml_new_tensor_2d(ctx.get(), GGML_TYPE_F16, hparams.n_embd_k_gqa(il), cparams.n_ubatch));
+            cross.v.push_back(ggml_new_tensor_2d(ctx.get(), GGML_TYPE_F16, hparams.n_embd_v_gqa(il), cparams.n_ubatch));
+            ggml_format_name(cross.k.back(), "cross_k_l%u", il);
+            ggml_format_name(cross.v.back(), "cross_v_l%u", il);
+        }
+
+        for (auto & [buft, ctx] : ctx_map) {
+            ggml_backend_buffer_t buf = ggml_backend_alloc_ctx_tensors_from_buft(ctx.get(), buft);
+            if (!buf) {
+                throw std::runtime_error("failed to allocate the cross-attention K/V buffer");
+            }
+            ggml_backend_buffer_clear(buf, 0);
+
+            LLAMA_LOG_INFO("%s: %10s cross K/V buffer size = %8.2f MiB\n", __func__,
+                    ggml_backend_buffer_name(buf), ggml_backend_buffer_get_size(buf)/1024.0/1024.0);
+
+            bufs_cross_kv.emplace_back(buf);
+            ctxs_cross_kv.push_back(std::move(ctx));
+        }
+    }
+
     // init backends
     if (!hparams.vocab_only) {
         LLAMA_LOG_DEBUG("%s: enumerating backends\n", __func__);
@@ -1952,7 +1995,7 @@ int llama_context::encode(const llama_batch_ext & batch_inp) {
     const uint32_t n_outputs_all = balloc->get_n_outputs();
 
     // reserve output buffer
-    if (output_reserve(n_outputs_all) < n_outputs_all) {
+    if (output_reserve(n_outputs_all, true) < n_outputs_all) {
         LLAMA_LOG_ERROR("%s: could not reserve space for batch with %u outputs\n", __func__, n_outputs_all);
         return -2;
     };
@@ -2064,7 +2107,7 @@ int llama_context::encode(const llama_batch_ext & batch_inp) {
     }
 
     // TODO: hacky solution
-    if (model.arch == LLM_ARCH_T5 && t_embd) {
+    if ((model.arch == LLM_ARCH_T5 || model.arch == LLM_ARCH_T5GEMMA2) && t_embd) {
         //cross.t_embd = t_embd;
 
         synchronize();
@@ -2621,7 +2664,7 @@ int llama_context::decode(const llama_batch_ext & batch_inp) {
 // output
 //
 
-uint32_t llama_context::output_reserve(int32_t n_outputs) {
+uint32_t llama_context::output_reserve(int32_t n_outputs, bool encoder) {
     const auto & hparams = model.hparams;
     const auto & vocab   = model.vocab;
 
@@ -2637,8 +2680,9 @@ uint32_t llama_context::output_reserve(int32_t n_outputs) {
     bool has_embd_nextn = cparams.embeddings_nextn;
 
     // TODO: hacky enc-dec support
-    if (model.arch == LLM_ARCH_T5) {
-        has_logits = true;
+    if (model.arch == LLM_ARCH_T5 || model.arch == LLM_ARCH_T5GEMMA2) {
+        // the encoder returns embeddings only, n_vocab logits per input token would stay resident
+        has_logits = !encoder;
         has_embd   = true;
     }
 

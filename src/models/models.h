@@ -1813,6 +1813,34 @@ struct llama_model_t5encoder : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
+struct llama_model_t5gemma2 : public llama_model_base {
+    llama_model_t5gemma2(const struct llama_model_params & params) : llama_model_base(params) {}
+    void load_arch_hparams(llama_model_loader & ml) override;
+    void load_arch_tensors(llama_model_loader & ml) override;
+
+    // encoder tensors that llama_layer has no field for
+    struct layer_enc {
+        ggml_tensor * attn_q_norm    = nullptr;
+        ggml_tensor * attn_k_norm    = nullptr;
+        ggml_tensor * attn_post_norm = nullptr;
+        ggml_tensor * ffn_post_norm  = nullptr;
+    };
+
+    std::vector<layer_enc> layers_enc;
+
+    // hparams.is_swa() holds the decoder layer types (used by the KV cache), these are the encoder ones
+    std::array<bool, LLAMA_MAX_LAYERS> is_swa_enc = {};
+
+    float embd_scale = 1.0f;
+
+    template <bool is_enc>
+    struct graph : public llm_graph_context {
+        graph(const llm_graph_params & params);
+    };
+
+    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
+};
+
 struct llama_model_jais : public llama_model_base {
     llama_model_jais(const struct llama_model_params & params) : llama_model_base(params) {}
     void load_arch_hparams(llama_model_loader & ml) override;

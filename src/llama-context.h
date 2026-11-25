@@ -247,7 +247,8 @@ private:
 
     // Make sure enough space is available for outputs.
     // Returns max number of outputs for which space was reserved.
-    uint32_t output_reserve(int32_t n_outputs);
+    // encoder: the outputs of an encoder pass, which needs no logits for encoder-decoder models
+    uint32_t output_reserve(int32_t n_outputs, bool encoder = false);
 
     void output_reorder();
 
@@ -342,6 +343,10 @@ private:
     llama_adapter_loras_ptr loras;
 
     llama_cross cross; // TODO: tmp for handling cross-attention - need something better probably
+
+    // storage of cross.k and cross.v
+    std::vector<ggml_context_ptr>        ctxs_cross_kv;
+    std::vector<ggml_backend_buffer_ptr> bufs_cross_kv;
 
     llama_memory_ptr memory;
     llama_moe_cache_ptr moe_cache;

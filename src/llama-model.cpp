@@ -243,6 +243,8 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_t5(params);
         case LLM_ARCH_T5ENCODER:
             return new llama_model_t5encoder(params);
+        case LLM_ARCH_T5GEMMA2:
+            return new llama_model_t5gemma2(params);
         case LLM_ARCH_JAIS:
             return new llama_model_jais(params);
         case LLM_ARCH_JAIS2:
@@ -2327,7 +2329,65 @@ bool llama_model_base::load_tensors(llama_model_loader & ml) {
 
     load_tensors_hadamard();
 
+    if (pad_output) {
+        load_tensors_output_pad();
+    }
+
     return true;
+}
+
+void llama_model_base::load_tensors_output_pad() {
+    if (!output || !output->buffer || !ggml_backend_buffer_is_host(output->buffer) || !pimpl->dev_output.buft_list) {
+        return;
+    }
+
+    const int64_t n_rows     = output->ne[1];
+    const int64_t n_rows_pad = GGML_PAD(n_rows, 32);
+    if (n_rows_pad == n_rows || !ggml_is_contiguous(output)) {
+        return;
+    }
+
+    ggml_init_params params = {
+        /*.mem_size   =*/ ggml_tensor_overhead(),
+        /*.mem_buffer =*/ NULL,
+        /*.no_alloc   =*/ true,
+    };
+    ggml_context_ptr ctx { ggml_init(params) };
+    if (!ctx) {
+        throw std::runtime_error("failed to create the padded output context");
+    }
+
+    ggml_tensor * t = ggml_new_tensor_2d(ctx.get(), output->type, output->ne[0], n_rows_pad);
+    ggml_set_name(t, "output_pad.weight");
+
+    // only worth it in an extra buffer type of the CPU (e.g. AMX, CPU_REPACK)
+    ggml_backend_buffer_type_t buft = select_weight_buft(hparams, t, GGML_OP_MUL_MAT, pimpl->dev_output.buft_list);
+    ggml_backend_dev_t dev = buft ? ggml_backend_buft_get_device(buft) : nullptr;
+    if (!dev || ggml_backend_dev_type(dev) != GGML_BACKEND_DEVICE_TYPE_CPU || buft == ggml_backend_dev_buffer_type(dev) ||
+        buft == ggml_backend_buffer_get_type(output->buffer)) {
+        return;
+    }
+
+    ggml_backend_buffer_ptr buf { ggml_backend_alloc_ctx_tensors_from_buft(ctx.get(), buft) };
+    if (!buf) {
+        LLAMA_LOG_WARN("%s: failed to allocate the padded output in %s, using the output as is\n", __func__, ggml_backend_buft_name(buft));
+        return;
+    }
+    ggml_backend_buffer_set_usage(buf.get(), GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
+
+    // the padding rows are zero, their logits are dropped by the graph
+    std::vector<uint8_t> data(ggml_nbytes(t), 0);
+    ggml_backend_tensor_get(output, data.data(), 0, ggml_nbytes(output));
+    ggml_backend_tensor_set(t, data.data(), 0, data.size());
+
+    LLAMA_LOG_INFO("%s: output padded from %lld to %lld rows in %s (%.2f MiB)\n", __func__,
+            (long long) n_rows, (long long) n_rows_pad, ggml_backend_buft_name(buft), ggml_backend_buffer_get_size(buf.get())/1024.0/1024.0);
+
+    output_pad = t;
+
+    std::vector<ggml_backend_buffer_ptr> bufs;
+    bufs.emplace_back(std::move(buf));
+    pimpl->ctxs_bufs.emplace_back(std::move(ctx), std::move(bufs));
 }
 
 // read and check the prism.hadamard metadata, and record the folded weights (load_tensors_hadamard makes the tensors)
@@ -3633,6 +3693,11 @@ llama_memory_i * llama_model::create_memory(const llama_memory_params & params, 
                         }
                     }
 
+                    // only the decoder layers of an encoder-decoder model keep a KV cache
+                    if (arch == LLM_ARCH_T5GEMMA2) {
+                        filter = [&](uint32_t il) { return il < hparams.dec_n_layer; };
+                    }
+
                     if (hparams.swa_type != LLAMA_SWA_TYPE_NONE) {
                         GGML_ASSERT(hparams.is_swa_any());
 
@@ -3984,6 +4049,7 @@ llama_rope_type llama_model_rope_type(const llama_model * model) {
         case LLM_ARCH_PLAMO3:
         case LLM_ARCH_GEMMA:
         case LLM_ARCH_GEMMA2:
+        case LLM_ARCH_T5GEMMA2:
         case LLM_ARCH_GEMMA3:
         case LLM_ARCH_GEMMA3N:
         case LLM_ARCH_GEMMA4:
@@ -4191,6 +4257,7 @@ bool llama_model_has_encoder(const llama_model * model) {
     switch (model->arch) {
         case LLM_ARCH_T5:
         case LLM_ARCH_T5ENCODER:
+        case LLM_ARCH_T5GEMMA2:
         case LLM_ARCH_EAGLE3:
         case LLM_ARCH_DFLASH:    return true;
         default:                 return false;

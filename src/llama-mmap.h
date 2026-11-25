@@ -58,6 +58,9 @@ struct llama_mmap {
 
     void unmap_fragment(size_t first, size_t last);
 
+    // drop the resident pages of a range, the range stays mapped and readable
+    void release(size_t first, size_t last);
+
     static const bool SUPPORTED;
 
 private:

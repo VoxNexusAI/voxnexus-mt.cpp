@@ -866,6 +866,9 @@ class GGUFWriter:
         else:
             self.add_array(key, value)
 
+    def add_decoder_sliding_window_pattern(self, value: Sequence[bool]) -> None:
+        self.add_array(Keys.Attention.DECODER_SLIDING_WINDOW_PATTERN.format(arch=self.arch), value)
+
     def add_recurrent_layers(self, value: Sequence[bool]) -> None:
         self.add_array(Keys.Attention.RECURRENT_LAYERS.format(arch=self.arch), value)
 

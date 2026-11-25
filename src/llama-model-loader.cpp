@@ -1159,7 +1159,7 @@ static bool weight_buft_supported(const llama_hparams & hparams, ggml_tensor * w
 }
 
 // find the first buffer type in the list that can use the tensor
-static ggml_backend_buffer_type_t select_weight_buft(const llama_hparams & hparams, ggml_tensor * tensor, ggml_op op, const buft_list_t * buft_list) {
+ggml_backend_buffer_type_t select_weight_buft(const llama_hparams & hparams, ggml_tensor * tensor, ggml_op op, const buft_list_t * buft_list) {
     GGML_ASSERT(!buft_list->empty());
     for (const auto & cur : *buft_list) {
         ggml_backend_dev_t cur_dev = cur.first;
@@ -1526,6 +1526,7 @@ void llama_model_loader::init_mappings(bool prefetch, llama_mlocks * mlock_mmaps
             std::unique_ptr<llama_mmap> mapping = std::make_unique<llama_mmap>(file.get(), prefetch_size, is_numa,
                     lazy.for_file(idx));
             mmaps_used.emplace_back(mapping->size(), 0);
+            mmaps_kept.emplace_back();
             if (mlock_mmaps) {
                 std::unique_ptr<llama_mlock> mlock_mmap(new llama_mlock());
                 mlock_mmap->init(mapping->addr());
@@ -1828,8 +1829,17 @@ bool llama_model_loader::load_all_data(
                 auto & mmap_used = mmaps_used[weight->idx];
                 mmap_used.first  = std::min(mmap_used.first,  weight->offs);
                 mmap_used.second = std::max(mmap_used.second, weight->offs + n_size);
+                mmaps_kept[weight->idx].emplace_back(weight->offs, weight->offs + n_size);
             } else {
                 ggml_backend_tensor_set(cur, data, 0, n_size);
+                // the data was copied to another buffer, drop its pages now to keep the peak memory low
+                if (!lazy.has(cur)) {
+                    mapping->release(weight->offs, weight->offs + n_size);
+                }
+            }
+            // lazy tensors are read from the mapping later
+            if (lazy.has(cur) && use_mmap) {
+                mmaps_kept[weight->idx].emplace_back(weight->offs, weight->offs + n_size);
             }
         } else {
             const auto & file = files.at(weight->idx);
@@ -1955,14 +1965,19 @@ bool llama_model_loader::load_all_data(
 
     // check if this is the last call and do final cleanup
     if (size_done >= size_data) {
-        // unmap offloaded tensors and metadata
+        // unmap the metadata and the data of the tensors that were copied to other buffers (offloaded, repacked, ...)
+        // the pages shared with a tensor that stays in the mapping are kept
         if (use_mmap) {
             for (uint32_t idx = 0; idx < mappings.size(); idx++) {
-                const auto & mmap_used = mmaps_used.at(idx);
                 auto & mapping = mappings.at(idx);
-                mapping->unmap_fragment(0, mmap_used.first);
-                if (mmap_used.second != 0) {
-                    mapping->unmap_fragment(mmap_used.second, mapping->size());
+
+                mapping_ranges kept;
+                for (const auto & [first, last] : mmaps_kept.at(idx)) {
+                    kept.push_back({ first, last });
+                }
+
+                for (const auto & gap : sub_ranges({ { 0, mapping->size() } }, merge_ranges(std::move(kept)))) {
+                    mapping->unmap_fragment(gap.first, gap.last);
                 }
             }
         }

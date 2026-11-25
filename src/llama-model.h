@@ -863,6 +863,10 @@ struct llama_model {
     struct ggml_tensor * output_b        = nullptr;
     struct ggml_tensor * output_norm_enc = nullptr;
 
+    // copy of output with zero rows up to a multiple of 32, so that CPU kernels with whole row tiles can use it
+    // the graph keeps the first output->ne[1] logits (see llama_model_base::pad_output)
+    struct ggml_tensor * output_pad      = nullptr;
+
 
     // NVFP4 per-tensor scale2, input_scale for LM head
     struct ggml_tensor * output_s    = nullptr;
@@ -1149,6 +1153,12 @@ struct llama_model_base : public llama_model {
 
     // helper: make the prism.hadamard rotation and sign tensors for the folded weights
     void load_tensors_hadamard();
+
+    // set by the arch to make output_pad when the output rows do not fit the CPU extra buffer types
+    bool pad_output = false;
+
+    // helper: make output_pad
+    void load_tensors_output_pad();
 
     // helper: read the SWA pattern as one flag per layer, or as a period expanded by set_swa_pattern
     void load_swa_pattern(llama_model_loader & ml, uint32_t n_pattern, bool dense_first = false);

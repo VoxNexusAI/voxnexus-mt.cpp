@@ -96,6 +96,11 @@ struct llama_cross {
 
     // needed to construct the cross-attention mask in the decoder
     std::vector<std::set<llama_seq_id>> seq_ids_enc;
+
+    // with hparams.dec_cross_kv: keys/values of the encoder output for each decoder layer,
+    // [n_embd_k_gqa, n_ubatch] and [n_embd_v_gqa, n_ubatch], written by the encoder graph and read by every decoder step
+    std::vector<ggml_tensor *> k;
+    std::vector<ggml_tensor *> v;
 };
 
 struct llm_graph_params;
@@ -1448,6 +1453,22 @@ struct llm_graph_context {
             ggml_tensor * kq_b,
             ggml_tensor * sinks, // [n_head_q]
             ggml_tensor * v_mla, // [n_embd_head_v_mla, n_embd_head_v, n_head_v]
+                  float   kq_scale,
+                    int   il) const;
+
+    // like build_attn above, with extra keys/values that are attended to but not stored in the KV cache
+    // (e.g. the encoder output of a decoder that merges self- and cross-attention)
+    ggml_tensor * build_attn_merged(
+            llm_graph_input_attn_kv_iswa * inp,
+            ggml_tensor * wo,
+            ggml_tensor * wo_b,
+            ggml_tensor * wo_s,
+            ggml_tensor * q_cur,    // [n_embd_head_q, n_head_q, n_tokens]
+            ggml_tensor * k_cur,    // [n_embd_head_k, n_head_k, n_tokens]
+            ggml_tensor * v_cur,    // [n_embd_head_v, n_head_v, n_tokens]
+            ggml_tensor * k_ext,    // [n_embd_head_k, n_head_k, n_ext]
+            ggml_tensor * v_ext,    // [n_embd_head_v, n_head_v, n_ext]
+            ggml_tensor * mask_ext, // [n_ext, n_tokens]
                   float   kq_scale,
                     int   il) const;
 

@@ -3078,8 +3078,9 @@ ggml_tensor * llm_graph_context::build_inp_cross_embd() const {
     //    return cur;
     //}
 
+    // the encoder reads at most n_ubatch tokens (see llama_context::encode)
     const auto n_embd = !cross->v_embd.empty() ? cross->n_embd : hparams.n_embd_inp();
-    const auto n_enc  = !cross->v_embd.empty() ? cross->n_enc  : hparams.n_ctx_train;
+    const auto n_enc  = !cross->v_embd.empty() ? cross->n_enc  : std::min(hparams.n_ctx_train, cparams.n_ubatch);
 
     cur = ggml_new_tensor_2d(ctx0, GGML_TYPE_F32, n_embd, n_enc);
     ggml_set_input(cur);
@@ -3835,6 +3836,101 @@ ggml_tensor * llm_graph_context::build_attn(
     return build_attn_iswa_impl(*this, inp, wo, wo_b, wo_s, q_cur, k_cur, v_cur, kq_b, kq_mask, kv_rows, sinks, v_mla, kq_scale, il);
 }
 
+ggml_tensor * llm_graph_context::build_attn_merged(
+        llm_graph_input_attn_kv_iswa * inp,
+        ggml_tensor * wo,
+        ggml_tensor * wo_b,
+        ggml_tensor * wo_s,
+        ggml_tensor * q_cur,
+        ggml_tensor * k_cur,
+        ggml_tensor * v_cur,
+        ggml_tensor * k_ext,
+        ggml_tensor * v_ext,
+        ggml_tensor * mask_ext,
+            float     kq_scale,
+            int       il) const {
+    const bool is_swa = hparams.is_swa(il);
+
+    const auto * mctx_cur = is_swa ? inp->mctx->get_swa() : inp->mctx->get_base();
+
+    auto * k_rot = is_swa ? inp->self_k_rot_swa[il] : inp->self_k_rot[il];
+    auto * v_rot = is_swa ? inp->self_v_rot_swa[il] : inp->self_v_rot[il];
+
+    // the extra K/V get the same transforms as the cached ones, in F32
+    auto to_f32 = [&](ggml_tensor * t) {
+        return t->type == GGML_TYPE_F32 ? t : ggml_cast(ctx0, t, GGML_TYPE_F32);
+    };
+
+    if (k_rot) {
+        q_cur = llama_mul_mat_hadamard(ctx0, q_cur, k_rot);
+        k_cur = llama_mul_mat_hadamard(ctx0, k_cur, k_rot);
+        k_ext = llama_mul_mat_hadamard(ctx0, to_f32(k_ext), k_rot);
+    }
+    if (v_rot) {
+        v_cur = llama_mul_mat_hadamard(ctx0, v_cur, v_rot);
+        v_ext = llama_mul_mat_hadamard(ctx0, to_f32(v_ext), v_rot);
+    }
+
+    build_attn_scale_kv_inputs(ctx0, mctx_cur, q_cur, k_cur, v_cur, il);
+    if (ggml_tensor * scale = mctx_cur->get_k_scale(il)) {
+        k_ext = ggml_div(ctx0, to_f32(k_ext), scale);
+    }
+    if (ggml_tensor * scale = mctx_cur->get_v_scale(il)) {
+        v_ext = ggml_div(ctx0, to_f32(v_ext), scale);
+    }
+
+    ggml_build_forward_expand(gf, q_cur);
+    ggml_build_forward_expand(gf, v_cur);
+    ggml_build_forward_expand(gf, k_cur);
+
+    ggml_build_forward_expand(gf, mctx_cur->cpy_k(ctx0, k_cur, is_swa ? inp->get_k_idxs_swa() : inp->get_k_idxs(), il));
+    ggml_build_forward_expand(gf, mctx_cur->cpy_v(ctx0, v_cur, is_swa ? inp->get_v_idxs_swa() : inp->get_v_idxs(), il));
+
+    ggml_tensor * k = mctx_cur->get_k(ctx0, il);
+    ggml_tensor * v = mctx_cur->get_v(ctx0, il);
+
+    const auto & mask = is_swa ? inp->self_attn_mask_swa : inp->self_attn_mask;
+
+    GGML_ASSERT(mask.rows == nullptr && "merged attention does not support kv rows (use a non-unified KV cache)");
+    GGML_ASSERT(k->ne[3] == 1 && "merged attention does not support multiple KV streams");
+
+    // a transposed V cache is brought back to the layout of v_ext
+    if (v->nb[1] > v->nb[2]) {
+        v = ggml_cont(ctx0, ggml_permute(ctx0, v, 2, 1, 0, 3));
+    }
+
+    // quantized types are only made from F32
+    if (k_ext->type != k->type) {
+        k_ext = ggml_cast(ctx0, ggml_is_quantized(k->type) ? to_f32(k_ext) : k_ext, k->type);
+    }
+    if (v_ext->type != v->type) {
+        v_ext = ggml_cast(ctx0, ggml_is_quantized(v->type) ? to_f32(v_ext) : v_ext, v->type);
+    }
+
+    k = ggml_concat(ctx0, k, k_ext, 2);
+    v = ggml_concat(ctx0, v, v_ext, 2);
+
+    ggml_tensor * kq_mask = ggml_concat(ctx0, mask.raw, mask_ext, 0);
+
+    ggml_tensor * cur = build_attn_mha(q_cur, k, v, nullptr, kq_mask, nullptr, nullptr, nullptr, 0, kq_scale, il);
+    cur = build_attn_scale_kv_output(ctx0, mctx_cur, cur, il);
+    cb(cur, "kqv_out", il);
+
+    if (v_rot) {
+        cur = llama_mul_mat_hadamard(ctx0, cur, v_rot);
+    }
+
+    if (wo) {
+        cur = build_lora_mm(wo, cur, wo_s);
+    }
+
+    if (wo_b) {
+        cur = ggml_add(ctx0, cur, wo_b);
+    }
+
+    return cur;
+}
+
 ggml_tensor * llm_graph_context::build_attn(
         llm_graph_input_attn_k_iswa * inp,
         ggml_tensor * wo,
@@ -3906,7 +4002,7 @@ ggml_tensor * llm_graph_context::build_attn(
 llm_graph_input_attn_cross * llm_graph_context::build_attn_inp_cross() const {
     auto inp = std::make_unique<llm_graph_input_attn_cross>(cross);
 
-    const int32_t n_enc = !cross->v_embd.empty() ? cross->n_enc : hparams.n_ctx_train;
+    const int32_t n_enc = !cross->v_embd.empty() ? cross->n_enc : std::min(hparams.n_ctx_train, cparams.n_ubatch);
 
     // flash attention requires an f16 mask
     const auto type_mask = cparams.flash_attn ? GGML_TYPE_F16 : GGML_TYPE_F32;

@@ -9,6 +9,7 @@ class TensorNameMap:
     mappings_cfg: dict[MODEL_TENSOR, tuple[str, ...]] = {
         # Token embeddings
         MODEL_TENSOR.TOKEN_EMBD: (
+            "model.encoder.embed_tokens", # t5gemma2
             "gpt_neox.embed_in",                         # gptneox
             "transformer.wte",                           # gpt2 gpt-j mpt refact qwen dbrx jais exaone
             "transformer.word_embeddings",               # falcon
@@ -1531,26 +1532,31 @@ class TensorNameMap:
         ),
 
         MODEL_TENSOR.DEC_ATTN_NORM: (
+            "model.decoder.layers.{bid}.pre_self_attn_layernorm", # t5gemma2
             "decoder.block.{bid}.layer.0.layer_norm", # t5
             "joint_head.layers.{bid}.norm1",  # clef
         ),
 
         MODEL_TENSOR.DEC_ATTN_Q: (
+            "model.decoder.layers.{bid}.self_attn.q_proj", # t5gemma2
             "decoder.block.{bid}.layer.0.SelfAttention.q", # t5
             "joint_head.layers.{bid}.self_attn.q",  # clef
         ),
 
         MODEL_TENSOR.DEC_ATTN_K: (
+            "model.decoder.layers.{bid}.self_attn.k_proj", # t5gemma2
             "decoder.block.{bid}.layer.0.SelfAttention.k", # t5
             "joint_head.layers.{bid}.self_attn.k",  # clef
         ),
 
         MODEL_TENSOR.DEC_ATTN_V: (
+            "model.decoder.layers.{bid}.self_attn.v_proj", # t5gemma2
             "decoder.block.{bid}.layer.0.SelfAttention.v", # t5
             "joint_head.layers.{bid}.self_attn.v",  # clef
         ),
 
         MODEL_TENSOR.DEC_ATTN_OUT: (
+            "model.decoder.layers.{bid}.self_attn.o_proj", # t5gemma2
             "decoder.block.{bid}.layer.0.SelfAttention.o", # t5
             "joint_head.layers.{bid}.self_attn.out_proj",  # clef
         ),
@@ -1594,16 +1600,19 @@ class TensorNameMap:
         ),
 
         MODEL_TENSOR.DEC_FFN_NORM: (
+            "model.decoder.layers.{bid}.pre_feedforward_layernorm", # t5gemma2
             "decoder.block.{bid}.layer.2.layer_norm", # t5
             "joint_head.layers.{bid}.norm3",  # clef
             "joint_head.evidence_layers.{bid}.feedforward_norm",  # clef
         ),
 
         MODEL_TENSOR.DEC_FFN_GATE: (
+            "model.decoder.layers.{bid}.mlp.gate_proj", # t5gemma2
             "decoder.block.{bid}.layer.2.DenseReluDense.wi_0", # flan-t5
         ),
 
         MODEL_TENSOR.DEC_FFN_UP: (
+            "model.decoder.layers.{bid}.mlp.up_proj", # t5gemma2
             "decoder.block.{bid}.layer.2.DenseReluDense.wi",   # t5
             "decoder.block.{bid}.layer.2.DenseReluDense.wi_1", # flan-t5
             "joint_head.layers.{bid}.linear1",  # clef
@@ -1611,12 +1620,14 @@ class TensorNameMap:
         ),
 
         MODEL_TENSOR.DEC_FFN_DOWN: (
+            "model.decoder.layers.{bid}.mlp.down_proj", # t5gemma2
             "decoder.block.{bid}.layer.2.DenseReluDense.wo", # t5
             "joint_head.layers.{bid}.linear2",  # clef
             "joint_head.evidence_layers.{bid}.feedforward.3",  # clef
         ),
 
         MODEL_TENSOR.DEC_OUTPUT_NORM: (
+            "model.decoder.norm", # t5gemma2
             "decoder.final_layer_norm", # t5
         ),
 
@@ -1695,22 +1706,27 @@ class TensorNameMap:
         ),
 
         MODEL_TENSOR.ENC_ATTN_NORM: (
+            "model.encoder.layers.{bid}.pre_self_attn_layernorm", # t5gemma2
             "encoder.block.{bid}.layer.0.layer_norm", # t5
         ),
 
         MODEL_TENSOR.ENC_ATTN_Q: (
+            "model.encoder.layers.{bid}.self_attn.q_proj", # t5gemma2
             "encoder.block.{bid}.layer.0.SelfAttention.q", # t5
         ),
 
         MODEL_TENSOR.ENC_ATTN_K: (
+            "model.encoder.layers.{bid}.self_attn.k_proj", # t5gemma2
             "encoder.block.{bid}.layer.0.SelfAttention.k", # t5
         ),
 
         MODEL_TENSOR.ENC_ATTN_V: (
+            "model.encoder.layers.{bid}.self_attn.v_proj", # t5gemma2
             "encoder.block.{bid}.layer.0.SelfAttention.v", # t5
         ),
 
         MODEL_TENSOR.ENC_ATTN_OUT: (
+            "model.encoder.layers.{bid}.self_attn.o_proj", # t5gemma2
             "encoder.block.{bid}.layer.0.SelfAttention.o", # t5
         ),
 
@@ -1719,19 +1735,23 @@ class TensorNameMap:
         ),
 
         MODEL_TENSOR.ENC_FFN_NORM: (
+            "model.encoder.layers.{bid}.pre_feedforward_layernorm", # t5gemma2
             "encoder.block.{bid}.layer.1.layer_norm", # t5
         ),
 
         MODEL_TENSOR.ENC_FFN_GATE: (
+            "model.encoder.layers.{bid}.mlp.gate_proj", # t5gemma2
             "encoder.block.{bid}.layer.1.DenseReluDense.wi_0", # flan-t5
         ),
 
         MODEL_TENSOR.ENC_FFN_UP: (
+            "model.encoder.layers.{bid}.mlp.up_proj", # t5gemma2
             "encoder.block.{bid}.layer.1.DenseReluDense.wi",   # t5
             "encoder.block.{bid}.layer.1.DenseReluDense.wi_1", # flan-t5
         ),
 
         MODEL_TENSOR.ENC_FFN_DOWN: (
+            "model.encoder.layers.{bid}.mlp.down_proj", # t5gemma2
             "encoder.block.{bid}.layer.1.DenseReluDense.wo", # t5
         ),
 
@@ -1837,6 +1857,7 @@ class TensorNameMap:
         ############################################################################
         # TODO: these do not belong to block_mappings_cfg - move them to mappings_cfg
         MODEL_TENSOR.ENC_OUTPUT_NORM: (
+            "model.encoder.norm", # t5gemma2
             "encoder.final_layer_norm", # t5
             "layer_norm",               # neobert
             "model.hidden_norm",        # dflash
@@ -3417,6 +3438,38 @@ class TensorNameMap:
         MODEL_TENSOR.ATTN_V_EXP: (
             "model.layers.{bid}.self_attn.v_experts",  # k2-horizon
         ),
+        MODEL_TENSOR.ENC_ATTN_Q_NORM: (
+            "model.encoder.layers.{bid}.self_attn.q_norm", # t5gemma2
+        ),
+
+        MODEL_TENSOR.ENC_ATTN_K_NORM: (
+            "model.encoder.layers.{bid}.self_attn.k_norm", # t5gemma2
+        ),
+
+        MODEL_TENSOR.ENC_ATTN_POST_NORM: (
+            "model.encoder.layers.{bid}.post_self_attn_layernorm", # t5gemma2
+        ),
+
+        MODEL_TENSOR.ENC_FFN_POST_NORM: (
+            "model.encoder.layers.{bid}.post_feedforward_layernorm", # t5gemma2
+        ),
+
+        MODEL_TENSOR.DEC_ATTN_Q_NORM: (
+            "model.decoder.layers.{bid}.self_attn.q_norm", # t5gemma2
+        ),
+
+        MODEL_TENSOR.DEC_ATTN_K_NORM: (
+            "model.decoder.layers.{bid}.self_attn.k_norm", # t5gemma2
+        ),
+
+        MODEL_TENSOR.DEC_ATTN_POST_NORM: (
+            "model.decoder.layers.{bid}.post_self_attn_layernorm", # t5gemma2
+        ),
+
+        MODEL_TENSOR.DEC_FFN_POST_NORM: (
+            "model.decoder.layers.{bid}.post_feedforward_layernorm", # t5gemma2
+        ),
+
     }
 
     # architecture-specific block mappings
