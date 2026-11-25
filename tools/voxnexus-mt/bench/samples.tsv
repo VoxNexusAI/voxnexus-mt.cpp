@@ -1,0 +1,37 @@
+zh-en-subway	zh	en	请问最近的地铁站在哪里？
+en-zh-subway	en	zh	Where is the nearest subway station?
+en-zh-meeting	en	zh	The meeting has been moved to Thursday at 3 p.m. because the conference room is being renovated.
+zh-en-offline	zh	en	这款应用支持离线翻译，无需联网即可在手机上运行。
+ja-en-weather	ja	en	明日の天気はどうなりますか？
+en-ja-report	en	ja	Please send me the report by Friday.
+ko-en-food	ko	en	이 근처에 맛있는 식당이 있나요?
+en-ko-price	en	ko	How much does this cost?
+en-de-table	en	de	I would like to book a table for two people tonight.
+de-en-luggage	de	en	Können Sie mir bitte helfen, meinen Koffer zu finden?
+fr-en-train	fr	en	Le train pour Lyon part dans dix minutes.
+en-fr-thanks	en	fr	Thank you very much for your help yesterday.
+es-en-ticket	es	en	¿Dónde puedo comprar un billete de autobús?
+en-es-museum	en	es	The museum is closed on Mondays.
+ru-en-airport	ru	en	Сколько времени займёт дорога до аэропорта?
+en-ru-battery	en	ru	My phone battery is almost empty.
+ar-en-pharmacy	ar	en	أين يمكنني العثور على صيدلية؟
+en-ar-breakfast	en	ar	The hotel breakfast starts at seven o'clock.
+hi-en-doctor	hi	en	मुझे डॉक्टर से मिलना है।
+th-en-toilet	th	en	ห้องน้ำอยู่ที่ไหนครับ
+vi-zh-money	vi	zh	Tôi muốn đổi tiền ở đâu?
+en-zht-movie	en	zh-Hant	Please turn off your phone during the movie.
+id-en-station	id	en	Saya sedang mencari stasiun kereta.
+tr-en-bus	tr	en	Bu otobüs şehir merkezine gidiyor mu?
+pt-en-slow	pt	en	Você pode falar mais devagar, por favor?
+it-en-coffee	it	en	Vorrei un caffè e un cornetto, per favore.
+nl-en-rain	nl	en	Het regent al de hele dag.
+pl-en-atm	pl	en	Gdzie jest najbliższy bankomat?
+uk-en-tasty	uk	en	Дякую, це дуже смачно.
+en-zh-numbers	en	zh	The package weighs 2.5 kg and costs $19.99, including 8% tax.
+zh-en-newline	zh	en	第一行文字。\n第二行文字。
+en-zh-emoji	en	zh	I love this place 😊, see you at 9:30!
+zh-en-long	zh	en	随着人工智能技术的快速发展，越来越多的应用开始在本地设备上运行大型模型。与依赖云端服务的方案相比，本地推理可以显著降低网络延迟，保护用户隐私，并且在没有网络连接的环境中依然可用。然而，移动设备的内存和计算能力有限，因此模型压缩、量化以及高效的推理引擎变得尤为重要。开发者需要在翻译质量、响应速度和资源占用之间找到平衡，才能为用户提供流畅的体验。
+en-zh-long	en	zh	Local inference engines have become an important part of modern applications. Instead of sending every request to a remote server, the model runs directly on the user's device, which reduces latency and keeps personal data private. To make this practical, developers rely on quantization to shrink the model, carefully tuned kernels to use the available CPU instructions, and caching strategies that avoid repeating the same work for every request. The result is a translation feature that responds quickly and keeps working even when the network is unavailable.
+en-de-quotes	en	de	She said, "The results (see Table 2) are better than expected."
+en-zh-hello	en	zh	Hello
+ja-zh-hotel	ja	zh	ホテルのチェックインは何時からですか？
