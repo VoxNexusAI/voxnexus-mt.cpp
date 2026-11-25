@@ -57,13 +57,15 @@ inline void balance211(T n, T nth, T ith, T& n_start, T& n_end) {
 #endif
 }
 
+// n_min: work items per thread at least, a team of every hardware thread for a small tensor costs more than it saves
 template <typename func_t>
-inline void parallel_for(int n, const func_t & f) {
+inline void parallel_for(int n, const func_t & f, int n_min = 1) {
     if (n <= 0) {
         return;
     }
 #if defined(GGML_USE_OPENMP)
-    #pragma omp parallel
+    const int n_team = std::max(1, std::min(omp_get_max_threads(), n / n_min));
+    #pragma omp parallel num_threads(n_team)
     {
         int nth = omp_get_num_threads();
         int ith = omp_get_thread_num();
@@ -72,13 +74,10 @@ inline void parallel_for(int n, const func_t & f) {
         f(tbegin, tend);
     }
 #else
-    int nth = std::thread::hardware_concurrency();
+    int nth = std::min((int) std::thread::hardware_concurrency(), n / n_min);
     if (nth <= 1) {
         f(0, n);
         return;
-    }
-    if (nth > n) {
-        nth = n;
     }
     std::vector<std::thread> threads;
     threads.reserve(nth);

@@ -9702,6 +9702,10 @@ static void ggml_compute_forward_flash_attn_ext_f16(
 #endif
         use_tiled &= (DV % f32_epr == 0);
 #endif
+#if defined(GGML_SIMD_GEMM_SCALAR) && defined(__ARM_FEATURE_SVE)
+        // simd_gemm is scalar in SVE builds, the per-row path is vectorized and faster
+        use_tiled = false;
+#endif
         int current_chunk = ith;
 
         while (current_chunk < nchunk) {

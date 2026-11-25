@@ -1348,7 +1348,8 @@ void convert_B_packed_format(void * RESTRICT packed_B, const TB * RESTRICT B, in
     const int KB = K / BLOCK_K;
     const int TILE_SIZE = get_tile_size<TB>();
 
-    // parallel on NB should be enough
+    // parallel on NB should be enough, each thread packs about 1024 blocks at least
+    constexpr int MIN_BLOCKS_PER_THREAD = 1024;
     parallel_for(NB, [&](int begin, int end) {
         for (int n = begin; n < end; ++n) {
             for (int k = 0; k < KB; ++k) {
@@ -1356,7 +1357,7 @@ void convert_B_packed_format(void * RESTRICT packed_B, const TB * RESTRICT B, in
                 pack_B((char *)packed_B + PACKED_INDEX(n, k, KB, TILE_SIZE), &B[n0 * KB + k], KB);
             }
         }
-    });
+    }, std::max(1, MIN_BLOCKS_PER_THREAD / KB));
 }
 
 template <typename TA, typename TB, typename TC, int BLOCK_M, int BLOCK_N, int BLOCK_K>
@@ -1367,6 +1368,7 @@ struct tinygemm_kernel_vnni<block_q8_0, block_q4_0, float, BLOCK_M, BLOCK_N, BLO
     static void apply(int KB, const void * RESTRICT _A, const void * RESTRICT _B, float * RESTRICT C, int ldc) {
 
         constexpr int COLS = BLOCK_N / 16;
+        constexpr int PREFETCH_TILES = 8;
         const int TILE_SIZE = TILE_N * sizeof(block_q4_0);
 
         const block_q8_0 * RESTRICT A = static_cast<const block_q8_0 *>(_A);
@@ -1408,6 +1410,10 @@ struct tinygemm_kernel_vnni<block_q8_0, block_q4_0, float, BLOCK_M, BLOCK_N, BLO
             // load b
             __m512i vsum = _mm512_setzero_si512();
             const char * b_ptr = B + PACKED_INDEX(col, i, KB, TILE_SIZE);
+            // the weights stream from memory, prefetch ahead in this column's tiles
+            for (int l = 0; l < TILE_SIZE; l += 64) {
+                _mm_prefetch(b_ptr + PREFETCH_TILES * TILE_SIZE + l, _MM_HINT_T0);
+            }
             for (int k = 0; k < 8; k += 2) {
                 __m512i bytes = _mm512_loadu_si512((const __m512i *)(b_ptr + k * 32));
                 __m512i vb0 = _mm512_and_si512(bytes, lowMask);

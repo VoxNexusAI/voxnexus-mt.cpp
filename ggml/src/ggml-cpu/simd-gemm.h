@@ -246,6 +246,9 @@ static void simd_gemm(
 
 #else // scalar path
 
+// lets callers prefer other kernels when only this scalar version is available
+#define GGML_SIMD_GEMM_SCALAR 1
+
 static void simd_gemm(
     float       * GGML_RESTRICT C,
     const float * GGML_RESTRICT A,
