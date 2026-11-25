@@ -1,0 +1,46 @@
+# benchmark runners, built by ../build.sh against one llama.cpp tree (or ONNX Runtime) at a time
+# not part of the main build: they need Linux/Android APIs and other llama.cpp versions
+
+cmake_minimum_required(VERSION 3.14)
+project(mobile-bench-runners CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+set(BENCH_RUNNER      ""  CACHE STRING "llama, voxnexus or ort")
+set(LLAMA_SRC         ""  CACHE PATH   "llama.cpp source tree")
+set(LLAMA_LIB         ""  CACHE PATH   "directory with libllama and libggml* of that tree")
+set(ORT_DIR           ""  CACHE PATH   "ONNX Runtime with include/ and lib/")
+set(SPM_SRC           ""  CACHE PATH   "SentencePiece source tree")
+set(SPM_LIB           ""  CACHE PATH   "SentencePiece static library")
+option(BENCH_OLD_BATCH_API "llama.cpp without llama_batch_ext" OFF)
+
+set(CMAKE_BUILD_RPATH_USE_ORIGIN ON)
+set(CMAKE_BUILD_RPATH "$ORIGIN")
+
+if (BENCH_RUNNER STREQUAL "llama" OR BENCH_RUNNER STREQUAL "voxnexus")
+    set(target ${BENCH_RUNNER}-runner)
+    add_executable(${target} ${target}.cpp)
+    target_include_directories(${target} PRIVATE ${LLAMA_SRC}/include ${LLAMA_SRC}/ggml/include ${LLAMA_SRC}/vendor)
+    target_link_directories(${target} PRIVATE ${LLAMA_LIB})
+    target_link_libraries(${target} PRIVATE llama ggml ggml-base dl)
+    if (BENCH_RUNNER STREQUAL "voxnexus")
+        target_include_directories(${target} PRIVATE ${LLAMA_SRC}/tools/voxnexus-mt)
+        target_compile_definitions(${target} PRIVATE VOXNEXUS_MT_SHARED)
+        target_link_libraries(${target} PRIVATE voxnexus-mt)
+    endif()
+    if (BENCH_OLD_BATCH_API)
+        target_compile_definitions(${target} PRIVATE BENCH_OLD_BATCH_API)
+    endif()
+elseif (BENCH_RUNNER STREQUAL "ort")
+    add_executable(ort-runner ort-runner.cpp)
+    target_include_directories(ort-runner PRIVATE ${ORT_DIR}/include ${SPM_SRC}/src ${LLAMA_SRC}/vendor)
+    target_link_directories(ort-runner PRIVATE ${ORT_DIR}/lib)
+    target_link_libraries(ort-runner PRIVATE ${SPM_LIB} onnxruntime dl)
+else()
+    message(FATAL_ERROR "set BENCH_RUNNER to llama, voxnexus or ort")
+endif()
+
+if (ANDROID)
+    target_link_libraries(${BENCH_RUNNER}-runner PRIVATE log android)
+endif()

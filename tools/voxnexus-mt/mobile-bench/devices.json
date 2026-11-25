@@ -1,0 +1,12 @@
+{
+ "comment": "bench core overrides; on other phones the core with the largest cpu_capacity is used (protocol.choose_core)",
+ "overrides": [
+  {
+   "soc": "SM8475",
+   "product_prefix": "SM-F721",
+   "name": "Galaxy Z Flip4",
+   "core": 4,
+   "reason": "the prime core (CPU7, Cortex-X2) was excluded after a pilot on the cloud units of this phone; every engine uses CPU4 (Cortex-A710), a performance core that was bindable on all units"
+  }
+ ]
+}

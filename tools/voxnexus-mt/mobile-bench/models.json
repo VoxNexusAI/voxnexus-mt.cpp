@@ -1,0 +1,282 @@
+{
+ "comment": "models of the benchmark; Hugging Face files are pinned in hf-files.json, produced files by sha256 (gguf_digest for tensors)",
+ "models": [
+  {
+   "id": "voxnexus-mt",
+   "name": "voxnexus-mt 0.6B (ours)",
+   "runtime": "voxnexus",
+   "runner": "voxnexus",
+   "template": "voxnexus",
+   "license": "Gemma Terms of Use, https://ai.google.dev/gemma/terms",
+   "source": {
+    "kind": "convert",
+    "hf": "local",
+    "note": "the Hugging Face checkpoint is not published yet",
+    "outtype": "f32",
+    "quantize": [
+     "--pure"
+    ],
+    "type": "Q4_0",
+    "model_name": "voxnexus-mt"
+   },
+   "expected": {
+    "sha256": "c20000d5ea050b128c489db6742253baa68c875b5c0df8b1328598b384bd1106",
+    "weights": "dcb7688f73fcad2208e4c4dc517bd7f33967a0837b1a27fbea0dfc7690012f0d"
+   }
+  },
+  {
+   "id": "plamo08b-q4",
+   "name": "PLaMo-3-Translate-0.8B",
+   "runtime": "voxnexus",
+   "runner": "llama",
+   "template": "plamo",
+   "tokenizer": "pfnet/plamo-3-translate-0.8b",
+   "license": "PLaMo Community License, https://huggingface.co/pfnet/plamo-3-translate-0.8b",
+   "source": {
+    "kind": "official",
+    "repo": "pfnet/plamo-3-translate-0.8b-GGUF",
+    "revision": "7de4409f84a9d70e3a5e87b81e84883d49f77b58",
+    "file": "plamo-3-translate-0.8b-Q4_0.gguf",
+    "size": 547543232
+   },
+   "expected": {
+    "sha256": "33deed2822f799de4d15bb03bea1ac40efa7d663d9239ee54cc7f65f5ab92917"
+   }
+  },
+  {
+   "id": "plamo2b-q4",
+   "name": "PLaMo-3-Translate-2B",
+   "runtime": "voxnexus",
+   "runner": "llama",
+   "template": "plamo",
+   "tokenizer": "pfnet/plamo-3-translate-2b",
+   "license": "PLaMo Community License, https://huggingface.co/pfnet/plamo-3-translate-2b",
+   "source": {
+    "kind": "official",
+    "repo": "pfnet/plamo-3-translate-2b-GGUF",
+    "revision": "caf0267797e8a4ae418e7d8c480746be2ea6040c",
+    "file": "plamo-3-translate-2b-Q4_0.gguf",
+    "size": 1698577120
+   },
+   "expected": {
+    "sha256": "429b7934c88332262b4cca9fd5de36eb02e00f42dcd08ceb511a23e7ee4abafb"
+   }
+  },
+  {
+   "id": "gemma1b-qat",
+   "name": "Gemma-3-1B-IT QAT",
+   "runtime": "voxnexus",
+   "runner": "llama",
+   "template": "generic",
+   "tokenizer": "google/gemma-3-1b-it",
+   "license": "Gemma Terms of Use, https://ai.google.dev/gemma/terms",
+   "source": {
+    "kind": "official",
+    "repo": "google/gemma-3-1b-it-qat-q4_0-gguf",
+    "revision": "d1be121d36172a4b0b964657e2ee859d61138593",
+    "file": "gemma-3-1b-it-q4_0.gguf",
+    "size": 1003541152
+   },
+   "expected": {
+    "sha256": "95e5b8d891cd6a794f66c2a6fb59a41e9562b4660560b854274eceffb628b22a"
+   },
+   "use_input_ids": "the tokenizer in this GGUF splits the chat template differently from the model (e.g. \"user\" and \"model\"); the runner takes the token ids of the Hugging Face chat template"
+  },
+  {
+   "id": "hymt125",
+   "name": "HY-MT2-1.8B 1.25-bit",
+   "runtime": "stq1_0",
+   "runner": "llama",
+   "template": "hymt",
+   "tokenizer": "tencent/Hy-MT2-1.8B",
+   "license": "Apache-2.0, https://huggingface.co/tencent/Hy-MT2-1.8B-1.25bit-GGUF",
+   "source": {
+    "kind": "official",
+    "repo": "tencent/Hy-MT2-1.8B-1.25bit-GGUF",
+    "revision": "9df5c824a00a744fb0512a29c640466f4d97dfb0",
+    "file": "Hy-MT2-1.8B-1.25Bit.gguf",
+    "size": 461860800
+   },
+   "expected": {
+    "sha256": "cc497fe8f033b52b3b8b00a7669e9661435432f9d4cd43f7ed24400c01507a93"
+   }
+  },
+  {
+   "id": "hymt18b-q4",
+   "name": "HY-MT2-1.8B",
+   "runtime": "voxnexus",
+   "runner": "llama",
+   "template": "hymt",
+   "tokenizer": "tencent/Hy-MT2-1.8B",
+   "license": "Apache-2.0, https://huggingface.co/tencent/Hy-MT2-1.8B",
+   "source": {
+    "kind": "convert",
+    "hf": "tencent/Hy-MT2-1.8B",
+    "outtype": "f16",
+    "quantize": [],
+    "type": "Q4_0",
+    "model_name": "hymt18b-q4"
+   },
+   "expected": {
+    "sha256": "156e5e3f267cdf83fe574158fd1aad2f4d71e99dcf7a551c34774a1b42b9411c",
+    "weights": "207d3f5f8df7b91a065844d872347b065b791d8f9501afa472c2937216ef6bd2"
+   }
+  },
+  {
+   "id": "index2b-q4",
+   "name": "Index-Translate-2B",
+   "runtime": "voxnexus",
+   "runner": "llama",
+   "template": "index",
+   "tokenizer": "IndexTeam/Index-Translate-2B",
+   "license": "Apache-2.0, https://huggingface.co/IndexTeam/Index-Translate-2B",
+   "source": {
+    "kind": "convert",
+    "hf": "IndexTeam/Index-Translate-2B",
+    "outtype": "f16",
+    "convert_args": [
+     "--no-nextn"
+    ],
+    "quantize": [],
+    "type": "Q4_0",
+    "model_name": "index2b-q4"
+   },
+   "expected": {
+    "sha256": "d993bc55234b514d1a76b73fb98cbc55812ab0ad664d97ee69e951877cf1568c",
+    "weights": "c97c2264c4b133f09de931c6871335571f9d6fe4986eebcec65ced4a9091f758"
+   }
+  },
+  {
+   "id": "qwen2b-q4",
+   "name": "Qwen3.5-2B",
+   "runtime": "voxnexus",
+   "runner": "llama",
+   "template": "qwen",
+   "tokenizer": "Qwen/Qwen3.5-2B",
+   "license": "Apache-2.0, https://huggingface.co/Qwen/Qwen3.5-2B",
+   "source": {
+    "kind": "convert",
+    "hf": "Qwen/Qwen3.5-2B",
+    "outtype": "f16",
+    "convert_args": [
+     "--no-nextn"
+    ],
+    "quantize": [],
+    "type": "Q4_0",
+    "model_name": "qwen2b-q4"
+   },
+   "expected": {
+    "sha256": "faeb0b67642651a443b06d1b35d93ed4841bdbb9f9fe79f202b8297fb2dbb7dc",
+    "weights": "f623076e18c065b7375d726ad1811e28a7645ebda9be9a4303e6865c9ddc5cf2"
+   }
+  },
+  {
+   "id": "tower2b-q4",
+   "name": "Tower-Plus-2B",
+   "runtime": "voxnexus",
+   "runner": "llama",
+   "template": "tower",
+   "tokenizer": "Unbabel/Tower-Plus-2B",
+   "license": "CC BY-NC-SA 4.0, https://huggingface.co/Unbabel/Tower-Plus-2B",
+   "source": {
+    "kind": "convert",
+    "hf": "Unbabel/Tower-Plus-2B",
+    "outtype": "f16",
+    "quantize": [],
+    "type": "Q4_0",
+    "model_name": "tower2b-q4",
+    "tokenizer_model_from": "xiaomi-research/GemmaX2-28-2B-v0.2"
+   },
+   "expected": {
+    "sha256": "ab8d40235cef5d5635ab7d14ac5a7edadcc80841866d7cc4c9f935813adabb7b",
+    "weights": "1cad283fee5dac2ef7453ed830c7398fbc355f086db382df38ae7ed5ac807b80"
+   }
+  },
+  {
+   "id": "gemmax2b-q4",
+   "name": "GemmaX2-28-2B-v0.2",
+   "runtime": "voxnexus",
+   "runner": "llama",
+   "template": "gemmax",
+   "tokenizer": "xiaomi-research/GemmaX2-28-2B-v0.2",
+   "license": "Gemma Terms of Use, https://huggingface.co/xiaomi-research/GemmaX2-28-2B-v0.2",
+   "source": {
+    "kind": "convert",
+    "hf": "xiaomi-research/GemmaX2-28-2B-v0.2",
+    "outtype": "f16",
+    "quantize": [],
+    "type": "Q4_0",
+    "model_name": "gemmax2b-q4"
+   },
+   "expected": {
+    "sha256": "e62e53bcc9ba7f3940ba9f687719f2f47189346763d5134831e7f97ab145a4e7",
+    "weights": "813bf5db5def2a156b9173a3927813cca45dcf2efecadd98f0282bdca04c72fe"
+   }
+  },
+  {
+   "id": "milmmt1b-q4",
+   "name": "MiLMMT-46-1B-v1.0",
+   "runtime": "voxnexus",
+   "runner": "llama",
+   "template": "milmmt",
+   "tokenizer": "xiaomi-research/MiLMMT-46-1B-v1.0",
+   "license": "Gemma Terms of Use, https://huggingface.co/xiaomi-research/MiLMMT-46-1B-v1.0",
+   "source": {
+    "kind": "convert",
+    "hf": "xiaomi-research/MiLMMT-46-1B-v1.0",
+    "outtype": "f16",
+    "quantize": [],
+    "type": "Q4_0",
+    "model_name": "milmmt1b-q4"
+   },
+   "expected": {
+    "sha256": "da3b6a9a5eeb6511a496e5bed55a86d8785572df37eacdee1375ff7fe23b599c",
+    "weights": "e3aa7f0c38adfae57f0bcee6826b27a2a41b35cb1944d638f764b873510aa275"
+   }
+  },
+  {
+   "id": "nllb600m-int4",
+   "name": "NLLB-200-distilled-600M",
+   "runtime": "ort",
+   "runner": "ort",
+   "template": "nllb",
+   "tokenizer": "facebook/nllb-200-distilled-600M",
+   "license": "CC BY-NC 4.0, https://huggingface.co/facebook/nllb-200-distilled-600M",
+   "source": {
+    "kind": "onnx-int4",
+    "hf": "facebook/nllb-200-distilled-600M"
+   },
+   "expected": {
+    "files": {
+     "encoder_model.onnx": "de874f47239d6ba9287db424b8ea0deb5f57dd713c7e0ba6016ecbe69f1eda49",
+     "decoder_model_merged.onnx": "7800a56126172d6e53cf47bc334c6e9b43c67c0423f7733c01356ee07938f47e",
+     "vocab.json": "1d44e46d244bc41306c671e3582520f889d8f1dbd073a72d3d1363ce43713c6b",
+     "sentencepiece.bpe.model": "14bb8dfb35c0ffdea7bc01e56cea38b9e3d5efcdcb9c251d6b40538e1aab555a"
+    },
+    "weights": "d28d2930d4032514654b81ee6e89c86492909f955caf76ca97cb8093ba9c1153"
+   }
+  },
+  {
+   "id": "nllb13b-int4",
+   "name": "NLLB-200-1.3B",
+   "runtime": "ort",
+   "runner": "ort",
+   "template": "nllb",
+   "tokenizer": "facebook/nllb-200-1.3B",
+   "license": "CC BY-NC 4.0, https://huggingface.co/facebook/nllb-200-1.3B",
+   "source": {
+    "kind": "onnx-int4",
+    "hf": "facebook/nllb-200-1.3B"
+   },
+   "expected": {
+    "files": {
+     "encoder_model.onnx": "44e6ae2d2feaab80d2f0c1207ede917005af0575d61a6504242fc3f15dab3411",
+     "decoder_model_merged.onnx": "29504a7e951b3cbc19633990411287c0191b756b63d416f8ed7b13e645984692",
+     "vocab.json": "1d44e46d244bc41306c671e3582520f889d8f1dbd073a72d3d1363ce43713c6b",
+     "sentencepiece.bpe.model": "14bb8dfb35c0ffdea7bc01e56cea38b9e3d5efcdcb9c251d6b40538e1aab555a"
+    },
+    "weights": "aab3dc28c2e11a3f599f2dc3d0061f34388f5ca821b5caa5afaed232d9731278"
+   }
+  }
+ ]
+}

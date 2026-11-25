@@ -1,0 +1,56 @@
+{
+  "android_ndk": "29.0.14206865",
+  "android_platform": "android-28",
+  "cmake_options": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DBUILD_SHARED_LIBS=ON",
+    "-DGGML_NATIVE=OFF",
+    "-DGGML_OPENMP=OFF",
+    "-DGGML_LLAMAFILE=OFF",
+    "-DGGML_BACKEND_DL=ON",
+    "-DGGML_CPU_ALL_VARIANTS=ON",
+    "-DGGML_CPU_REPACK=ON",
+    "-DGGML_CPU_KLEIDIAI=OFF",
+    "-DLLAMA_BUILD_TESTS=OFF",
+    "-DLLAMA_BUILD_EXAMPLES=OFF",
+    "-DLLAMA_BUILD_SERVER=OFF",
+    "-DLLAMA_OPENSSL=OFF",
+    "-DLLAMA_CURL=OFF"
+  ],
+  "runtimes": {
+    "voxnexus": {
+      "description": "this repository: our engine and every GGUF competitor except HY-MT2 1.25-bit"
+    },
+    "stq1_0": {
+      "description": "llama.cpp pull request 22836 (STQ1_0 ternary kernels) as of 2026-06-05, where GGML_TYPE_STQ1_0 = 42 as in the official HY-MT2 1.25-bit GGUF",
+      "pull_request": "https://github.com/ggml-org/llama.cpp/pull/22836",
+      "repo": "https://github.com/sjl623/llama.cpp",
+      "commit": "f8b355a9eab32a23df26ae61ff1aacf2bb44ca38",
+      "tree": "5432cb6f68e6afcd8b83eb569076290929c452b0",
+      "fallback_base_repo": "https://github.com/ggml-org/llama.cpp",
+      "fallback_base_commit": "7c158fbb4aec1bdc9c81d6ca0e785139f4826fae",
+      "fallback_patch": "patches/pr22836-f8b355a9.diff",
+      "old_batch_api": true
+    },
+    "upstream": {
+      "description": "unmodified upstream llama.cpp at the base of this repository, only for the cross-check",
+      "repo": "https://github.com/ggml-org/llama.cpp",
+      "commit": "af5c58347fdbc2cd19e65b278e81c8f528f8a175"
+    },
+    "onnxruntime": {
+      "description": "official ONNX Runtime Android package (CPU)",
+      "version": "1.29.0",
+      "url": "https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.29.0/onnxruntime-android-1.29.0.aar",
+      "sha256": "e97540ca78fe36f6fe2013f82843414fb843b6c7681fb04644cba5e1406662dd"
+    }
+  },
+  "sentencepiece": {
+    "repo": "https://github.com/google/sentencepiece",
+    "commit": "31646a467d2051eb904e0b45de3a73e91fe1c1e3"
+  },
+  "flores200": {
+    "url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+    "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+    "license": "CC BY-SA 4.0"
+  }
+}

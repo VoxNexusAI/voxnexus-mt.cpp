@@ -1,0 +1,109 @@
+{
+ "dataset": "FLORES-200 devtest",
+ "license": "CC BY-SA 4.0",
+ "attribution": "NLLB Team et al., No Language Left Behind: Scaling Human-Centered Machine Translation, 2022; FLORES-200 data by Meta, https://github.com/facebookresearch/flores",
+ "tarball_sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+ "selection": "long: whole article closest to 120 words; medium: 2 consecutive sentences of another article closest to 40 words; short: 1 sentence of a third article closest to 10 words; ties to the lowest line",
+ "cases": [
+  {
+   "id": "short-en-zh",
+   "band": "short",
+   "source": "en",
+   "target": "zh",
+   "flores_source": "eng_Latn",
+   "flores_target": "zho_Hans",
+   "text": "In late 2017, Siminoff appeared on shopping television channel QVC.",
+   "reference": "2017 年年末，西米诺夫出现在 QVC 电视销售频道。",
+   "devtest_lines": [
+    9
+   ],
+   "url": "https://en.wikinews.org/wiki/Amazon_to_buy_smart_doorbell_startup_Ring",
+   "english_words": 10
+  },
+  {
+   "id": "short-zh-en",
+   "band": "short",
+   "source": "zh",
+   "target": "en",
+   "flores_source": "zho_Hans",
+   "flores_target": "eng_Latn",
+   "text": "2017 年年末，西米诺夫出现在 QVC 电视销售频道。",
+   "reference": "In late 2017, Siminoff appeared on shopping television channel QVC.",
+   "devtest_lines": [
+    9
+   ],
+   "url": "https://en.wikinews.org/wiki/Amazon_to_buy_smart_doorbell_startup_Ring",
+   "english_words": 10
+  },
+  {
+   "id": "medium-en-zh",
+   "band": "medium",
+   "source": "en",
+   "target": "zh",
+   "flores_source": "eng_Latn",
+   "flores_target": "zho_Hans",
+   "text": "Late on Sunday, the United States President Donald Trump, in a statement delivered via the press secretary, announced US troops would be leaving Syria. The announcement was made after Trump had a phone conversation with Turkish President Recep Tayyip Erdoğan.",
+   "reference": "周日晚些时候，美国总统唐纳德·特朗普通过新闻秘书发表声明，宣布美军将撤离叙利亚。特朗普与土耳其总统雷杰普·塔伊普·埃尔多安（Recep Tayyip Erdoğan）通话后发表了声明。",
+   "devtest_lines": [
+    25,
+    26
+   ],
+   "url": "https://en.wikinews.org/wiki/US_President_Trump_announces_troop_withdrawal_from_Syria",
+   "english_words": 40
+  },
+  {
+   "id": "medium-zh-en",
+   "band": "medium",
+   "source": "zh",
+   "target": "en",
+   "flores_source": "zho_Hans",
+   "flores_target": "eng_Latn",
+   "text": "周日晚些时候，美国总统唐纳德·特朗普通过新闻秘书发表声明，宣布美军将撤离叙利亚。特朗普与土耳其总统雷杰普·塔伊普·埃尔多安（Recep Tayyip Erdoğan）通话后发表了声明。",
+   "reference": "Late on Sunday, the United States President Donald Trump, in a statement delivered via the press secretary, announced US troops would be leaving Syria. The announcement was made after Trump had a phone conversation with Turkish President Recep Tayyip Erdoğan.",
+   "devtest_lines": [
+    25,
+    26
+   ],
+   "url": "https://en.wikinews.org/wiki/US_President_Trump_announces_troop_withdrawal_from_Syria",
+   "english_words": 40
+  },
+  {
+   "id": "long-en-zh",
+   "band": "long",
+   "source": "en",
+   "target": "zh",
+   "flores_source": "eng_Latn",
+   "flores_target": "zho_Hans",
+   "text": "In 1956 Słania moved to Sweden, where three years later he began work for the Swedish Post Office and became their chief engraver. He produced over 1,000 stamps for Sweden and 28 other countries. His work is of such recognized quality and detail that he is one of the very few \"household names\" among philatelists. Some specialize in collecting his work alone. His 1,000th stamp was the magnificent \"Great Deeds by Swedish Kings\" by David Klöcker Ehrenstrahl in 2000, which is listed in the Guinness Book of World Records. He was also engaged in engraving banknotes for many countries, recent examples of his work including the Prime Ministerial portraits on the front of the new Canadian $5 and $100 bills.",
+   "reference": "1956 年，斯拉尼亚（Słania）搬到了瑞典。三年后他开始在瑞典邮局上班，成为首席邮票雕刻师。他曾为瑞典和其他 28 个国家/地区制作过 1000 多版邮票。他的作品极具辨识度，拥有高质量和丰富的细节，这也使得他成为了极少数在集邮人士中“家喻户晓”的人物之一。有些人专门收集他的作品。“他在 2000 年制作的第 1000 张邮票取材自大卫·克洛克·埃伦斯特拉尔的名画《瑞典国王的伟大功绩》，并因此入选《吉尼斯世界纪录大全》。”他还参与了许多国家的纸币雕版制作，近期作品包括加拿大新版 5 元和 100 元纸币正面的总理肖像。",
+   "devtest_lines": [
+    118,
+    119,
+    120,
+    121,
+    122
+   ],
+   "url": "https://en.wikinews.org/wiki/Noted_stamp_engraver_Czeslaw_Slania_dies_at_83",
+   "english_words": 120
+  },
+  {
+   "id": "long-zh-en",
+   "band": "long",
+   "source": "zh",
+   "target": "en",
+   "flores_source": "zho_Hans",
+   "flores_target": "eng_Latn",
+   "text": "1956 年，斯拉尼亚（Słania）搬到了瑞典。三年后他开始在瑞典邮局上班，成为首席邮票雕刻师。他曾为瑞典和其他 28 个国家/地区制作过 1000 多版邮票。他的作品极具辨识度，拥有高质量和丰富的细节，这也使得他成为了极少数在集邮人士中“家喻户晓”的人物之一。有些人专门收集他的作品。“他在 2000 年制作的第 1000 张邮票取材自大卫·克洛克·埃伦斯特拉尔的名画《瑞典国王的伟大功绩》，并因此入选《吉尼斯世界纪录大全》。”他还参与了许多国家的纸币雕版制作，近期作品包括加拿大新版 5 元和 100 元纸币正面的总理肖像。",
+   "reference": "In 1956 Słania moved to Sweden, where three years later he began work for the Swedish Post Office and became their chief engraver. He produced over 1,000 stamps for Sweden and 28 other countries. His work is of such recognized quality and detail that he is one of the very few \"household names\" among philatelists. Some specialize in collecting his work alone. His 1,000th stamp was the magnificent \"Great Deeds by Swedish Kings\" by David Klöcker Ehrenstrahl in 2000, which is listed in the Guinness Book of World Records. He was also engaged in engraving banknotes for many countries, recent examples of his work including the Prime Ministerial portraits on the front of the new Canadian $5 and $100 bills.",
+   "devtest_lines": [
+    118,
+    119,
+    120,
+    121,
+    122
+   ],
+   "url": "https://en.wikinews.org/wiki/Noted_stamp_engraver_Czeslaw_Slania_dies_at_83",
+   "english_words": 120
+  }
+ ]
+}

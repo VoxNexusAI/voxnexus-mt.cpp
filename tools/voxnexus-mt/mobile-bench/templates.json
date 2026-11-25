@@ -1,0 +1,66 @@
+{
+ "comment": "prompt of each model family, as in the usage example of its model card; {text} is the input, {src}/{tgt} the language names of the template",
+ "templates": {
+  "generic": {
+   "kind": "chat",
+   "content": "Translate the following text from {src} to {tgt}. Output only the translation.\n\n{text}",
+   "names": {"en": "English", "zh": "Chinese"},
+   "reference": "no translation prompt in the model card; plain instruction in the user turn of the chat template"
+  },
+  "qwen": {
+   "kind": "chat",
+   "content": "Translate the following text from {src} to {tgt}. Output only the translation.\n\n{text}",
+   "names": {"en": "English", "zh": "Chinese"},
+   "chat_kwargs": {"enable_thinking": false},
+   "stop_on_tokenizer_eos": true,
+   "reference": "no translation prompt in the model card; thinking disabled through the chat template"
+  },
+  "tower": {
+   "kind": "chat",
+   "content": "Translate the following {src} source text to {tgt}:\n{src}: {text}\n{tgt}: ",
+   "names": {"en": "English", "zh": "Chinese"},
+   "reference": "https://huggingface.co/Unbabel/Tower-Plus-2B (usage example)"
+  },
+  "hymt": {
+   "kind": "chat",
+   "content": "将以下文本翻译为{tgt}，注意只需要输出翻译后的结果，不要额外解释：\n\n{text}",
+   "names": {"en": "英语", "zh": "中文"},
+   "reference": "https://huggingface.co/tencent/Hy-MT2-1.8B (default translation prompt, Chinese version)"
+  },
+  "index": {
+   "kind": "chat",
+   "content": "请将以下文本翻译为{tgt}，直接输出翻译结果，不要进行任何解释。\n\n{text}",
+   "names": {"en": "英语", "zh": "中文"},
+   "chat_kwargs": {"enable_thinking": false},
+   "reference": "https://huggingface.co/IndexTeam/Index-Translate-2B (usage example)"
+  },
+  "plamo": {
+   "kind": "chat",
+   "content": "{text}",
+   "names": {"en": "en", "zh": "zh"},
+   "chat_kwargs_languages": true,
+   "reference": "https://huggingface.co/pfnet/plamo-3-translate-2b (usage example, source_lang and target_lang given)"
+  },
+  "gemmax": {
+   "kind": "raw",
+   "content": "Translate this from {src} to {tgt}:\n{src}: {text}\n{tgt}:",
+   "names": {"en": "English", "zh": "Chinese"},
+   "reference": "https://huggingface.co/xiaomi-research/GemmaX2-28-2B-v0.2 (usage example, add_special_tokens=False)"
+  },
+  "milmmt": {
+   "kind": "raw",
+   "content": "Translate this from {src} to {tgt}:\n{src}: {text}\n{tgt}:",
+   "names": {"en": "English", "zh": "Chinese (Simplified)"},
+   "reference": "https://huggingface.co/xiaomi-research/MiLMMT-46-1B-v1.0 (usage example, add_special_tokens=False)"
+  },
+  "nllb": {
+   "kind": "nllb",
+   "names": {"en": "eng_Latn", "zh": "zho_Hans"},
+   "reference": "https://huggingface.co/facebook/nllb-200-distilled-600M (source language token, target language as the first decoder token)"
+  },
+  "voxnexus": {
+   "kind": "voxnexus",
+   "reference": "tools/voxnexus-mt/README.md (language codes, the library builds the prompt)"
+  }
+ }
+}

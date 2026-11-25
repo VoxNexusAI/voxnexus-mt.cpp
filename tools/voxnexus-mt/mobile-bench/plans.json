@@ -1,0 +1,12 @@
+{
+ "comment": "one session runs our engine and two competitors on the same phone, in a rotated order per input and mode",
+ "anchor": "voxnexus-mt",
+ "plans": {
+  "p1": ["tower2b-q4", "plamo08b-q4"],
+  "p2": ["gemmax2b-q4", "milmmt1b-q4"],
+  "p3": ["plamo2b-q4", "qwen2b-q4"],
+  "p4": ["index2b-q4", "gemma1b-qat"],
+  "p5": ["nllb13b-int4", "nllb600m-int4"],
+  "p6": ["hymt125", "hymt18b-q4"]
+ }
+}
