@@ -94,10 +94,13 @@ The runner checks that the runtime tokenizer gives the same ids. The official Ge
 - Speed and memory run in separate processes. The memory process samples `Rss`, `Pss` and `SwapPss` of `/proc/self/smaps_rollup` every 20 ms.
 - For each input and mode, the models of the session run back to back in a rotated order.
 
-**Thermal and frequency.** Phones throttle silently: the kernel lowers the frequency cap of a core (`scaling_max_freq`) while the Android thermal status still reads 0.
+**Thermal and frequency.** Phones throttle silently: the kernel lowers the frequency cap of a core (`scaling_max_freq`) while the Android thermal status still reads 0. A competitor call can take a minute on one core. Eight such calls back to back lower the cap of some phones to about 55% of the maximum, while our engine's calls of a few seconds do not. Without a gate, long calls would be measured on a slower core than short ones.
 
-- Before each process, [bench.py](bench.py) waits until the thermal status is 0 **and** the cap of the bench core is back at its hardware maximum (`cpuinfo_max_freq`), at most 180 s. Processes that still start capped are flagged (`start_capped`).
-- Every call records the cap before and after it (`max_freq_khz`), so throttling during a run is visible in the data (`lowest_cap_khz` per cell).
+- **Cool-down gate.** A call starts only when the thermal status is 0 **and** the cap of the bench core is at least 95% of its hardware maximum (`cpuinfo_max_freq`). The gate waits at most 180 s.
+  - The runner applies it before every call of a speed process, warm-up calls included (`cool_wait_ms`; `cool_capped` if the 180 s passed first).
+  - [bench.py](bench.py) applies it before every process (`cool_wait_s`, `start_capped`).
+  - Memory processes have no gate inside the process, because peak memory does not depend on the clock.
+- **Recording.** Every call records the cap before and after it (`max_freq_khz`). A long call can still heat the core until the cap drops; this is part of that model's cost and is reported per cell (`calls_capped_at_end`, `lowest_cap_at_end`) and per model in the summary.
 
 **Acceptance.** Every call is checked by `validate()` in [protocol.py](protocol.py):
 
@@ -111,6 +114,7 @@ The runner checks that the runtime tokenizer gives the same ids. The official Ge
 **Pre-registered rules:**
 
 - A process that fails validation or hits the 512-token limit is reported as failed. It is not dropped and not replaced by another input.
+- A process is repeated only after a connection failure: `adb` itself failed (exit code 255) or the host timed out, and the calls it returned are valid (`retryable()` in [protocol.py](protocol.py)). The next attempt on the same output directory runs that input and mode again for all models of the session, so the comparison stays within one attempt. Every attempt is kept (`attempt`, `used` in `cells.csv`).
 - A session is repeated once if the geometric mean of our engine's wall time over the 6 inputs is more than 10% away from the median of all sessions on that phone (`sessions.csv`, column `rerun`).
 
 **Metrics.** Every runner computes them the same way:

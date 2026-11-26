@@ -2,8 +2,10 @@
 # Runs one plan (our engine and two competitors, plans.json) on one Android phone over adb and records every call.
 # Protocol: one bound CPU core, 1 thread, poll 0, greedy decoding, at most 512 output tokens, 180 s per request; one process
 # per (model, input, mode) with 2 warm-up and ROUNDS measured calls; speed and memory (20 ms PSS sampling) in separate
-# processes; the models of a plan run back to back in a rotated order for every input and mode. Before each process the
-# script waits until the thermal status is 0 and the frequency cap of the core is back at its maximum (at most --cool-wait s).
+# processes; the models of a plan run back to back in a rotated order for every input and mode. Cool-down gate: before each
+# process, and in speed processes before every call, the thermal status must be 0 and the frequency cap of the core at least
+# 95% of its maximum (at most --cool-wait s). A group (input, mode) with a connection failure is run again by the next
+# attempt with the same OUT; every attempt is kept.
 # Needs WORK from build.sh and prepare_models.py. Results: OUT/results.json, OUT/metadata.json, raw output in OUT/raw/.
 # usage: bench.py WORK --serial SERIAL --plan p1 --out DIR [--cases ID,...] [--core N] [--rounds 6] [--pause 15] [--cool-wait 180]
 import argparse
@@ -16,7 +18,7 @@ import shlex
 import subprocess
 import time
 
-from protocol import choose_core, validate
+from protocol import COOL_MIN_CAP, choose_core, retryable, validate
 
 HERE = pathlib.Path(__file__).resolve().parent
 MODES = ('speed', 'memory')
@@ -60,12 +62,12 @@ class Device:
 
 
 def cool_down(dev, core, hw_max, limit):
-    """waits until the thermal status is 0 and the core's frequency cap is its hardware maximum; returns the wait (s),
-    the thermal status, the [current, cap] frequency and whether the cap was still lowered"""
+    """waits until the thermal status is 0 and the core's frequency cap is at least COOL_MIN_CAP of its hardware maximum;
+    returns the wait (s), the thermal status, the [current, cap] frequency and whether the cap was still lowered"""
     waited = 0.0
     while True:
         status, freq = dev.thermal(), dev.freq(core)
-        capped = bool(freq and hw_max and freq[1] < hw_max)
+        capped = bool(freq and hw_max and freq[1] < COOL_MIN_CAP * hw_max)
         if (status <= 0 and not capped) or waited >= limit:
             return waited, status, freq, capped
         time.sleep(5)
@@ -133,13 +135,15 @@ def groups(models, cases):
     return out
 
 
-def run_process(dev, rem, m, case_id, mode, core, rounds, raw):
+def run_process(dev, rem, m, case_id, mode, core, rounds, cool_wait, raw):
+    """one runner process; the gate before every call runs in speed processes only (memory does not depend on the clock)"""
     model_path = f'{rem}/models/{m["id"]}' + ('' if m['runner'] == 'ort' else '/model.gguf')
+    gate = int(cool_wait) if mode == 'speed' else 0
     cmd = (f'cd {rem}/stage/{m["runtime"]} && LD_LIBRARY_PATH=. ./{m["runner"]}-runner {model_path} '
-           f'{rem}/prompts/{m["id"]}/{case_id}.json {core} {mode} {rounds} 1')
+           f'{rem}/prompts/{m["id"]}/{case_id}.json {core} {mode} {rounds} 1 {gate}')
     t0 = time.time()
     try:
-        r = subprocess.run(dev.adb + ['shell', cmd], capture_output=True, text=True, timeout=2700)
+        r = subprocess.run(dev.adb + ['shell', cmd], capture_output=True, text=True, timeout=(2 + rounds) * (180 + gate) + 600)
         out, err, rc = r.stdout, r.stderr, r.returncode
     except subprocess.TimeoutExpired as e:
         out, err, rc = e.stdout or '', 'HOST TIMEOUT', -9
@@ -168,7 +172,7 @@ def main():
     ap.add_argument('--core', type=int)
     ap.add_argument('--rounds', type=int, default=6)
     ap.add_argument('--pause', type=float, default=15, help='seconds between processes')
-    ap.add_argument('--cool-wait', type=float, default=180, help='longest wait before a process for thermal status 0 and an uncapped core')
+    ap.add_argument('--cool-wait', type=int, default=180, help='longest wait of the cool-down gate (s)')
     args = ap.parse_args()
     work = args.work.resolve()
     out = args.out.resolve()
@@ -186,8 +190,14 @@ def main():
     todo = groups(ids, cases)
     results_path = out / 'results.json'
     results = json.loads(results_path.read_text()) if results_path.exists() else []
-    done = {(r['group'], r['model']) for r in results if r['accepted']}
-    todo = [g for g in todo if not all((g['key'], m) in done for m in g['order'])]
+    final = {(r['group'], r['model']) for r in results if r['accepted'] or not retryable(r['exit_code'], r['reasons'])}
+    todo = [g for g in todo if not all((g['key'], m) in final for m in g['order'])]
+    if not todo:
+        log.info('nothing to do: every process of %s has a final result', out)
+        return
+    meta_path = out / 'metadata.json'
+    prev = json.loads(meta_path.read_text()) if meta_path.exists() else None
+    attempt = len(prev['attempts']) if prev else 0
 
     dev = Device(args.serial, args.adb)
     ident = identity(dev)
@@ -199,6 +209,12 @@ def main():
 
     files = assets(work, models, cases)
     hashes = {k: sha256(v) for k, v in files.items()}
+    git = ['git', '-C', str(HERE)]
+    commit = subprocess.run(git + ['rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    clean = not subprocess.run(git + ['status', '--porcelain', '--', '.'], capture_output=True, text=True).stdout.strip()
+    if prev and (prev['asset_sha256'] != hashes or prev['harness_commit'] != commit or prev['rounds'] != args.rounds
+                 or prev['cool_wait_s'] != args.cool_wait):
+        raise RuntimeError(f'{out} was started with other files, harness or settings; use a new --out')
     rem = f'{REMOTE}/{out.name}'
     dev.shell(f'rm -rf {rem}; mkdir -p ' + ' '.join(sorted({f'{rem}/{pathlib.PurePosixPath(k).parent}' for k in files})))
     t0 = time.time()
@@ -214,18 +230,20 @@ def main():
     dev.shell(f'chmod 755 {rem}/stage/*/*-runner {rem}/stage/*/llama-bench 2>/dev/null; true')
     log.info('pushed and verified %d files in %.0f s', len(files), time.time() - t0)
 
-    meta = {'plan': args.plan, 'models': ids, 'identity': ident, 'cpus': cpus, 'core': core, 'core_source': core_source,
-            'rounds': args.rounds, 'warmups': 2, 'pause_s': args.pause, 'cool_wait_s': args.cool_wait, 'core_hw_max_khz': hw_max,
-            'asset_sha256': hashes, 'build_info': json.loads((work / 'build-info.json').read_text()),
-            'harness_commit': subprocess.run(['git', '-C', str(HERE), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()}
-    (out / 'metadata.json').write_text(json.dumps(meta, indent=1) + '\n')
+    meta = prev or {'plan': args.plan, 'models': ids, 'rounds': args.rounds, 'warmups': 2, 'pause_s': args.pause,
+                    'cool_wait_s': args.cool_wait, 'cool_min_cap': COOL_MIN_CAP, 'asset_sha256': hashes,
+                    'build_info': json.loads((work / 'build-info.json').read_text()), 'harness_commit': commit, 'attempts': []}
+    meta['attempts'].append({'attempt': attempt, 'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'identity': ident,
+                             'cpus': cpus, 'core': core, 'core_source': core_source, 'core_hw_max_khz': hw_max,
+                             'harness_clean': clean, 'groups': [g['key'] for g in todo]})
+    meta_path.write_text(json.dumps(meta, indent=1) + '\n')
 
     for g in todo:
         for mid in g['order']:
             m = registry[mid]
             waited, status, f0, capped = cool_down(dev, core, hw_max, args.cool_wait)
-            raw = out / 'raw' / f'{mid}-{g["case"]}-{g["mode"]}.txt'
-            items, rc, host_s = run_process(dev, rem, m, g['case'], g['mode'], core, args.rounds, raw)
+            raw = out / 'raw' / (f'{mid}-{g["case"]}-{g["mode"]}' + (f'.a{attempt}' if attempt else '') + '.txt')
+            items, rc, host_s = run_process(dev, rem, m, g['case'], g['mode'], core, args.rounds, args.cool_wait, raw)
             f1 = dev.freq(core)
             rows = [x for x in items if x.get('kind') == 'run' and not x.get('warmup')]
             load = next((x for x in items if x.get('kind') == 'load'), None)
@@ -236,19 +254,21 @@ def main():
                 reasons.append('run_indices')
             if len({row.get('text_hex') for row in rows}) > 1:
                 reasons.append('outputs_differ_between_runs')
-            results.append({'group': g['key'], 'model': mid, 'case': g['case'], 'mode': g['mode'], 'order': g['order'], 'load': load,
-                            'rows': rows, 'exit_code': rc, 'host_s': round(host_s, 1), 'cool_wait_s': waited, 'thermal_before': status,
-                            'start_capped': capped, 'freq_khz': {'before': f0, 'after': f1}, 'accepted': not reasons,
-                            'reasons': reasons, 'raw': raw.name})
+            results.append({'attempt': attempt, 'group': g['key'], 'model': mid, 'case': g['case'], 'mode': g['mode'], 'order': g['order'],
+                            'load': load, 'rows': rows, 'exit_code': rc, 'host_s': round(host_s, 1), 'cool_wait_s': waited,
+                            'thermal_before': status, 'start_capped': capped, 'freq_khz': {'before': f0, 'after': f1},
+                            'accepted': not reasons, 'reasons': reasons, 'retryable': retryable(rc, reasons), 'raw': raw.name})
             results_path.write_text(json.dumps(results) + '\n')
             walls = sorted(r['wall_ms'] for r in rows)
             caps = [x['max_freq_khz'][1] for x in rows if x.get('max_freq_khz')]
-            log.info('%s %s %s %s wall~%s ms, waited %.0f s, lowest cap %s kHz', mid, g['case'], g['mode'], 'ok' if not reasons else f'REJECTED {reasons}',
-                     f'{walls[len(walls)//2]:.0f}' if walls else '-', waited, min(caps) if caps else '-')
+            gate = [x.get('cool_wait_ms') or 0 for x in rows]
+            log.info('%s %s %s %s wall~%s ms, waited %.0f s + %.0f s in calls (%d capped), lowest cap %s kHz', mid, g['case'], g['mode'],
+                     'ok' if not reasons else f'REJECTED {reasons}', f'{walls[len(walls)//2]:.0f}' if walls else '-', waited,
+                     sum(gate) / 1000, sum(bool(x.get('cool_capped')) for x in rows), min(caps) if caps else '-')
             time.sleep(args.pause)
     dev.shell(f'rm -rf {rem}', timeout=300, check=False)
-    accepted = sum(r['accepted'] for r in results)
-    log.info('done: %d of %d processes accepted', accepted, len(results))
+    accepted = sum(r['accepted'] for r in results if r['attempt'] == attempt)
+    log.info('attempt %d done: %d of %d processes accepted', attempt, accepted, sum(r['attempt'] == attempt for r in results))
 
 
 if __name__ == '__main__':

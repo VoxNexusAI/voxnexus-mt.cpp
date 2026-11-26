@@ -23,11 +23,14 @@ using json       = nlohmann::json;
 using bench_clock = std::chrono::steady_clock;
 
 // format of the JSON rows written by every runner
-static const int BENCH_SCHEMA_VERSION = 1;
+static const int BENCH_SCHEMA_VERSION = 2;
 
 // generation limit and default request deadline, the same for every runner
 static const int BENCH_MAX_OUTPUT_TOKENS = 512;
 static const int BENCH_DEFAULT_TIMEOUT_MS = 180000;
+
+// a timed call starts only when the frequency cap of the bench core is at least this share of its hardware maximum
+static const double BENCH_COOL_MIN_CAP = 0.95;
 
 inline double ms_since(bench_clock::time_point t) {
     return std::chrono::duration<double, std::milli>(bench_clock::now() - t).count();
@@ -121,14 +124,48 @@ inline int thermal_status() {
 #endif
 }
 
-// frequency cap of a CPU (scaling_max_freq, kHz), lowered by the kernel when the phone throttles; -1 if not readable
-inline long core_max_freq_khz(int core) {
+inline long cpufreq_khz(int core, const char * name) {
     if (core < 0) {
         return -1;
     }
-    std::ifstream f("/sys/devices/system/cpu/cpu" + std::to_string(core) + "/cpufreq/scaling_max_freq");
+    std::ifstream f("/sys/devices/system/cpu/cpu" + std::to_string(core) + "/cpufreq/" + name);
     long v = -1;
     return (f >> v) ? v : -1;
+}
+
+// frequency cap of a CPU (scaling_max_freq, kHz), lowered by the kernel when the phone throttles; -1 if not readable
+inline long core_max_freq_khz(int core) {
+    return cpufreq_khz(core, "scaling_max_freq");
+}
+
+struct cool_result {
+    double waited_ms = 0;
+    bool   capped    = false; // the limit passed before the core was cool
+};
+
+// cool-down gate before a call: waits until the Android thermal status is none (0) and the frequency cap of the core is
+// at least BENCH_COOL_MIN_CAP of its hardware maximum (cpuinfo_max_freq), polling every 500 ms, at most limit_ms
+// without it, the heat of the previous calls lowers the cap, and long calls are measured on a slower core than short ones
+inline cool_result cool_gate(int core, int limit_ms) {
+    cool_result r;
+    if (core < 0 || limit_ms <= 0) {
+        return r;
+    }
+    const long hw_max = cpufreq_khz(core, "cpuinfo_max_freq");
+    const auto t0     = bench_clock::now();
+    while (true) {
+        const long cap   = core_max_freq_khz(core);
+        const bool cool  = thermal_status() <= 0 && (hw_max <= 0 || cap < 0 || cap >= BENCH_COOL_MIN_CAP*hw_max);
+        r.waited_ms = ms_since(t0);
+        if (cool) {
+            return r;
+        }
+        if (r.waited_ms >= limit_ms) {
+            r.capped = true;
+            return r;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+    }
 }
 
 // length of the longest prefix of s made of complete UTF-8 characters, throws on invalid UTF-8
@@ -262,6 +299,7 @@ struct run_context {
     int  thermal_before = -1;
     int  cpu_start  = -1;
     long max_freq_before = -1;
+    cool_result cool;
 };
 
 inline json run_row(const json & c, const run_context & rc, int timeout_ms) {
@@ -271,6 +309,7 @@ inline json run_row(const json & c, const run_context & rc, int timeout_ms) {
         { "selected_cpu", rc.core }, { "cpu_start", rc.cpu_start }, { "cpu_end", sched_getcpu() },
         { "affinity_verified", bind_core(rc.core, false) }, { "request_timeout_ms", timeout_ms },
         { "max_freq_khz", { rc.max_freq_before, core_max_freq_khz(rc.core) } },
+        { "cool_wait_ms", rc.cool.waited_ms }, { "cool_capped", rc.cool.capped },
     };
 }
 
@@ -285,17 +324,19 @@ inline const char * run_status(bool eos, const std::string & text) {
     return text.empty() ? "empty" : "ok";
 }
 
-// parses the common command line MODEL CASE_JSON CPU MODE ROUNDS THREADS
+// parses the common command line MODEL CASE_JSON CPU MODE ROUNDS THREADS [COOL_WAIT_S]
+// COOL_WAIT_S > 0: the cool-down gate runs before every call (warm-up and measured), for at most that many seconds
 struct runner_args {
     std::string model, cases_path, mode;
     int  core = -1, rounds = 6, threads = 1;
     bool memory = false;
     int  warmups = 2;
+    int  cool_wait_ms = 0;
 };
 
 inline runner_args parse_runner_args(int argc, char ** argv) {
-    if (argc != 7) {
-        throw std::invalid_argument("usage: MODEL CASE_JSON CPU MODE(speed|memory) ROUNDS THREADS");
+    if (argc != 7 && argc != 8) {
+        throw std::invalid_argument("usage: MODEL CASE_JSON CPU MODE(speed|memory) ROUNDS THREADS [COOL_WAIT_S]");
     }
     runner_args a;
     a.model      = argv[1];
@@ -314,7 +355,28 @@ inline runner_args parse_runner_args(int argc, char ** argv) {
         throw std::invalid_argument("a bound CPU requires THREADS = 1");
     }
     a.memory = a.mode == "memory";
+    if (argc == 8) {
+        const int s = std::stoi(argv[7]);
+        if (s < 0 || s > 1800) {
+            throw std::invalid_argument("COOL_WAIT_S outside 0..1800");
+        }
+        a.cool_wait_ms = 1000*s;
+    }
     return a;
+}
+
+// header of call `run`: passes the cool-down gate, then records the state at the start of the call
+inline run_context begin_call(const runner_args & a, int run) {
+    run_context rc;
+    rc.cool            = cool_gate(a.core, a.cool_wait_ms);
+    rc.core            = a.core;
+    rc.threads         = a.threads;
+    rc.run             = run;
+    rc.warmup          = run < a.warmups;
+    rc.thermal_before  = thermal_status();
+    rc.cpu_start       = sched_getcpu();
+    rc.max_freq_before = core_max_freq_khz(a.core);
+    return rc;
 }
 
 inline json read_cases(const std::string & path) {

@@ -1,5 +1,5 @@
 // benchmark runner for NLLB-200 on ONNX Runtime (CPU), same rows as llama-runner
-// usage: ort-runner MODEL_DIR CASE_JSON CPU MODE ROUNDS THREADS
+// usage: ort-runner MODEL_DIR CASE_JSON CPU MODE ROUNDS THREADS [COOL_WAIT_S]
 // MODEL_DIR holds encoder_model.onnx, decoder_model_merged.onnx (with past key/values), sentencepiece.bpe.model and
 // vocab.json (Hugging Face token id -> piece); a case needs id, text, source, target and input_tokens
 
@@ -191,14 +191,7 @@ int main(int argc, char ** argv) {
             const std::string target     = c.at("target");
             std::vector<int64_t> previous;
             for (int run = 0; run < a.warmups + a.rounds; ++run) {
-                run_context rc;
-                rc.core           = a.core;
-                rc.threads        = a.threads;
-                rc.run            = run;
-                rc.warmup         = run < a.warmups;
-                rc.thermal_before = thermal_status();
-                rc.cpu_start      = sched_getcpu();
-                rc.max_freq_before = core_max_freq_khz(a.core);
+                const run_context rc = begin_call(a, run);
                 memory_sampler mem;
                 if (a.memory && !rc.warmup) {
                     mem.start();

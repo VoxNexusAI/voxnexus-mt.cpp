@@ -1,7 +1,13 @@
 # Acceptance rules of the benchmark: a run row is valid only if validate() returns no reasons.
 import math
 
-SCHEMA = 1
+SCHEMA = 2
+# a call starts only when the frequency cap of the bench core is at least this share of its hardware maximum
+# (the same constant as BENCH_COOL_MIN_CAP in runners/telemetry.hpp)
+COOL_MIN_CAP = 0.95
+# exit codes that mean the connection to the phone failed, not the model: adb's own error (255) and the host timeout (-9)
+TRANSPORT_EXIT_CODES = (255, -9)
+PROCESS_REASONS = ('process_failed_or_incomplete', 'run_indices')
 LEAKS = ('<think>', '</think>', '<|im_end|>', '<|im_start|>', '<start_of_turn>', '<end_of_turn>', '<|endoftext|>', '</s>')
 OPTIONAL_TIMES = ('visible_ttft_ms', 'tokenize_ms', 'prefill_ms', 'decode_ms', 'decode_tps', 'library_total_ms')
 
@@ -57,8 +63,11 @@ def validate(row, case_id, mode, threads=1):
         reasons.add('control_bytes')
     if any(t in text for t in LEAKS):
         reasons.add('control_token_leak')
-    if mode == 'speed' and (row.get('memory_samples') or 0) > 0:
-        reasons.add('sampling_in_speed')
+    if mode == 'speed':
+        if (row.get('memory_samples') or 0) > 0:
+            reasons.add('sampling_in_speed')
+        if not finite(row.get('cool_wait_ms'), False) or not isinstance(row.get('cool_capped'), bool):
+            reasons.add('missing_cool_gate')
     if mode == 'memory':
         if (row.get('memory_samples') or 0) < 2 or row.get('memory_read_errors'):
             reasons.add('memory_sampling')
@@ -66,3 +75,9 @@ def validate(row, case_id, mode, threads=1):
             if not finite((row.get('memory') or {}).get(k), True):
                 reasons.add('missing_memory_' + k)
     return sorted(reasons)
+
+
+def retryable(exit_code, reasons):
+    """a failed process may be repeated only when the connection to the phone failed and the calls it returned are valid;
+    every other failure is final and reported"""
+    return exit_code in TRANSPORT_EXIT_CODES and bool(reasons) and set(reasons) <= set(PROCESS_REASONS)

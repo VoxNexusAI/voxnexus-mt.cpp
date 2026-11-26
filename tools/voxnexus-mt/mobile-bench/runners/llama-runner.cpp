@@ -1,5 +1,5 @@
 // benchmark runner for decoder-only GGUF models on llama.cpp: greedy decoding of fixed prompts, one JSON row per call
-// usage: llama-runner MODEL CASE_JSON CPU MODE ROUNDS THREADS
+// usage: llama-runner MODEL CASE_JSON CPU MODE ROUNDS THREADS [COOL_WAIT_S]
 
 #include "telemetry.hpp"
 
@@ -192,14 +192,7 @@ int main(int argc, char ** argv) {
             const int         timeout_ms = request_timeout_ms(c);
             std::vector<int>  previous;
             for (int run = 0; run < a.warmups + a.rounds; ++run) {
-                run_context rc;
-                rc.core           = a.core;
-                rc.threads        = a.threads;
-                rc.run            = run;
-                rc.warmup         = run < a.warmups;
-                rc.thermal_before = thermal_status();
-                rc.cpu_start      = sched_getcpu();
-                rc.max_freq_before = core_max_freq_khz(a.core);
+                const run_context rc = begin_call(a, run);
                 memory_sampler mem;
                 if (a.memory && !rc.warmup) {
                     mem.start();
