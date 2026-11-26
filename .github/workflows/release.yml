@@ -55,9 +55,22 @@ jobs:
           mv "stage/$PKG/bin" stage/bin-all
           mkdir "stage/$PKG/bin"
           cp -P stage/bin-all/voxnexus-mt-* stage/bin-all/llama-quantize stage/bin-all/libggml-* "stage/$PKG/bin/"
+          # and the libraries they need: drop those of the llama.cpp tools that are not packaged
+          find "stage/$PKG/lib" -name 'libllama-*-impl.so*' ! -name 'libllama-quantize-impl.so*' -delete
+          rm -f "stage/$PKG"/lib/libmtmd.so* "stage/$PKG"/include/mtmd*.h
           cp LICENSE README.md "stage/$PKG/"
           # check that the installed CLI finds its libraries
           "stage/$PKG/bin/voxnexus-mt-cli" --help
+          "stage/$PKG/bin/llama-quantize" --help > /dev/null || [ $? -eq 1 ]
+          # a program built against the package and run from another directory must find the CPU backend modules:
+          # a GGUF with only the architecture key passes the checks before the backends and then fails to load
+          mkdir -p "$RUNNER_TEMP/app"
+          cc -O2 -I"stage/$PKG/include" tools/voxnexus-mt/example/simple.c -L"stage/$PKG/lib" -lvoxnexus-mt \
+             -Wl,-rpath,"$PWD/stage/$PKG/lib" -o "$RUNNER_TEMP/app/simple"
+          python3 -c "import struct, sys; k, v = b'general.architecture', b't5gemma2'; sys.stdout.buffer.write(b'GGUF' + struct.pack('<IQQ', 3, 0, 1) + struct.pack('<Q', len(k)) + k + struct.pack('<IQ', 8, len(v)) + v)" > "$RUNNER_TEMP/app/arch-only.gguf"
+          (cd "$RUNNER_TEMP/app" && ! ./simple arch-only.gguf) 2>&1 | tee "$RUNNER_TEMP/app/simple.log"
+          grep -q "failed to load model" "$RUNNER_TEMP/app/simple.log"
+          if grep -q "no CPU backend" "$RUNNER_TEMP/app/simple.log"; then exit 1; fi
           tar -czvf "$PKG.tar.gz" -C stage "$PKG"
 
       - name: Upload package
@@ -123,6 +136,9 @@ jobs:
           mv "stage/$PKG/bin" stage/bin-all
           mkdir "stage/$PKG/bin"
           cp -P stage/bin-all/voxnexus-mt-* stage/bin-all/llama-quantize stage/bin-all/libggml-* "stage/$PKG/bin/"
+          # and the libraries they need: drop those of the llama.cpp tools that are not packaged
+          find "stage/$PKG/lib" -name 'libllama-*-impl.so*' ! -name 'libllama-quantize-impl.so*' -delete
+          rm -f "stage/$PKG"/lib/libmtmd.so* "stage/$PKG"/include/mtmd*.h
           # the libraries are built with ANDROID_STL=c++_shared
           NDK_PREBUILT="$ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64"
           cp "$NDK_PREBUILT/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so" "stage/$PKG/lib/"
