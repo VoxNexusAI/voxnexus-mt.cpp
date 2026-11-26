@@ -41,7 +41,7 @@ typedef struct voxnexus_mt_context voxnexus_mt_context;
 enum voxnexus_mt_status {
     VOXNEXUS_MT_OK                      = 0,
     VOXNEXUS_MT_ERROR_INVALID_ARGUMENT  = 1, // NULL pointer, empty text, invalid parameter
-    VOXNEXUS_MT_ERROR_MODEL_LOAD        = 2, // file missing, unreadable or not a valid GGUF
+    VOXNEXUS_MT_ERROR_MODEL_LOAD        = 2, // file missing, unreadable or not a valid GGUF, or no CPU backend found
     VOXNEXUS_MT_ERROR_MODEL_UNSUPPORTED = 3, // valid GGUF, but not a compatible translation model
     VOXNEXUS_MT_ERROR_LANGUAGE          = 4, // unknown language or not supported by the model
     VOXNEXUS_MT_ERROR_INPUT_TOO_LONG    = 5, // the text needs more tokens than the encoder accepts

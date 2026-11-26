@@ -28,6 +28,10 @@
 #endif
 #endif
 
+#if !defined(_WIN32)
+#include <dlfcn.h>
+#endif
+
 namespace {
 
 // short codes accepted for the language tags of the model (<src=xxx_Xxxx>, <tgt=xxx_Xxxx>)
@@ -112,12 +116,38 @@ void log_info(const char * fmt, ...) {
     log_callback(GGML_LOG_LEVEL_INFO, buf, nullptr);
 }
 
+// directory of the file that holds this library (the shared library, or the executable it is linked into), "" if unknown
+std::string library_dir() {
+#if !defined(_WIN32)
+    Dl_info info{};
+    if (dladdr((const void *) &voxnexus_mt_default_params, &info) && info.dli_fname) {
+        const std::string path = info.dli_fname;
+        const size_t slash = path.find_last_of('/');
+        if (slash != std::string::npos) {
+            return path.substr(0, slash);
+        }
+    }
+#endif
+    return "";
+}
+
 void init_backend_once() {
     static std::once_flag once;
     std::call_once(once, []() {
         llama_log_set(log_callback, nullptr);
+        // loads the backends once, from ggml's default search paths: the directory of the executable and the current directory
         llama_backend_init();
-        ggml_backend_load_all();
+        if (ggml_backend_reg_count() == 0) {
+            // builds with GGML_BACKEND_DL keep the CPU backend in modules (libggml-cpu-*.so) loaded at run time; also look
+            // next to this library and in the bin/ directory beside its lib/ directory (the layout of an installed prefix)
+            const std::string dir = library_dir();
+            if (!dir.empty()) {
+                ggml_backend_load_all_from_path(dir.c_str());
+                if (ggml_backend_reg_count() == 0) {
+                    ggml_backend_load_all_from_path((dir + "/../bin").c_str());
+                }
+            }
+        }
     });
 }
 
@@ -625,6 +655,11 @@ enum voxnexus_mt_status voxnexus_mt_init(
     }
 
     init_backend_once();
+    if (ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_CPU) == nullptr) {
+        set_error("no CPU backend found: this build loads it at run time from the libggml-cpu-*.so files, keep them next to "
+                  "libvoxnexus-mt, in the bin/ directory beside its lib/ directory, next to the executable or in the current directory");
+        return VOXNEXUS_MT_ERROR_MODEL_LOAD;
+    }
 
     auto * ctx = new voxnexus_mt_context();
     ctx->params = p;

@@ -57,6 +57,8 @@ cmake --build build-android -j --target voxnexus-mt-cli \
 
 Copy the libraries of `build-android/bin` (the `libggml-cpu-android_*.so` variants next to the executable) and `libc++_shared.so` of the NDK to the device, and run with `LD_LIBRARY_PATH` set to that directory.
 
+With `GGML_BACKEND_DL=ON` (this Android build and the release packages) the CPU backend is not linked into the library: it is one of the `libggml-cpu-*.so` modules, chosen for the CPU when the first model is loaded. `voxnexus_mt_init()` looks for them next to the executable, in the current directory, next to `libvoxnexus-mt` and in the `bin/` directory beside the `lib/` directory of `libvoxnexus-mt` (the layout of `cmake --install` and of the release packages). In an Android app, put them with the other native libraries and let the installer extract them (`jniLibs { useLegacyPackaging = true }`), because they are opened from the file system; without extraction, call `ggml_backend_load_all_from_path()` with a directory that holds them before `voxnexus_mt_init()`.
+
 ## Languages
 
 The languages are read from the model: every `<src=xxx_Xxxx>` / `<tgt=xxx_Xxxx>` token pair of the vocabulary is one language. Use the short code, an alias or the model tag; case and `-`/`_` do not matter:
@@ -165,7 +167,7 @@ The result also reports the token counts and the timings of the call (`t_encode_
 
 | status | typical cause | what to do |
 | --- | --- | --- |
-| `VOXNEXUS_MT_ERROR_MODEL_LOAD` | the path is wrong, the file is not a GGUF or is damaged | check the path, re-download the model |
+| `VOXNEXUS_MT_ERROR_MODEL_LOAD` | the path is wrong, the file is not a GGUF or is damaged; or, in a `GGML_BACKEND_DL` build, no `libggml-cpu-*.so` module was found (the message says so) | check the path, re-download the model; keep the modules where the section on Android describes |
 | `VOXNEXUS_MT_ERROR_MODEL_UNSUPPORTED` | the GGUF is not a `t5gemma2` model or has no language tokens | use a compatible model |
 | `VOXNEXUS_MT_ERROR_LANGUAGE` | unknown source or target code | use a code listed in the message or by `--list-languages` |
 | `VOXNEXUS_MT_ERROR_INPUT_TOO_LONG` | the text needs more than `max_input_tokens` tokens | split the text, e.g. by sentence |

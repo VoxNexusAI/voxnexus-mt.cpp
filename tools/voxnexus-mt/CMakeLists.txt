@@ -10,7 +10,7 @@ set_target_properties(voxnexus-mt PROPERTIES
     MACHO_CURRENT_VERSION 0
     PUBLIC_HEADER ${CMAKE_CURRENT_SOURCE_DIR}/voxnexus-mt.h)
 
-target_link_libraries     (voxnexus-mt PUBLIC llama PRIVATE ggml)
+target_link_libraries     (voxnexus-mt PUBLIC llama PRIVATE ggml ${CMAKE_DL_LIBS})
 target_include_directories(voxnexus-mt PUBLIC .)
 target_compile_features   (voxnexus-mt PRIVATE cxx_std_17)
 
