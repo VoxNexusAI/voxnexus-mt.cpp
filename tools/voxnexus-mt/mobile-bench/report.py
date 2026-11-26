@@ -116,6 +116,14 @@ def ratios(sessions, table, anchor, case_ids):
                     if a and b and a['accepted'] and b['accepted'] and a.get(metric) and b.get(metric):
                         vals.append(a[metric] / b[metric] if inverse else b[metric] / a[metric])
                 row[metric] = gmean(vals) if len(vals) == len(case_ids) else None
+            # conservative: our generation rate (all work per token) / the competitor's decoder step alone
+            vals = []
+            for cid in case_ids:
+                a = table.get((s['dir'], anchor, cid, 'speed'))
+                b = table.get((s['dir'], mid, cid, 'speed'))
+                if a and b and a['accepted'] and b['accepted'] and a.get('gen_tps') and b.get('decode_tps'):
+                    vals.append(a['gen_tps'] / b['decode_tps'])
+            row['gen_vs_decoder_step'] = gmean(vals) if len(vals) == len(case_ids) else None
             pairs.append(row)
     return pairs
 
@@ -210,6 +218,7 @@ def main():
     for metric, title in (('wall_ms', 'Wall time per request, model / voxnexus-mt (> 1: slower than ours)'),
                           ('ttft_ms', 'Time to first token, model / voxnexus-mt'),
                           ('gen_tps', 'Generation rate, voxnexus-mt / model (> 1: ours faster)'),
+                          ('gen_vs_decoder_step', 'Generation rate, conservative: voxnexus-mt / the decoder step of the model alone'),
                           ('pss_mib', 'Peak PSS, model / voxnexus-mt')):
         lines += [f'## {title}', '', '| model | ' + ' | '.join(phones) + ' | geomean |', '|---|' + '---:|' * (len(phones) + 1)]
         for m in order:
