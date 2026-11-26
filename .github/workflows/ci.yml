@@ -103,11 +103,14 @@ jobs:
             -DGGML_NATIVE=OFF `
             -DBUILD_SHARED_LIBS=OFF `
             -DLLAMA_OPENSSL=OFF
-          cmake --build build --config Release -j ${env:NUMBER_OF_PROCESSORS}
+          # only the voxnexus-mt targets and the libraries they use: some llama.cpp tests of the upstream version
+          # (test-batch-alloc, test-server-component) do not compile with MSVC
+          cmake --build build --config Release -j ${env:NUMBER_OF_PROCESSORS} `
+            --target voxnexus-mt voxnexus-mt-cli voxnexus-mt-bench voxnexus-mt-simple test-voxnexus-mt
 
       - name: Test
         run: |
-          ctest --test-dir build -L main -C Release --output-on-failure --timeout 900
+          ctest --test-dir build -C Release -R "^test-voxnexus-mt$" --no-tests=error --output-on-failure --timeout 900
 
   android-arm64:
     runs-on: ubuntu-latest
