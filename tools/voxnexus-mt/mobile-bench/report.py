@@ -218,6 +218,41 @@ def main():
             tail = f'{g:.2f}' if g else '-'
             lines.append(f'| {registry[m]["name"]} | ' + ' | '.join(f'{v:.2f}' if v else '-' for v in vals) + f' | {tail} |')
         lines.append('')
+
+    def absolute(m, ph, metric, mode, per_session):
+        """per session the median (or the largest value) over the inputs, then the median over the sessions"""
+        vals = []
+        for s in sessions:
+            if s['phone'] != ph:
+                continue
+            cs = [table[(s['dir'], m, cid, mode)] for cid in case_ids if (s['dir'], m, cid, mode) in table]
+            xs = [c[metric] for c in cs if c['accepted'] and c.get(metric)]
+            if xs and len(xs) == len(case_ids):
+                vals.append(per_session(xs))
+        return statistics.median(vals) if vals else None
+
+    for metric, mode, per_session, title, fmt in (
+            ('gen_tps', 'speed', statistics.median, 'Generation rate (tokens/s), median over the inputs', '{:.1f}'),
+            ('pss_mib', 'memory', max, 'Peak PSS (MiB), largest over the inputs', '{:.0f}')):
+        lines += [f'## {title}', '', '| model | ' + ' | '.join(phones) + ' |', '|---|' + '---:|' * len(phones)]
+        for m in [anchor] + order:
+            vals = [absolute(m, ph, metric, mode, per_session) for ph in phones]
+            lines.append(f'| {registry[m]["name"]} | ' + ' | '.join(fmt.format(v) if v else '-' for v in vals) + ' |')
+        lines.append('')
+    lines += ['## Output length relative to the FLORES reference (characters)', '',
+              'Wall time grows with the length of the output. A model that leaves out sentences finishes sooner; '
+              'generation rate and time to first token do not depend on it.', '',
+              '| model | median | lowest | inputs below 0.7 |', '|---|---:|---:|---:|']
+    for m in [anchor] + order:
+        per_case = {}
+        for c in table.values():
+            if c['model'] == m and c['mode'] == 'speed' and c.get('text') is not None:
+                per_case.setdefault(c['case'], []).append(len(c['text']) / len(refs[c['case']]))
+        ratio = {cid: statistics.median(v) for cid, v in per_case.items()}
+        if ratio:
+            lines.append(f'| {registry[m]["name"]} | {statistics.median(ratio.values()):.2f} | {min(ratio.values()):.2f} | '
+                         f'{sum(v < 0.7 for v in ratio.values())} of {len(ratio)} |')
+    lines.append('')
     lines += [f'## Measured speed calls that ended with the frequency cap below {COOL_MIN_CAP:.0%} of the maximum', '',
               'Every call starts on a cool core; a long call can still heat it until the kernel lowers the cap.', '',
               '| model | ' + ' | '.join(phones) + ' |', '|---|' + '---:|' * len(phones)]
