@@ -4,8 +4,8 @@
 # per (model, input, mode) with 2 warm-up and ROUNDS measured calls; speed and memory (20 ms PSS sampling) in separate
 # processes; the models of a plan run back to back in a rotated order for every input and mode. Cool-down gate: before each
 # process, and in speed processes before every call, the thermal status must be 0 and the frequency cap of the core at least
-# 95% of its maximum (at most --cool-wait s). A group (input, mode) with a connection failure is run again by the next
-# attempt with the same OUT; every attempt is kept.
+# 95% of its maximum (at most --cool-wait s). A connection failure ends the attempt; the next attempt with the same OUT runs
+# the open groups (input, mode) again for all models; every attempt is kept.
 # Needs WORK from build.sh and prepare_models.py. Results: OUT/results.json, OUT/metadata.json, raw output in OUT/raw/.
 # usage: bench.py WORK --serial SERIAL --plan p1 --out DIR [--cases ID,...] [--core N] [--rounds 6] [--pause 15] [--cool-wait 180]
 import argparse
@@ -18,7 +18,7 @@ import shlex
 import subprocess
 import time
 
-from protocol import COOL_MIN_CAP, choose_core, retryable, validate
+from protocol import COOL_MIN_CAP, EXIT_MARKER, choose_core, retryable, validate
 
 HERE = pathlib.Path(__file__).resolve().parent
 MODES = ('speed', 'memory')
@@ -140,7 +140,7 @@ def run_process(dev, rem, m, case_id, mode, core, rounds, cool_wait, raw):
     model_path = f'{rem}/models/{m["id"]}' + ('' if m['runner'] == 'ort' else '/model.gguf')
     gate = int(cool_wait) if mode == 'speed' else 0
     cmd = (f'cd {rem}/stage/{m["runtime"]} && LD_LIBRARY_PATH=. ./{m["runner"]}-runner {model_path} '
-           f'{rem}/prompts/{m["id"]}/{case_id}.json {core} {mode} {rounds} 1 {gate}')
+           f'{rem}/prompts/{m["id"]}/{case_id}.json {core} {mode} {rounds} 1 {gate}; echo "{EXIT_MARKER}$?"')
     t0 = time.time()
     try:
         r = subprocess.run(dev.adb + ['shell', cmd], capture_output=True, text=True, timeout=(2 + rounds) * (180 + gate) + 600)
@@ -150,15 +150,18 @@ def run_process(dev, rem, m, case_id, mode, core, rounds, cool_wait, raw):
         dev.shell(f'pkill -f {shlex.quote(rem)}', check=False)
     if isinstance(out, bytes):
         out = out.decode('utf-8', 'replace')
-    raw.write_text(out + '\n--- stderr ---\n' + (err or ''))
-    items = []
+    err = err or ''
+    raw.write_text(out + '\n--- stderr ---\n' + err)
+    items, transport = [], True
     for line in out.splitlines():
         if line.startswith('{'):
             try:
                 items.append(json.loads(line))
             except json.JSONDecodeError:
                 pass
-    return items, rc, time.time() - t0
+        elif line.startswith(EXIT_MARKER) and line[len(EXIT_MARKER):].strip().isdigit():
+            rc, transport = int(line[len(EXIT_MARKER):]), False
+    return items, rc, transport, err, time.time() - t0
 
 
 def main():
@@ -190,7 +193,7 @@ def main():
     todo = groups(ids, cases)
     results_path = out / 'results.json'
     results = json.loads(results_path.read_text()) if results_path.exists() else []
-    final = {(r['group'], r['model']) for r in results if r['accepted'] or not retryable(r['exit_code'], r['reasons'])}
+    final = {(r['group'], r['model']) for r in results if r['accepted'] or not retryable(r['transport_error'], r['reasons'])}
     todo = [g for g in todo if not all((g['key'], m) in final for m in g['order'])]
     if not todo:
         log.info('nothing to do: every process of %s has a final result', out)
@@ -212,9 +215,8 @@ def main():
     git = ['git', '-C', str(HERE)]
     commit = subprocess.run(git + ['rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     clean = not subprocess.run(git + ['status', '--porcelain', '--', '.'], capture_output=True, text=True).stdout.strip()
-    if prev and (prev['asset_sha256'] != hashes or prev['harness_commit'] != commit or prev['rounds'] != args.rounds
-                 or prev['cool_wait_s'] != args.cool_wait):
-        raise RuntimeError(f'{out} was started with other files, harness or settings; use a new --out')
+    if prev and (prev['asset_sha256'] != hashes or prev['rounds'] != args.rounds or prev['cool_wait_s'] != args.cool_wait):
+        raise RuntimeError(f'{out} was started with other files or settings; use a new --out')
     rem = f'{REMOTE}/{out.name}'
     dev.shell(f'rm -rf {rem}; mkdir -p ' + ' '.join(sorted({f'{rem}/{pathlib.PurePosixPath(k).parent}' for k in files})))
     t0 = time.time()
@@ -235,20 +237,23 @@ def main():
                     'build_info': json.loads((work / 'build-info.json').read_text()), 'harness_commit': commit, 'attempts': []}
     meta['attempts'].append({'attempt': attempt, 'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'identity': ident,
                              'cpus': cpus, 'core': core, 'core_source': core_source, 'core_hw_max_khz': hw_max,
-                             'harness_clean': clean, 'groups': [g['key'] for g in todo]})
+                             'harness_commit': commit, 'harness_clean': clean, 'groups': [g['key'] for g in todo]})
     meta_path.write_text(json.dumps(meta, indent=1) + '\n')
 
+    lost = False
     for g in todo:
+        if lost:
+            break
         for mid in g['order']:
             m = registry[mid]
             waited, status, f0, capped = cool_down(dev, core, hw_max, args.cool_wait)
             raw = out / 'raw' / (f'{mid}-{g["case"]}-{g["mode"]}' + (f'.a{attempt}' if attempt else '') + '.txt')
-            items, rc, host_s = run_process(dev, rem, m, g['case'], g['mode'], core, args.rounds, args.cool_wait, raw)
+            items, rc, transport, err, host_s = run_process(dev, rem, m, g['case'], g['mode'], core, args.rounds, args.cool_wait, raw)
             f1 = dev.freq(core)
             rows = [x for x in items if x.get('kind') == 'run' and not x.get('warmup')]
             load = next((x for x in items if x.get('kind') == 'load'), None)
             reasons = sorted({r for row in rows for r in validate(row, g['case'], g['mode'])})
-            if rc or len(rows) != args.rounds:
+            if rc or transport or len(rows) != args.rounds:
                 reasons.append('process_failed_or_incomplete')
             if [row.get('run') for row in rows] != list(range(2, 2 + args.rounds)):
                 reasons.append('run_indices')
@@ -257,7 +262,9 @@ def main():
             results.append({'attempt': attempt, 'group': g['key'], 'model': mid, 'case': g['case'], 'mode': g['mode'], 'order': g['order'],
                             'load': load, 'rows': rows, 'exit_code': rc, 'host_s': round(host_s, 1), 'cool_wait_s': waited,
                             'thermal_before': status, 'start_capped': capped, 'freq_khz': {'before': f0, 'after': f1},
-                            'accepted': not reasons, 'reasons': reasons, 'retryable': retryable(rc, reasons), 'raw': raw.name})
+                            'accepted': not reasons, 'reasons': reasons, 'transport_error': transport,
+                            'retryable': retryable(transport, reasons), 'stderr_tail': err.strip().splitlines()[-3:] if reasons else [],
+                            'raw': raw.name})
             results_path.write_text(json.dumps(results) + '\n')
             walls = sorted(r['wall_ms'] for r in rows)
             caps = [x['max_freq_khz'][1] for x in rows if x.get('max_freq_khz')]
@@ -265,6 +272,10 @@ def main():
             log.info('%s %s %s %s wall~%s ms, waited %.0f s + %.0f s in calls (%d capped), lowest cap %s kHz', mid, g['case'], g['mode'],
                      'ok' if not reasons else f'REJECTED {reasons}', f'{walls[len(walls)//2]:.0f}' if walls else '-', waited,
                      sum(gate) / 1000, sum(bool(x.get('cool_capped')) for x in rows), min(caps) if caps else '-')
+            if transport:
+                log.warning('the connection to the phone failed: this attempt stops, the next one runs the open groups')
+                lost = True
+                break
             time.sleep(args.pause)
     dev.shell(f'rm -rf {rem}', timeout=300, check=False)
     accepted = sum(r['accepted'] for r in results if r['attempt'] == attempt)

@@ -114,7 +114,10 @@ The runner checks that the runtime tokenizer gives the same ids. The official Ge
 **Pre-registered rules:**
 
 - A process that fails validation or hits the 512-token limit is reported as failed. It is not dropped and not replaced by another input.
-- A process is repeated only after a connection failure: `adb` itself failed (exit code 255) or the host timed out, and the calls it returned are valid (`retryable()` in [protocol.py](protocol.py)). The next attempt on the same output directory runs that input and mode again for all models of the session, so the comparison stays within one attempt. Every attempt is kept (`attempt`, `used` in `cells.csv`).
+- A process is repeated only after a connection failure, and only if the calls it returned are valid (`retryable()` in [protocol.py](protocol.py)). A connection failure means that the shell did not report the runner's exit code: bench.py prints it after the runner (`BENCH_EXIT`), or the host timed out. A cloud phone session that reaches its time limit is one example.
+  - A connection failure ends the attempt.
+  - The next attempt on the same output directory runs the open inputs and modes again for all models of the session, so each comparison stays within one attempt.
+  - Every attempt is kept (`attempt`, `used`, `transport_error` in `cells.csv`).
 - A session is repeated once if the geometric mean of our engine's wall time over the 6 inputs is more than 10% away from the median of all sessions on that phone (`sessions.csv`, column `rerun`).
 
 **Metrics.** Every runner computes them the same way:

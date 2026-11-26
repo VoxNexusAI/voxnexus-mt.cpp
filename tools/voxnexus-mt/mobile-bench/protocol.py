@@ -5,8 +5,9 @@ SCHEMA = 2
 # a call starts only when the frequency cap of the bench core is at least this share of its hardware maximum
 # (the same constant as BENCH_COOL_MIN_CAP in runners/telemetry.hpp)
 COOL_MIN_CAP = 0.95
-# exit codes that mean the connection to the phone failed, not the model: adb's own error (255) and the host timeout (-9)
-TRANSPORT_EXIT_CODES = (255, -9)
+# bench.py prints the runner's exit code after the runner in the same shell; without this line the connection to the
+# phone failed before the runner finished (or the host timed out), whatever adb itself returned
+EXIT_MARKER = 'BENCH_EXIT '
 PROCESS_REASONS = ('process_failed_or_incomplete', 'run_indices')
 LEAKS = ('<think>', '</think>', '<|im_end|>', '<|im_start|>', '<start_of_turn>', '<end_of_turn>', '<|endoftext|>', '</s>')
 OPTIONAL_TIMES = ('visible_ttft_ms', 'tokenize_ms', 'prefill_ms', 'decode_ms', 'decode_tps', 'library_total_ms')
@@ -77,7 +78,7 @@ def validate(row, case_id, mode, threads=1):
     return sorted(reasons)
 
 
-def retryable(exit_code, reasons):
+def retryable(transport_error, reasons):
     """a failed process may be repeated only when the connection to the phone failed and the calls it returned are valid;
     every other failure is final and reported"""
-    return exit_code in TRANSPORT_EXIT_CODES and bool(reasons) and set(reasons) <= set(PROCESS_REASONS)
+    return bool(transport_error) and bool(reasons) and set(reasons) <= set(PROCESS_REASONS)

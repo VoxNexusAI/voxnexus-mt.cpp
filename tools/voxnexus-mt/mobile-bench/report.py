@@ -53,7 +53,7 @@ def used_records(results):
         by_key.setdefault((r['group'], r['model']), []).append(r)
     used = set()
     for (group, _), recs in by_key.items():
-        final = [r for r in recs if not r['accepted'] and not retryable(r['exit_code'], r['reasons'])]
+        final = [r for r in recs if not r['accepted'] and not retryable(r['transport_error'], r['reasons'])]
         latest = [r for r in recs if r['attempt'] == last[group]]
         used.add(id(final[0] if final else (latest or recs)[-1]))
     return used
@@ -75,7 +75,8 @@ def cells(sessions):
             hw = att['core_hw_max_khz']
             c = {'phone': s['phone'], 'session': s['dir'], 'plan': s['meta']['plan'], 'attempt': r['attempt'], 'unit': att['identity']['unit'],
                  'used': id(r) in used, 'model': r['model'], 'case': r['case'], 'mode': r['mode'], 'accepted': r['accepted'],
-                 'reasons': ' '.join(r['reasons']), 'exit_code': r['exit_code'], 'n': len(rows),
+                 'reasons': ' '.join(r['reasons']), 'exit_code': r['exit_code'], 'transport_error': r['transport_error'],
+                 'error': ' / '.join(r.get('stderr_tail') or [])[:300], 'n': len(rows),
                  'cpu_variant': ((r.get('load') or {}).get('cpu_backend_library') or (r.get('load') or {}).get('backend') or ''),
                  'cool_wait_s': r['cool_wait_s'], 'start_capped': r['start_capped'],
                  'gate_wait_s': round(sum(x.get('cool_wait_ms') or 0 for x in rows) / 1000, 1),
@@ -155,7 +156,8 @@ def main():
     pairs = ratios(sessions, table, anchor, case_ids)
     check = anchor_check(sessions, table, anchor, case_ids)
 
-    fields = ['phone', 'session', 'plan', 'attempt', 'unit', 'used', 'model', 'case', 'mode', 'accepted', 'reasons', 'exit_code', 'n',
+    fields = ['phone', 'session', 'plan', 'attempt', 'unit', 'used', 'model', 'case', 'mode', 'accepted', 'reasons', 'exit_code',
+              'transport_error', 'error', 'n',
               'wall_ms', 'ttft_ms', 'gen_tps', 'decode_tps', 'pss_mib', 'rss_mib', 'swap_pss_mib', 'input_tokens', 'output_tokens',
               'cpu_variant', 'cool_wait_s', 'start_capped', 'gate_wait_s', 'calls_capped_at_start', 'calls_capped_at_end', 'thermal_max',
               'core_max_khz', 'lowest_cap_at_start', 'lowest_cap_at_end']
