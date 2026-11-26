@@ -192,12 +192,17 @@ int main(int argc, char ** argv) {
             const int         timeout_ms = request_timeout_ms(c);
             std::vector<int>  previous;
             for (int run = 0; run < a.warmups + a.rounds; ++run) {
+                stream_wait_go(a, run);
                 const run_context rc = begin_call(a, run);
                 memory_sampler mem;
                 if (a.memory && !rc.warmup) {
                     mem.start();
                 }
 
+                const bool live = stream_enabled() && !rc.warmup;
+                if (live) {
+                    stream_start(run);
+                }
                 const auto start = bench_clock::now();
                 deadline dl{ start, timeout_ms };
                 llama_set_abort_callback(ctx, [](void * p) {
@@ -262,7 +267,11 @@ int main(int argc, char ** argv) {
                         break;
                     }
                     ids.push_back(token);
-                    text += token_piece(vocab, token);
+                    const std::string piece = token_piece(vocab, token);
+                    text += piece;
+                    if (live) {
+                        stream_piece(run, ms_since(start), piece);
+                    }
                     if (visible == 0 && utf8_prefix(text) > 0) {
                         visible = ms_since(start);
                     }

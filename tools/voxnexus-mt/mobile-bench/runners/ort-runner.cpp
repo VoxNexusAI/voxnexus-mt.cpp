@@ -191,12 +191,17 @@ int main(int argc, char ** argv) {
             const std::string target     = c.at("target");
             std::vector<int64_t> previous;
             for (int run = 0; run < a.warmups + a.rounds; ++run) {
+                stream_wait_go(a, run);
                 const run_context rc = begin_call(a, run);
                 memory_sampler mem;
                 if (a.memory && !rc.warmup) {
                     mem.start();
                 }
 
+                const bool live = stream_enabled() && !rc.warmup;
+                if (live) {
+                    stream_start(run);
+                }
                 const auto start = bench_clock::now();
                 std::vector<int64_t>     ids;
                 std::vector<std::string> pieces, out_pieces;
@@ -278,6 +283,10 @@ int main(int argc, char ** argv) {
                         ids.push_back(token);
                         const std::string & piece = vocab.at(token);
                         out_pieces.push_back(piece);
+                        // the raw SentencePiece piece (word boundary U+2581); the run row has the decoded text
+                        if (live) {
+                            stream_piece(run, ms_since(start), piece);
+                        }
                         // decodes the output so far only until it has visible text (the final text is decoded once below)
                         if (visible == 0 && piece != "</s>" && piece != "<s>" && piece != target) {
                             partial.push_back(piece);

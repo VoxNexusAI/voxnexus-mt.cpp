@@ -39,6 +39,28 @@ struct watchdog {
     }
 };
 
+// MT_BENCH_STREAM=1: writes each new part of the partial translation as a token row, or the whole partial translation
+// (replace) when it does not extend the previous one
+struct live_view {
+    int                     run;
+    bench_clock::time_point start;
+    std::string             shown;
+
+    static bool on_text(const char * text, void * user_data) {
+        auto &            v   = *(live_view *) user_data;
+        const std::string all = text ? text : "";
+        if (all.compare(0, v.shown.size(), v.shown) == 0) {
+            if (all.size() > v.shown.size()) {
+                stream_piece(v.run, ms_since(v.start), all.substr(v.shown.size()));
+            }
+        } else {
+            stream_piece(v.run, ms_since(v.start), all, true);
+        }
+        v.shown = all;
+        return true;
+    }
+};
+
 int main(int argc, char ** argv) {
     try {
         const runner_args a = parse_runner_args(argc, argv);
@@ -97,6 +119,7 @@ int main(int argc, char ** argv) {
             const int timeout_ms     = request_timeout_ms(c);
             std::string previous;
             for (int run = 0; run < a.warmups + a.rounds; ++run) {
+                stream_wait_go(a, run);
                 const run_context rc = begin_call(a, run);
                 memory_sampler mem;
                 if (a.memory && !rc.warmup) {
@@ -104,11 +127,21 @@ int main(int argc, char ** argv) {
                 }
 
                 voxnexus_mt_result res{};
+                const bool live = stream_enabled() && !rc.warmup;
+                if (live) {
+                    stream_start(run);
+                }
                 const auto start = bench_clock::now();
                 voxnexus_mt_status st;
                 {
                     watchdog wd(ctx, timeout_ms);
-                    st = voxnexus_mt_translate(ctx, text.c_str(), source.c_str(), target.c_str(), &res);
+                    if (live) {
+                        // the library reports the translation so far; the new part is written as one piece
+                        live_view view{ run, start, {} };
+                        st = voxnexus_mt_translate_stream(ctx, text.c_str(), source.c_str(), target.c_str(), live_view::on_text, &view, &res);
+                    } else {
+                        st = voxnexus_mt_translate(ctx, text.c_str(), source.c_str(), target.c_str(), &res);
+                    }
                 }
                 const double wall = ms_since(start);
                 if (a.memory && !rc.warmup) {

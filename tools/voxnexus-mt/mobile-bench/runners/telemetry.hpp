@@ -11,6 +11,7 @@
 #include <dlfcn.h>
 #include <fstream>
 #include <iomanip>
+#include <iostream>
 #include <sched.h>
 #include <sstream>
 #include <stdexcept>
@@ -58,6 +59,20 @@ inline std::string hex_text(const std::string & s) {
         o << std::hex << std::setw(2) << std::setfill('0') << (unsigned) c;
     }
     return o.str();
+}
+
+// rows of MT_BENCH_STREAM (see stream_enabled): the start of a measured call and a piece of its output
+inline void stream_start(int run) {
+    std::cout << json{ { "kind", "start" }, { "run", run } }.dump() << std::endl;
+}
+
+// replace: bytes is the whole output so far instead of its new part
+inline void stream_piece(int run, double t_ms, const std::string & bytes, bool replace = false) {
+    json row = { { "kind", "token" }, { "run", run }, { "t_ms", t_ms }, { "text_hex", hex_text(bytes) } };
+    if (replace) {
+        row["replace"] = true;
+    }
+    std::cout << row.dump() << std::endl;
 }
 
 // binds every thread of the process to one CPU (apply) and checks that each thread has exactly that CPU
@@ -377,6 +392,29 @@ inline run_context begin_call(const runner_args & a, int run) {
     rc.cpu_start       = sched_getcpu();
     rc.max_freq_before = core_max_freq_khz(a.core);
     return rc;
+}
+
+// MT_BENCH_STREAM=1: measured calls also write a "start" row just before the request clock starts and a "token" row for
+// every piece of output (time since the start, bytes as hex), for a live view of the calls; the other rows do not change
+// MT_BENCH_STREAM=go: in addition, before each measured call (and its cool-down gate) the runner writes a "ready" row and
+// waits for a line on stdin or its end, so that a viewer can start recording the screen first
+inline std::string stream_setting() {
+    const char * v = getenv("MT_BENCH_STREAM");
+    return v ? v : "";
+}
+
+inline bool stream_enabled() {
+    static const bool on = stream_setting() == "1" || stream_setting() == "go";
+    return on;
+}
+
+inline void stream_wait_go(const runner_args & a, int run) {
+    static const bool wait = stream_setting() == "go";
+    if (wait && run >= a.warmups) {
+        std::cout << json{ { "kind", "ready" }, { "run", run } }.dump() << std::endl;
+        std::string line;
+        std::getline(std::cin, line);
+    }
 }
 
 inline json read_cases(const std::string & path) {
