@@ -1,0 +1,25 @@
+session,phone,plan,attempts,units,core,processes,used,used_accepted,anchor_deviation,rerun
+a34x/p1,SM-A346N (MT6877),p1,1,6ef473230662,6,36,36,36,+0.002,False
+a34x/p2,SM-A346N (MT6877),p2,1,dc8e438ed711,6,36,36,36,-0.003,False
+a34x/p3,SM-A346N (MT6877),p3,1,1e6df2291cd2,6,36,36,36,+0.006,False
+a34x/p4,SM-A346N (MT6877),p4,1,890eba4c23cb,6,36,36,36,+0.014,False
+a34x/p5,SM-A346N (MT6877),p5,1,17f35cc29e9a,6,36,36,36,-0.002,False
+a34x/p6,SM-A346N (MT6877),p6,1,dcc15c599f1f,6,36,36,36,-0.012,False
+b4qsqw/p1,SM-F721U (SM8475),p1,1,2cc3b2d1610b,4,36,36,36,+0.006,False
+b4qsqw/p2,SM-F721U (SM8475),p2,1,9801c3dd3cad,4,36,36,36,-0.004,False
+b4qsqw/p3,SM-F721U (SM8475),p3,3,80d73ab77173 be240cbffffc f4b5338d721d,4,42,36,36,+0.001,False
+b4qsqw/p4,SM-F721U (SM8475),p4,1,bdb72b606853,4,36,36,36,-0.007,False
+b4qsqw/p5,SM-F721U (SM8475),p5,1,302c51b3bcb7,4,36,36,36,+0.001,False
+b4qsqw/p6,SM-F721U (SM8475),p6,1,ac22f7f27b2c,4,36,36,36,-0.001,False
+e1q/p1,SM-S921U (SM8650),p1,1,35901ade6176,7,36,36,36,-0.003,False
+e1q/p2,SM-S921U (SM8650),p2,1,3ff347fbb949,7,36,36,36,-0.014,False
+e1q/p3,SM-S921U (SM8650),p3,1,27deb8ee9c7c,7,36,36,36,+0.003,False
+e1q/p4,SM-S921U (SM8650),p4,1,6b6891c66000,7,36,36,36,+0.009,False
+e1q/p5,SM-S921U (SM8650),p5,1,ae36364fcaff,7,36,36,36,-0.031,False
+e1q/p6,SM-S921U (SM8650),p6,1,af6bbe1c2758,7,36,36,36,+0.029,False
+frankel/p1,Pixel 10 (Tensor G5),p1,1,fed13a13c4d7,7,36,36,36,-0.003,False
+frankel/p2,Pixel 10 (Tensor G5),p2,1,d5c62122b0de,7,36,36,36,+0.006,False
+frankel/p3,Pixel 10 (Tensor G5),p3,1,094f8a77694d,7,36,36,36,+0.021,False
+frankel/p4,Pixel 10 (Tensor G5),p4,1,ced94c4a0369,7,36,36,36,-0.002,False
+frankel/p5,Pixel 10 (Tensor G5),p5,1,79cb2d4b6e9f,7,36,36,36,+0.002,False
+frankel/p6,Pixel 10 (Tensor G5),p6,1,c83146224d0a,7,36,36,36,-0.003,False

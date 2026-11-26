@@ -1,0 +1,210 @@
+[
+ {
+  "build": {
+   "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+   "harness_clean": true,
+   "android_ndk": "29.0.14206865",
+   "cmake_options": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DBUILD_SHARED_LIBS=ON",
+    "-DGGML_NATIVE=OFF",
+    "-DGGML_OPENMP=OFF",
+    "-DGGML_LLAMAFILE=OFF",
+    "-DGGML_BACKEND_DL=ON",
+    "-DGGML_CPU_ALL_VARIANTS=ON",
+    "-DGGML_CPU_REPACK=ON",
+    "-DGGML_CPU_KLEIDIAI=OFF",
+    "-DLLAMA_BUILD_TESTS=OFF",
+    "-DLLAMA_BUILD_EXAMPLES=OFF",
+    "-DLLAMA_BUILD_SERVER=OFF",
+    "-DLLAMA_OPENSSL=OFF",
+    "-DLLAMA_CURL=OFF"
+   ],
+   "trees": {
+    "voxnexus": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+    "stq1_0": "f8b355a9eab32a23df26ae61ff1aacf2bb44ca38",
+    "upstream": "af5c58347fdbc2cd19e65b278e81c8f528f8a175",
+    "sentencepiece": "31646a467d2051eb904e0b45de3a73e91fe1c1e3"
+   },
+   "stage": {
+    "ort": {
+     "libc++_shared.so": "0c52cfab2df0d957d8b346a2bdc5ae8d71feca2591924d77e1cd724d5bf74352",
+     "libonnxruntime.so": "3a602b463d434d20fbf69cd1b8bdfd2f86a2cb67d08de97aec8f62476fa4ab87",
+     "ort-runner": "88494e191aa3b5505c204dbd6c589e5521d82c4066d593a1f8e3f7321f551c26"
+    },
+    "stq1_0": {
+     "libc++_shared.so": "0c52cfab2df0d957d8b346a2bdc5ae8d71feca2591924d77e1cd724d5bf74352",
+     "libggml-base.so": "6d867a5eb637a85130b2e46b18431b6da8b31e41a4838d0251b6a3cf49ac9352",
+     "libggml-cpu-android_armv8.0_1.so": "8d03465f0e26ea2d27cda02385e9073a16c1a958af4aca3c52e2e624871a29f8",
+     "libggml-cpu-android_armv8.2_1.so": "6e93ad2e3fd201fe24c4fe773eb9eb53a4e86066b066818f3b7cf368721bea39",
+     "libggml-cpu-android_armv8.2_2.so": "00b72c47f86940b655f8ea0c60471da0ef7fd28a11ec55b99c81731863d2f431",
+     "libggml-cpu-android_armv8.6_1.so": "a6f825bbfec84c37cf5b19bd99e0b4cd895f5e3f6cf6a7e816bb58882de8ae1f",
+     "libggml-cpu-android_armv9.0_1.so": "44bf138ea846c924a0672c79038ea20762f6e13f50b37d6f767e31baaec303df",
+     "libggml-cpu-android_armv9.2_1.so": "03ec5b96c7a4522b57b1453354f6c53ef6c140a41aa819a55673926fcf8f8f70",
+     "libggml-cpu-android_armv9.2_2.so": "689e90444292d26881410928c14a299a0166a96303f65fe9b3ca0c080cdbe0cb",
+     "libggml.so": "535050558eb3d265b5cba841a6150bcc47bd8709ff681d11bc1e795af5a741a7",
+     "libllama-bench-impl.so": "a89a3a0d4bf9b0e94c8513bfccf3ea1156230525b936805cce30856da73321b1",
+     "libllama-common.so": "7588953ed5e42d0a2a73306b60ecdd787276924120488733028ba362b7b598df",
+     "libllama.so": "74cce4c9a835cf26217a120bdee82d883a4638e78adf3e10ef08510f14c14279",
+     "llama-bench": "aa9131e69df052955bed999ed7ae4f2797d65c6bf70eadbe67fe67c6cfe69d35",
+     "llama-runner": "24f0af56c6461bc0399cc76276f7fad30c7a0c41da151bbf43b899e9d1661605"
+    },
+    "upstream": {
+     "libc++_shared.so": "0c52cfab2df0d957d8b346a2bdc5ae8d71feca2591924d77e1cd724d5bf74352",
+     "libggml-base.so": "118d6e590cac324eb396f49615afc132b78c9c566641e0b7c8d163b033b805b0",
+     "libggml-cpu-android_armv8.0_1.so": "0fdf57acaeb1815696b790e1b9dbcf497322dcc583ac7831c2aa05b070da5371",
+     "libggml-cpu-android_armv8.2_1.so": "899839f3b6ceeb965bcb6ca5d05befafb2c8a4e36f68f843baf05fb37f6a56d9",
+     "libggml-cpu-android_armv8.2_2.so": "cfc1b184e6c2786aeafe34f0a9508e43a7995e6f8d013675449a6e51c3fcdd47",
+     "libggml-cpu-android_armv8.6_1.so": "21dec6f67bf6b35453d0db9afcd9422fc62a10a7184c9c519132e44e05d1f14c",
+     "libggml-cpu-android_armv9.0_1.so": "ed951c8ef569015c684c3856df15c283beab0c51f4cc496c1b0cf035402f246e",
+     "libggml-cpu-android_armv9.2_1.so": "ca6cf98f07f2900e6e3cb5b7dc6f9b63f123b68c9ca70e85876d273507ae8fe7",
+     "libggml-cpu-android_armv9.2_2.so": "48f3130c62d01684c1c7fac99abd7f908cdbee5635ce43af1ed6b02aa1aed279",
+     "libggml.so": "26ad17a8226be520526f81554e728bd3fb2ab2bd5edfed7506bd41315e36ded1",
+     "libllama-bench-impl.so": "d3006240e340590a6adec5c11db3acc43b88d3a93f9777c0b9d5fa8080f2d316",
+     "libllama-common.so": "bc5d9ed52858448e567c0ac411c230dc59fbac846513729b438177888a8f7753",
+     "libllama.so": "18dee5be18e6962116dbf91e6456d128ed48986a5a8d188c6468ccf639903f54",
+     "llama-bench": "d83043dbadf6c73ce021315ea306ef3f4f09bacc1685be5cc1fd65d0d39f26c1",
+     "llama-runner": "61389ddbdb918f90a310e73217c049b9dbdf3e0fd141e58d4a5b5699c45d899b"
+    },
+    "voxnexus": {
+     "libc++_shared.so": "0c52cfab2df0d957d8b346a2bdc5ae8d71feca2591924d77e1cd724d5bf74352",
+     "libggml-base.so": "ca3c5ac27c3bbeb1e6028b916437d9c160b8cfd4dc295fd14bc0b10d01905411",
+     "libggml-cpu-android_armv8.0_1.so": "29ff7eeefeaa3da1065b58af62ed76e4909d0d44d501180c4bc20eced78f8dcf",
+     "libggml-cpu-android_armv8.2_1.so": "e1bec829d4bb9eeecbaa13fdf6230b548eaa547126044498887b382ec06cecc9",
+     "libggml-cpu-android_armv8.2_2.so": "f57d4abd377aed5ffe972c1a112bfeb767652c272b6d7fe917aec132949bf93b",
+     "libggml-cpu-android_armv8.6_1.so": "92e1b6c6ac0a95ccde9c35749956c58900878ddabec58553c491182b07f734cb",
+     "libggml-cpu-android_armv9.0_1.so": "b7e2a4ead88aaa9cd9ba891b8dd065ff5d14baac3bb7efe6b771ff5580f6728d",
+     "libggml-cpu-android_armv9.2_1.so": "6d86e49b7f27135ec1b06c95170facf22d1c866ce6d91da557a7a645887cd867",
+     "libggml-cpu-android_armv9.2_2.so": "518ab415a545c09a444dc7681e61985dadd16cd864a1182405cd821e68f28e0e",
+     "libggml.so": "bf0f9578541639bf616268a5dc7c99c43348cf6d916af6a8ebffe548e527abae",
+     "libllama-bench-impl.so": "aaad9fc8e491dff0fda649a5bc0386eb097c16c79190fbab7126b95d24d34dd9",
+     "libllama-common.so": "80f0b23faf9ec912900883b02aea5dc5af5a87751f066a12ea631aed5aab3ae0",
+     "libllama.so": "0a395eb6e1b50815e8db48c02601d27d632988158747cc2e8f5d8926123bda29",
+     "libvoxnexus-mt.so": "c3176d6a069d3a8b9599982ce2643bad910baaf5c3ed58cd7a0859d72c1ea08d",
+     "llama-bench": "b6b5f6d709501c2975672d4a8cf92d27ebb5c6211b88c084bbd5f0b644e1652f",
+     "llama-runner": "a6afcdcd2189c9b88d65f00c4294106e2f6c052d4613b10d99dbf7af8468c00c",
+     "voxnexus-mt-bench": "9c75692bb09ffda61747dc6bce6e3ce1df1a41224655bd2a22bb7532f6544197",
+     "voxnexus-runner": "8900509e6a6673624a96375a52f264bfa87b042037d15a186e0d6fe4f57aeeab"
+    }
+   }
+  },
+  "sessions": [
+   "a34x/p1",
+   "a34x/p2",
+   "a34x/p3",
+   "a34x/p4",
+   "a34x/p6",
+   "b4qsqw/p1",
+   "b4qsqw/p2",
+   "b4qsqw/p3",
+   "b4qsqw/p4",
+   "b4qsqw/p6",
+   "e1q/p1",
+   "e1q/p2",
+   "e1q/p3",
+   "e1q/p4",
+   "e1q/p6",
+   "frankel/p1",
+   "frankel/p2",
+   "frankel/p3",
+   "frankel/p4",
+   "frankel/p6"
+  ]
+ },
+ {
+  "build": {
+   "harness_commit": "f8f9473240bad2a852e838e17f8310eba2340b5b",
+   "harness_clean": true,
+   "android_ndk": "29.0.14206865",
+   "cmake_options": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DBUILD_SHARED_LIBS=ON",
+    "-DGGML_NATIVE=OFF",
+    "-DGGML_OPENMP=OFF",
+    "-DGGML_LLAMAFILE=OFF",
+    "-DGGML_BACKEND_DL=ON",
+    "-DGGML_CPU_ALL_VARIANTS=ON",
+    "-DGGML_CPU_REPACK=ON",
+    "-DGGML_CPU_KLEIDIAI=OFF",
+    "-DLLAMA_BUILD_TESTS=OFF",
+    "-DLLAMA_BUILD_EXAMPLES=OFF",
+    "-DLLAMA_BUILD_SERVER=OFF",
+    "-DLLAMA_OPENSSL=OFF",
+    "-DLLAMA_CURL=OFF"
+   ],
+   "trees": {
+    "voxnexus": "f8f9473240bad2a852e838e17f8310eba2340b5b",
+    "stq1_0": "f8b355a9eab32a23df26ae61ff1aacf2bb44ca38",
+    "upstream": "af5c58347fdbc2cd19e65b278e81c8f528f8a175",
+    "sentencepiece": "31646a467d2051eb904e0b45de3a73e91fe1c1e3"
+   },
+   "stage": {
+    "ort": {
+     "libc++_shared.so": "0c52cfab2df0d957d8b346a2bdc5ae8d71feca2591924d77e1cd724d5bf74352",
+     "libonnxruntime.so": "3a602b463d434d20fbf69cd1b8bdfd2f86a2cb67d08de97aec8f62476fa4ab87",
+     "ort-runner": "b7d688188931b9f7c9a5a0c041bd4a6be2ec388fbf4ba52dda3e145b73f1c3a8"
+    },
+    "stq1_0": {
+     "libc++_shared.so": "0c52cfab2df0d957d8b346a2bdc5ae8d71feca2591924d77e1cd724d5bf74352",
+     "libggml-base.so": "6d867a5eb637a85130b2e46b18431b6da8b31e41a4838d0251b6a3cf49ac9352",
+     "libggml-cpu-android_armv8.0_1.so": "8d03465f0e26ea2d27cda02385e9073a16c1a958af4aca3c52e2e624871a29f8",
+     "libggml-cpu-android_armv8.2_1.so": "6e93ad2e3fd201fe24c4fe773eb9eb53a4e86066b066818f3b7cf368721bea39",
+     "libggml-cpu-android_armv8.2_2.so": "00b72c47f86940b655f8ea0c60471da0ef7fd28a11ec55b99c81731863d2f431",
+     "libggml-cpu-android_armv8.6_1.so": "a6f825bbfec84c37cf5b19bd99e0b4cd895f5e3f6cf6a7e816bb58882de8ae1f",
+     "libggml-cpu-android_armv9.0_1.so": "44bf138ea846c924a0672c79038ea20762f6e13f50b37d6f767e31baaec303df",
+     "libggml-cpu-android_armv9.2_1.so": "03ec5b96c7a4522b57b1453354f6c53ef6c140a41aa819a55673926fcf8f8f70",
+     "libggml-cpu-android_armv9.2_2.so": "689e90444292d26881410928c14a299a0166a96303f65fe9b3ca0c080cdbe0cb",
+     "libggml.so": "535050558eb3d265b5cba841a6150bcc47bd8709ff681d11bc1e795af5a741a7",
+     "libllama-bench-impl.so": "a89a3a0d4bf9b0e94c8513bfccf3ea1156230525b936805cce30856da73321b1",
+     "libllama-common.so": "7588953ed5e42d0a2a73306b60ecdd787276924120488733028ba362b7b598df",
+     "libllama.so": "74cce4c9a835cf26217a120bdee82d883a4638e78adf3e10ef08510f14c14279",
+     "llama-bench": "aa9131e69df052955bed999ed7ae4f2797d65c6bf70eadbe67fe67c6cfe69d35",
+     "llama-runner": "24f0af56c6461bc0399cc76276f7fad30c7a0c41da151bbf43b899e9d1661605"
+    },
+    "upstream": {
+     "libc++_shared.so": "0c52cfab2df0d957d8b346a2bdc5ae8d71feca2591924d77e1cd724d5bf74352",
+     "libggml-base.so": "118d6e590cac324eb396f49615afc132b78c9c566641e0b7c8d163b033b805b0",
+     "libggml-cpu-android_armv8.0_1.so": "0fdf57acaeb1815696b790e1b9dbcf497322dcc583ac7831c2aa05b070da5371",
+     "libggml-cpu-android_armv8.2_1.so": "899839f3b6ceeb965bcb6ca5d05befafb2c8a4e36f68f843baf05fb37f6a56d9",
+     "libggml-cpu-android_armv8.2_2.so": "cfc1b184e6c2786aeafe34f0a9508e43a7995e6f8d013675449a6e51c3fcdd47",
+     "libggml-cpu-android_armv8.6_1.so": "21dec6f67bf6b35453d0db9afcd9422fc62a10a7184c9c519132e44e05d1f14c",
+     "libggml-cpu-android_armv9.0_1.so": "ed951c8ef569015c684c3856df15c283beab0c51f4cc496c1b0cf035402f246e",
+     "libggml-cpu-android_armv9.2_1.so": "ca6cf98f07f2900e6e3cb5b7dc6f9b63f123b68c9ca70e85876d273507ae8fe7",
+     "libggml-cpu-android_armv9.2_2.so": "48f3130c62d01684c1c7fac99abd7f908cdbee5635ce43af1ed6b02aa1aed279",
+     "libggml.so": "26ad17a8226be520526f81554e728bd3fb2ab2bd5edfed7506bd41315e36ded1",
+     "libllama-bench-impl.so": "d3006240e340590a6adec5c11db3acc43b88d3a93f9777c0b9d5fa8080f2d316",
+     "libllama-common.so": "bc5d9ed52858448e567c0ac411c230dc59fbac846513729b438177888a8f7753",
+     "libllama.so": "18dee5be18e6962116dbf91e6456d128ed48986a5a8d188c6468ccf639903f54",
+     "llama-bench": "d83043dbadf6c73ce021315ea306ef3f4f09bacc1685be5cc1fd65d0d39f26c1",
+     "llama-runner": "61389ddbdb918f90a310e73217c049b9dbdf3e0fd141e58d4a5b5699c45d899b"
+    },
+    "voxnexus": {
+     "libc++_shared.so": "0c52cfab2df0d957d8b346a2bdc5ae8d71feca2591924d77e1cd724d5bf74352",
+     "libggml-base.so": "4b93665ac9989d713f7f67dcb02ab6ac952d63ceeca4df9e74e408ce0c68b8e2",
+     "libggml-cpu-android_armv8.0_1.so": "29ff7eeefeaa3da1065b58af62ed76e4909d0d44d501180c4bc20eced78f8dcf",
+     "libggml-cpu-android_armv8.2_1.so": "e1bec829d4bb9eeecbaa13fdf6230b548eaa547126044498887b382ec06cecc9",
+     "libggml-cpu-android_armv8.2_2.so": "f57d4abd377aed5ffe972c1a112bfeb767652c272b6d7fe917aec132949bf93b",
+     "libggml-cpu-android_armv8.6_1.so": "92e1b6c6ac0a95ccde9c35749956c58900878ddabec58553c491182b07f734cb",
+     "libggml-cpu-android_armv9.0_1.so": "b7e2a4ead88aaa9cd9ba891b8dd065ff5d14baac3bb7efe6b771ff5580f6728d",
+     "libggml-cpu-android_armv9.2_1.so": "6d86e49b7f27135ec1b06c95170facf22d1c866ce6d91da557a7a645887cd867",
+     "libggml-cpu-android_armv9.2_2.so": "518ab415a545c09a444dc7681e61985dadd16cd864a1182405cd821e68f28e0e",
+     "libggml.so": "bf0f9578541639bf616268a5dc7c99c43348cf6d916af6a8ebffe548e527abae",
+     "libllama-bench-impl.so": "aaad9fc8e491dff0fda649a5bc0386eb097c16c79190fbab7126b95d24d34dd9",
+     "libllama-common.so": "7a17297a7a93fc95310cb5dab4bde9461f5d95adbe089aa711e309cbf562e3ab",
+     "libllama.so": "0a395eb6e1b50815e8db48c02601d27d632988158747cc2e8f5d8926123bda29",
+     "libvoxnexus-mt.so": "c3176d6a069d3a8b9599982ce2643bad910baaf5c3ed58cd7a0859d72c1ea08d",
+     "llama-bench": "b6b5f6d709501c2975672d4a8cf92d27ebb5c6211b88c084bbd5f0b644e1652f",
+     "llama-runner": "a6afcdcd2189c9b88d65f00c4294106e2f6c052d4613b10d99dbf7af8468c00c",
+     "voxnexus-mt-bench": "9c75692bb09ffda61747dc6bce6e3ce1df1a41224655bd2a22bb7532f6544197",
+     "voxnexus-runner": "8900509e6a6673624a96375a52f264bfa87b042037d15a186e0d6fe4f57aeeab"
+    }
+   }
+  },
+  "sessions": [
+   "a34x/p5",
+   "b4qsqw/p5",
+   "e1q/p5",
+   "frankel/p5"
+  ]
+ }
+]

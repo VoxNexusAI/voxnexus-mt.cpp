@@ -1,0 +1,758 @@
+{
+ "a34x": {
+  "identity": {
+   "ro.soc.model": "MT6877",
+   "ro.product.manufacturer": "samsung",
+   "ro.product.model": "SM-A346N",
+   "ro.build.version.sdk": "36",
+   "ro.build.fingerprint": "samsung/a34xks/a34x:16/BP2A.250605.031.A3/A346NKSSAEYI8:user/release-keys",
+   "unit": "faccac339883",
+   "boot": "b118b6ac92af"
+  },
+  "core": 6,
+  "core_source": "largest cpu_capacity",
+  "results": [
+   {
+    "runtime": "voxnexus",
+    "model": "hymt18b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     1300000,
+     2600000
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/a34x/models/hymt18b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 29.151831,
+    "tg64_tps": 9.031814
+   },
+   {
+    "runtime": "stq1_0",
+    "model": "hymt125",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     1430000,
+     2600000
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/a34x/models/hymt125/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 10.891924,
+    "tg64_tps": 7.976316
+   },
+   {
+    "runtime": "voxnexus",
+    "model": "qwen2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     2600000,
+     2600000
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/a34x/models/qwen2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 28.906192,
+    "tg64_tps": 7.117525
+   },
+   {
+    "runtime": "upstream",
+    "model": "qwen2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     2400000,
+     2600000
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/a34x/models/qwen2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 28.877987,
+    "tg64_tps": 7.080925
+   },
+   {
+    "runtime": "voxnexus",
+    "model": "gemmax2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     1300000,
+     2600000
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/a34x/models/gemmax2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 22.102014,
+    "tg64_tps": 5.600317
+   },
+   {
+    "runtime": "upstream",
+    "model": "gemmax2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     2150000,
+     2600000
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/a34x/models/gemmax2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 22.103958,
+    "tg64_tps": 5.981105
+   }
+  ]
+ },
+ "b4qsqw": {
+  "identity": {
+   "ro.soc.model": "SM8475",
+   "ro.product.manufacturer": "samsung",
+   "ro.product.model": "SM-F721U",
+   "ro.build.version.sdk": "36",
+   "ro.build.fingerprint": "samsung/b4qsqw/b4q:16/BP2A.250605.031.A3/F721USQS9IZC1:user/release-keys",
+   "unit": "0e75aff42209",
+   "boot": "6de551bf5065"
+  },
+  "core": 4,
+  "core_source": "devices.json: the prime core (CPU7, Cortex-X2) was excluded after a pilot on the cloud units of this phone; every engine uses CPU4 (Cortex-A710), a performance core that was bindable on all units",
+  "results": [
+   {
+    "runtime": "voxnexus",
+    "model": "hymt18b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     768000,
+     2745600
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/b4qsqw/models/hymt18b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 38.585502,
+    "tg64_tps": 8.156588
+   },
+   {
+    "runtime": "stq1_0",
+    "model": "hymt125",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     2745600,
+     2745600
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/b4qsqw/models/hymt125/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 11.462417,
+    "tg64_tps": 8.371165
+   },
+   {
+    "runtime": "voxnexus",
+    "model": "qwen2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     1766400,
+     2745600
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/b4qsqw/models/qwen2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 37.234346,
+    "tg64_tps": 7.128016
+   },
+   {
+    "runtime": "upstream",
+    "model": "qwen2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     2572800,
+     2572800
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/b4qsqw/models/qwen2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 36.157314,
+    "tg64_tps": 6.937696
+   },
+   {
+    "runtime": "voxnexus",
+    "model": "gemmax2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     2572800,
+     2572800
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/b4qsqw/models/gemmax2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 29.512136,
+    "tg64_tps": 5.108517
+   },
+   {
+    "runtime": "upstream",
+    "model": "gemmax2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     1996800,
+     1996800
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/b4qsqw/models/gemmax2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 28.548421,
+    "tg64_tps": 4.779796
+   }
+  ]
+ },
+ "e1q": {
+  "identity": {
+   "ro.soc.model": "SM8650",
+   "ro.product.manufacturer": "samsung",
+   "ro.product.model": "SM-S921U",
+   "ro.build.version.sdk": "34",
+   "ro.build.fingerprint": "samsung/e1qsqw/e1q:14/UP1A.231005.007/S921USQS3AXFC:user/release-keys",
+   "unit": "e0a5fa0198f3",
+   "boot": "c29b66e0e32d"
+  },
+  "core": 7,
+  "core_source": "largest cpu_capacity",
+  "results": [
+   {
+    "runtime": "voxnexus",
+    "model": "hymt18b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     672000,
+     3398400
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/e1q/models/hymt18b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 77.986528,
+    "tg64_tps": 19.407768
+   },
+   {
+    "runtime": "stq1_0",
+    "model": "hymt125",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     672000,
+     3398400
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/e1q/models/hymt125/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 20.731455,
+    "tg64_tps": 14.799045
+   },
+   {
+    "runtime": "voxnexus",
+    "model": "qwen2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     672000,
+     3398400
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/e1q/models/qwen2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 74.389306,
+    "tg64_tps": 15.536735
+   },
+   {
+    "runtime": "upstream",
+    "model": "qwen2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     672000,
+     3398400
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/e1q/models/qwen2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 74.346938,
+    "tg64_tps": 15.369325
+   },
+   {
+    "runtime": "voxnexus",
+    "model": "gemmax2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     672000,
+     3398400
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/e1q/models/gemmax2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 57.157081,
+    "tg64_tps": 11.854613
+   },
+   {
+    "runtime": "upstream",
+    "model": "gemmax2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     672000,
+     3398400
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/e1q/models/gemmax2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 57.600828,
+    "tg64_tps": 11.843161
+   }
+  ]
+ },
+ "frankel": {
+  "identity": {
+   "ro.soc.model": "Tensor G5",
+   "ro.product.manufacturer": "Google",
+   "ro.product.model": "Pixel 10",
+   "ro.build.version.sdk": "36",
+   "ro.build.fingerprint": "google/frankel/frankel:16/CP1A.260505.005/15081906:user/release-keys",
+   "unit": "614831c8d517",
+   "boot": "47e76b90bfff"
+  },
+  "core": 7,
+  "core_source": "largest cpu_capacity",
+  "results": [
+   {
+    "runtime": "voxnexus",
+    "model": "hymt18b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     533000,
+     3782000
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/frankel/models/hymt18b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 87.877782,
+    "tg64_tps": 19.76926
+   },
+   {
+    "runtime": "stq1_0",
+    "model": "hymt125",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     533000,
+     3782000
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/frankel/models/hymt125/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 23.105405,
+    "tg64_tps": 18.780225
+   },
+   {
+    "runtime": "voxnexus",
+    "model": "qwen2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     533000,
+     3782000
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/frankel/models/qwen2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 80.918753,
+    "tg64_tps": 15.209853
+   },
+   {
+    "runtime": "upstream",
+    "model": "qwen2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     533000,
+     3782000
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/frankel/models/qwen2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 79.363397,
+    "tg64_tps": 15.309927
+   },
+   {
+    "runtime": "voxnexus",
+    "model": "gemmax2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     533000,
+     3782000
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/frankel/models/gemmax2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 66.703264,
+    "tg64_tps": 12.438954
+   },
+   {
+    "runtime": "upstream",
+    "model": "gemmax2b-q4",
+    "cool_wait_s": 0.0,
+    "start_capped": false,
+    "freq_after": [
+     533000,
+     3782000
+    ],
+    "thermal_after": 0,
+    "command": [
+     "-m",
+     "/data/local/tmp/mobile-bench/frankel/models/gemmax2b-q4/model.gguf",
+     "-t",
+     "1",
+     "-p",
+     "64",
+     "-n",
+     "64",
+     "-r",
+     "3",
+     "--poll",
+     "0",
+     "-o",
+     "jsonl"
+    ],
+    "pp64_tps": 57.899441,
+    "tg64_tps": 12.402956
+   }
+  ]
+ }
+}

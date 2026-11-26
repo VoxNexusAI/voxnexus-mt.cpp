@@ -1,0 +1,2496 @@
+{
+ "a34x/p1": {
+  "plan": "p1",
+  "models": [
+   "voxnexus-mt",
+   "tower2b-q4",
+   "plamo08b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T00:53:25Z",
+    "identity": {
+     "ro.soc.model": "MT6877",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-A346N",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/a34xks/a34x:16/BP2A.250605.031.A3/A346NKSSAEYI8:user/release-keys",
+     "unit": "6ef473230662",
+     "boot": "0f89a774c738"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2600000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2600000
+     }
+    ],
+    "core": 6,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 2600000,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "a34x/p2": {
+  "plan": "p2",
+  "models": [
+   "voxnexus-mt",
+   "gemmax2b-q4",
+   "milmmt1b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T02:07:18Z",
+    "identity": {
+     "ro.soc.model": "MT6877",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-A346N",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/a34xks/a34x:16/BP2A.250605.031.A3/A346NKSSAEYI8:user/release-keys",
+     "unit": "dc8e438ed711",
+     "boot": "3e0c5402b9b8"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2600000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2600000
+     }
+    ],
+    "core": 6,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 2600000,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "a34x/p3": {
+  "plan": "p3",
+  "models": [
+   "voxnexus-mt",
+   "plamo2b-q4",
+   "qwen2b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T03:31:43Z",
+    "identity": {
+     "ro.soc.model": "MT6877",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-A346N",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/a34xks/a34x:16/BP2A.250605.031.A3/A346NKSSAEYI8:user/release-keys",
+     "unit": "1e6df2291cd2",
+     "boot": "24c042e99d10"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2600000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2600000
+     }
+    ],
+    "core": 6,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 2600000,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "a34x/p4": {
+  "plan": "p4",
+  "models": [
+   "voxnexus-mt",
+   "index2b-q4",
+   "gemma1b-qat"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T05:07:24Z",
+    "identity": {
+     "ro.soc.model": "MT6877",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-A346N",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/a34xks/a34x:16/BP2A.250605.031.A3/A346NKSSAEYI8:user/release-keys",
+     "unit": "890eba4c23cb",
+     "boot": "1669aed4103c"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2600000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2600000
+     }
+    ],
+    "core": 6,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 2600000,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "a34x/p5": {
+  "plan": "p5",
+  "models": [
+   "voxnexus-mt",
+   "nllb13b-int4",
+   "nllb600m-int4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "f8f9473240bad2a852e838e17f8310eba2340b5b",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T10:22:50Z",
+    "identity": {
+     "ro.soc.model": "MT6877",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-A346N",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/a34xks/a34x:16/BP2A.250605.031.A3/A346NKSSAEYI8:user/release-keys",
+     "unit": "17f35cc29e9a",
+     "boot": "24eeea4aefc6"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2600000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2600000
+     }
+    ],
+    "core": 6,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 2600000,
+    "harness_commit": "f8f9473240bad2a852e838e17f8310eba2340b5b",
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ]
+   }
+  ]
+ },
+ "a34x/p6": {
+  "plan": "p6",
+  "models": [
+   "voxnexus-mt",
+   "hymt125",
+   "hymt18b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T07:41:44Z",
+    "identity": {
+     "ro.soc.model": "MT6877",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-A346N",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/a34xks/a34x:16/BP2A.250605.031.A3/A346NKSSAEYI8:user/release-keys",
+     "unit": "dcc15c599f1f",
+     "boot": "bc36807a40f5"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2600000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2600000
+     }
+    ],
+    "core": 6,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 2600000,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "b4qsqw/p1": {
+  "plan": "p1",
+  "models": [
+   "voxnexus-mt",
+   "tower2b-q4",
+   "plamo08b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T00:53:24Z",
+    "identity": {
+     "ro.soc.model": "SM8475",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-F721U",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/b4qsqw/b4q:16/BP2A.250605.031.A3/F721USQS9IZC1:user/release-keys",
+     "unit": "2cc3b2d1610b",
+     "boot": "cee3f466e879"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3187200
+     }
+    ],
+    "core": 4,
+    "core_source": "devices.json: the prime core (CPU7, Cortex-X2) was excluded after a pilot on the cloud units of this phone; every engine uses CPU4 (Cortex-A710), a performance core that was bindable on all units",
+    "core_hw_max_khz": 2745600,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "b4qsqw/p2": {
+  "plan": "p2",
+  "models": [
+   "voxnexus-mt",
+   "gemmax2b-q4",
+   "milmmt1b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T02:23:26Z",
+    "identity": {
+     "ro.soc.model": "SM8475",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-F721U",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/b4qsqw/b4q:16/BP2A.250605.031.A3/F721USQS9IZC1:user/release-keys",
+     "unit": "9801c3dd3cad",
+     "boot": "295617526e30"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3187200
+     }
+    ],
+    "core": 4,
+    "core_source": "devices.json: the prime core (CPU7, Cortex-X2) was excluded after a pilot on the cloud units of this phone; every engine uses CPU4 (Cortex-A710), a performance core that was bindable on all units",
+    "core_hw_max_khz": 2745600,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "b4qsqw/p3": {
+  "plan": "p3",
+  "models": [
+   "voxnexus-mt",
+   "plamo2b-q4",
+   "qwen2b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T03:58:14Z",
+    "identity": {
+     "ro.soc.model": "SM8475",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-F721U",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/b4qsqw/b4q:16/BP2A.250605.031.A3/F721USQS9IZC1:user/release-keys",
+     "unit": "80d73ab77173",
+     "boot": "7891af34eaf0"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3187200
+     }
+    ],
+    "core": 4,
+    "core_source": "devices.json: the prime core (CPU7, Cortex-X2) was excluded after a pilot on the cloud units of this phone; every engine uses CPU4 (Cortex-A710), a performance core that was bindable on all units",
+    "core_hw_max_khz": 2745600,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   },
+   {
+    "attempt": 1,
+    "started_utc": "2026-11-26T06:01:15Z",
+    "identity": {
+     "ro.soc.model": "SM8475",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-F721U",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/b4qsqw/b4q:16/BP2A.250605.031.A3/F721USQS9IZC1:user/release-keys",
+     "unit": "f4b5338d721d",
+     "boot": "7d88a16b424e"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3187200
+     }
+    ],
+    "core": 4,
+    "core_source": "devices.json: the prime core (CPU7, Cortex-X2) was excluded after a pilot on the cloud units of this phone; every engine uses CPU4 (Cortex-A710), a performance core that was bindable on all units",
+    "core_hw_max_khz": 2745600,
+    "harness_clean": true,
+    "groups": [
+     "long-zh-en|speed"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   },
+   {
+    "attempt": 2,
+    "started_utc": "2026-11-26T09:31:08Z",
+    "identity": {
+     "ro.soc.model": "SM8475",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-F721U",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/b4qsqw/b4q:16/BP2A.250605.031.A3/F721USQS9IZC1:user/release-keys",
+     "unit": "be240cbffffc",
+     "boot": "39f5324295f2"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3187200
+     }
+    ],
+    "core": 4,
+    "core_source": "devices.json: the prime core (CPU7, Cortex-X2) was excluded after a pilot on the cloud units of this phone; every engine uses CPU4 (Cortex-A710), a performance core that was bindable on all units",
+    "core_hw_max_khz": 2745600,
+    "harness_commit": "2845ae9b3a849ef3586031a060ebbbbf7f5ca520",
+    "harness_clean": true,
+    "groups": [
+     "long-zh-en|memory"
+    ]
+   }
+  ]
+ },
+ "b4qsqw/p4": {
+  "plan": "p4",
+  "models": [
+   "voxnexus-mt",
+   "index2b-q4",
+   "gemma1b-qat"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T05:54:16Z",
+    "identity": {
+     "ro.soc.model": "SM8475",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-F721U",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/b4qsqw/b4q:16/BP2A.250605.031.A3/F721USQS9IZC1:user/release-keys",
+     "unit": "bdb72b606853",
+     "boot": "cb5f64b000f6"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3187200
+     }
+    ],
+    "core": 4,
+    "core_source": "devices.json: the prime core (CPU7, Cortex-X2) was excluded after a pilot on the cloud units of this phone; every engine uses CPU4 (Cortex-A710), a performance core that was bindable on all units",
+    "core_hw_max_khz": 2745600,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "b4qsqw/p5": {
+  "plan": "p5",
+  "models": [
+   "voxnexus-mt",
+   "nllb13b-int4",
+   "nllb600m-int4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "f8f9473240bad2a852e838e17f8310eba2340b5b",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T10:22:36Z",
+    "identity": {
+     "ro.soc.model": "SM8475",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-F721U",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/b4qsqw/b4q:16/BP2A.250605.031.A3/F721USQS9IZC1:user/release-keys",
+     "unit": "302c51b3bcb7",
+     "boot": "e2930cb9c394"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3187200
+     }
+    ],
+    "core": 4,
+    "core_source": "devices.json: the prime core (CPU7, Cortex-X2) was excluded after a pilot on the cloud units of this phone; every engine uses CPU4 (Cortex-A710), a performance core that was bindable on all units",
+    "core_hw_max_khz": 2745600,
+    "harness_commit": "f8f9473240bad2a852e838e17f8310eba2340b5b",
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ]
+   }
+  ]
+ },
+ "b4qsqw/p6": {
+  "plan": "p6",
+  "models": [
+   "voxnexus-mt",
+   "hymt125",
+   "hymt18b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T07:42:01Z",
+    "identity": {
+     "ro.soc.model": "SM8475",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-F721U",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/b4qsqw/b4q:16/BP2A.250605.031.A3/F721USQS9IZC1:user/release-keys",
+     "unit": "ac22f7f27b2c",
+     "boot": "d0c3bed7a3c9"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 277,
+      "max_freq_khz": 2016000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 832,
+      "max_freq_khz": 2745600
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3187200
+     }
+    ],
+    "core": 4,
+    "core_source": "devices.json: the prime core (CPU7, Cortex-X2) was excluded after a pilot on the cloud units of this phone; every engine uses CPU4 (Cortex-A710), a performance core that was bindable on all units",
+    "core_hw_max_khz": 2745600,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "e1q/p1": {
+  "plan": "p1",
+  "models": [
+   "voxnexus-mt",
+   "tower2b-q4",
+   "plamo08b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T02:02:45Z",
+    "identity": {
+     "ro.soc.model": "SM8650",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-S921U",
+     "ro.build.version.sdk": "34",
+     "ro.build.fingerprint": "samsung/e1qsqw/e1q:14/UP1A.231005.007/S921USQS3AXFC:user/release-keys",
+     "unit": "35901ade6176",
+     "boot": "aa88774fc369"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 369,
+      "max_freq_khz": 2265600
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 369,
+      "max_freq_khz": 2265600
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 842,
+      "max_freq_khz": 2956800
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 842,
+      "max_freq_khz": 2956800
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3398400
+     }
+    ],
+    "core": 7,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 3398400,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "e1q/p2": {
+  "plan": "p2",
+  "models": [
+   "voxnexus-mt",
+   "gemmax2b-q4",
+   "milmmt1b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T03:18:13Z",
+    "identity": {
+     "ro.soc.model": "SM8650",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-S921U",
+     "ro.build.version.sdk": "34",
+     "ro.build.fingerprint": "samsung/e1qsqw/e1q:14/UP1A.231005.007/S921USQS3AXFC:user/release-keys",
+     "unit": "3ff347fbb949",
+     "boot": "810ba591b781"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 369,
+      "max_freq_khz": 2265600
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 369,
+      "max_freq_khz": 2265600
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 842,
+      "max_freq_khz": 2956800
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 842,
+      "max_freq_khz": 2956800
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3398400
+     }
+    ],
+    "core": 7,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 3398400,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "e1q/p3": {
+  "plan": "p3",
+  "models": [
+   "voxnexus-mt",
+   "plamo2b-q4",
+   "qwen2b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T04:59:31Z",
+    "identity": {
+     "ro.soc.model": "SM8650",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-S921U",
+     "ro.build.version.sdk": "34",
+     "ro.build.fingerprint": "samsung/e1qsqw/e1q:14/UP1A.231005.007/S921USQS3AXFC:user/release-keys",
+     "unit": "27deb8ee9c7c",
+     "boot": "20436bc97727"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 369,
+      "max_freq_khz": 2265600
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 369,
+      "max_freq_khz": 2265600
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 842,
+      "max_freq_khz": 2956800
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 842,
+      "max_freq_khz": 2956800
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3398400
+     }
+    ],
+    "core": 7,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 3398400,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "e1q/p4": {
+  "plan": "p4",
+  "models": [
+   "voxnexus-mt",
+   "index2b-q4",
+   "gemma1b-qat"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T06:22:23Z",
+    "identity": {
+     "ro.soc.model": "SM8650",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-S921U",
+     "ro.build.version.sdk": "34",
+     "ro.build.fingerprint": "samsung/e1qsqw/e1q:14/UP1A.231005.007/S921USQS3AXFC:user/release-keys",
+     "unit": "6b6891c66000",
+     "boot": "653141e935e8"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 369,
+      "max_freq_khz": 2265600
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 369,
+      "max_freq_khz": 2265600
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 842,
+      "max_freq_khz": 2956800
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 842,
+      "max_freq_khz": 2956800
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3398400
+     }
+    ],
+    "core": 7,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 3398400,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "e1q/p5": {
+  "plan": "p5",
+  "models": [
+   "voxnexus-mt",
+   "nllb13b-int4",
+   "nllb600m-int4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "f8f9473240bad2a852e838e17f8310eba2340b5b",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T10:49:26Z",
+    "identity": {
+     "ro.soc.model": "SM8650",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-S921U",
+     "ro.build.version.sdk": "34",
+     "ro.build.fingerprint": "samsung/e1qsqw/e1q:14/UP1A.231005.007/S921USQS3AXFC:user/release-keys",
+     "unit": "ae36364fcaff",
+     "boot": "3635e398ba8b"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 369,
+      "max_freq_khz": 2265600
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 369,
+      "max_freq_khz": 2265600
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 842,
+      "max_freq_khz": 2956800
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 842,
+      "max_freq_khz": 2956800
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3398400
+     }
+    ],
+    "core": 7,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 3398400,
+    "harness_commit": "f8f9473240bad2a852e838e17f8310eba2340b5b",
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ]
+   }
+  ]
+ },
+ "e1q/p6": {
+  "plan": "p6",
+  "models": [
+   "voxnexus-mt",
+   "hymt125",
+   "hymt18b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T08:58:17Z",
+    "identity": {
+     "ro.soc.model": "SM8650",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-S921U",
+     "ro.build.version.sdk": "34",
+     "ro.build.fingerprint": "samsung/e1qsqw/e1q:14/UP1A.231005.007/S921USQS3AXFC:user/release-keys",
+     "unit": "af6bbe1c2758",
+     "boot": "57c3b5821b4b"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 369,
+      "max_freq_khz": 2265600
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 369,
+      "max_freq_khz": 2265600
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 897,
+      "max_freq_khz": 3148800
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 842,
+      "max_freq_khz": 2956800
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 842,
+      "max_freq_khz": 2956800
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3398400
+     }
+    ],
+    "core": 7,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 3398400,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "frankel/p1": {
+  "plan": "p1",
+  "models": [
+   "voxnexus-mt",
+   "tower2b-q4",
+   "plamo08b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T00:52:52Z",
+    "identity": {
+     "ro.soc.model": "Tensor G5",
+     "ro.product.manufacturer": "Google",
+     "ro.product.model": "Pixel 10",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "google/frankel/frankel:16/CP1A.260505.005/15081906:user/release-keys",
+     "unit": "fed13a13c4d7",
+     "boot": "f6456a46b6ae"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 207,
+      "max_freq_khz": 2246000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 207,
+      "max_freq_khz": 2246000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 825,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 825,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3782000
+     }
+    ],
+    "core": 7,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 3782000,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "frankel/p2": {
+  "plan": "p2",
+  "models": [
+   "voxnexus-mt",
+   "gemmax2b-q4",
+   "milmmt1b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T02:49:19Z",
+    "identity": {
+     "ro.soc.model": "Tensor G5",
+     "ro.product.manufacturer": "Google",
+     "ro.product.model": "Pixel 10",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "google/frankel/frankel:16/CP1A.260505.005/15081906:user/release-keys",
+     "unit": "d5c62122b0de",
+     "boot": "69b5ef5e4181"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 207,
+      "max_freq_khz": 2246000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 207,
+      "max_freq_khz": 2246000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 825,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 825,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3782000
+     }
+    ],
+    "core": 7,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 3782000,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "frankel/p3": {
+  "plan": "p3",
+  "models": [
+   "voxnexus-mt",
+   "plamo2b-q4",
+   "qwen2b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T03:58:54Z",
+    "identity": {
+     "ro.soc.model": "Tensor G5",
+     "ro.product.manufacturer": "Google",
+     "ro.product.model": "Pixel 10",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "google/frankel/frankel:16/CP1A.260505.005/15081906:user/release-keys",
+     "unit": "094f8a77694d",
+     "boot": "cafa3ffe8fd4"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 207,
+      "max_freq_khz": 2246000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 207,
+      "max_freq_khz": 2246000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 825,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 825,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3782000
+     }
+    ],
+    "core": 7,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 3782000,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "frankel/p4": {
+  "plan": "p4",
+  "models": [
+   "voxnexus-mt",
+   "index2b-q4",
+   "gemma1b-qat"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T06:12:34Z",
+    "identity": {
+     "ro.soc.model": "Tensor G5",
+     "ro.product.manufacturer": "Google",
+     "ro.product.model": "Pixel 10",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "google/frankel/frankel:16/CP1A.260505.005/15081906:user/release-keys",
+     "unit": "ced94c4a0369",
+     "boot": "04632be06e84"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 207,
+      "max_freq_khz": 2246000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 207,
+      "max_freq_khz": 2246000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 825,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 825,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3782000
+     }
+    ],
+    "core": 7,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 3782000,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ },
+ "frankel/p5": {
+  "plan": "p5",
+  "models": [
+   "voxnexus-mt",
+   "nllb13b-int4",
+   "nllb600m-int4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "f8f9473240bad2a852e838e17f8310eba2340b5b",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T10:22:10Z",
+    "identity": {
+     "ro.soc.model": "Tensor G5",
+     "ro.product.manufacturer": "Google",
+     "ro.product.model": "Pixel 10",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "google/frankel/frankel:16/CP1A.260505.005/15081906:user/release-keys",
+     "unit": "79cb2d4b6e9f",
+     "boot": "826266ccff82"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 207,
+      "max_freq_khz": 2246000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 207,
+      "max_freq_khz": 2246000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 825,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 825,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3782000
+     }
+    ],
+    "core": 7,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 3782000,
+    "harness_commit": "f8f9473240bad2a852e838e17f8310eba2340b5b",
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ]
+   }
+  ]
+ },
+ "frankel/p6": {
+  "plan": "p6",
+  "models": [
+   "voxnexus-mt",
+   "hymt125",
+   "hymt18b-q4"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-26T07:51:37Z",
+    "identity": {
+     "ro.soc.model": "Tensor G5",
+     "ro.product.manufacturer": "Google",
+     "ro.product.model": "Pixel 10",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "google/frankel/frankel:16/CP1A.260505.005/15081906:user/release-keys",
+     "unit": "c83146224d0a",
+     "boot": "ad93e07a8aff"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 207,
+      "max_freq_khz": 2246000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 207,
+      "max_freq_khz": 2246000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 825,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 825,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3782000
+     }
+    ],
+    "core": 7,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 3782000,
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ],
+    "harness_commit": "8308729d6cf320d47c81bfb173c7f1a14c8de5e0"
+   }
+  ]
+ }
+}
