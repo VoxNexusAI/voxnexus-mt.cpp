@@ -278,7 +278,8 @@ int main(int argc, char ** argv) {
                         ids.push_back(token);
                         const std::string & piece = vocab.at(token);
                         out_pieces.push_back(piece);
-                        if (piece != "</s>" && piece != "<s>" && piece != target) {
+                        // decodes the output so far only until it has visible text (the final text is decoded once below)
+                        if (visible == 0 && piece != "</s>" && piece != "<s>" && piece != target) {
                             partial.push_back(piece);
                             std::string current;
                             if (!sp.Decode(partial, &current).ok()) {
