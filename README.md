@@ -33,6 +33,8 @@ cmake --build build -j --target llama-quantize
 
 The C API, the languages, the Android build, the error codes and the benchmark are documented in [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md).
 
+Run translation quality benchmarks with [evaluation](evaluation/README.md).
+
 ## Performance
 
 One thread on one big core of each phone, Q4_0, 6 requests (English <-> Chinese, short, medium and long), medians of 6 rounds after 2 warm-up calls per request (5 rounds on the A05s):

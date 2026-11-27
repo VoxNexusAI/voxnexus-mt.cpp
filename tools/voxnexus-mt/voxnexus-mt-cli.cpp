@@ -9,11 +9,16 @@
 #include <iostream>
 #include <string>
 
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
+
 static void print_usage(const char * prog) {
     fprintf(stderr,
         "usage: %s -m MODEL.gguf -s SOURCE -t TARGET [--text TEXT | --file PATH] [options]\n"
         "\n"
-        "Translates TEXT, or every line of PATH or of stdin (one output line per input line).\n"
+        "Translates TEXT, or every line of PATH or of stdin (one output record per input line).\n"
         "\n"
         "  -m,   --model PATH              GGUF translation model (required)\n"
         "  -s,   --source CODE             source language, e.g. zh, en, ja (required)\n"
@@ -27,6 +32,7 @@ static void print_usage(const char * prog) {
         "        --max-input-tokens N      encoder capacity (default: 512)\n"
         "        --max-output-tokens N     generation limit (default: 512)\n"
         "        --repetition-penalty F    1.0 disables it (default: 1.05)\n"
+        "        --output-nul              terminate each translation with a NUL byte\n"
         "        --stats                   print token counts and timings to stderr\n"
         "  -v,   --verbose                 print the llama.cpp log\n"
         "        --version                 print the library version and exit\n"
@@ -52,15 +58,20 @@ static bool parse_float(const char * s, float & out) {
     return end != s && *end == '\0';
 }
 
-static int translate_one(voxnexus_mt_context * ctx, const std::string & text, const std::string & src, const std::string & tgt, bool stats) {
+static void write_translation(const char * text, bool output_nul) {
+    fputs(text, stdout);
+    fputc(output_nul ? '\0' : '\n', stdout);
+    fflush(stdout);
+}
+
+static int translate_one(voxnexus_mt_context * ctx, const std::string & text, const std::string & src, const std::string & tgt, bool stats, bool output_nul) {
     voxnexus_mt_result res;
     const voxnexus_mt_status st = voxnexus_mt_translate(ctx, text.c_str(), src.c_str(), tgt.c_str(), &res);
     if (st != VOXNEXUS_MT_OK) {
         fprintf(stderr, "error: %s: %s\n", voxnexus_mt_status_str(st), voxnexus_mt_last_error());
         return 1;
     }
-    fprintf(stdout, "%s\n", res.text);
-    fflush(stdout);
+    write_translation(res.text, output_nul);
     if (stats) {
         fprintf(stderr, "stats: input %d tokens, output %d tokens%s, encode %.1f ms, first token %.1f ms, decode %.1f ms (%.1f tokens/s), total %.1f ms\n",
                 res.n_input_tokens, res.n_output_tokens, res.truncated ? " (truncated)" : "",
@@ -79,6 +90,7 @@ int main(int argc, char ** argv) {
     bool has_text = false;
     bool list_languages = false;
     bool stats = false;
+    bool output_nul = false;
     bool verbose = false;
 
     voxnexus_mt_params params = voxnexus_mt_default_params();
@@ -118,6 +130,7 @@ int main(int argc, char ** argv) {
                 return 2;
             }
         }
+        else if (arg == "--output-nul")            { output_nul = true; }
         else if (arg == "--stats")                 { stats = true; }
         else if (arg == "-v" || arg == "--verbose") { verbose = true; }
         else if (arg == "-h" || arg == "--help")   { print_usage(argv[0]); return 0; }
@@ -138,6 +151,13 @@ int main(int argc, char ** argv) {
         return 2;
     }
 
+#ifdef _WIN32
+    if (output_nul && !list_languages && _setmode(_fileno(stdout), _O_BINARY) == -1) {
+        perror("error: cannot set stdout to binary mode");
+        return 1;
+    }
+#endif
+
     voxnexus_mt_set_log_level(verbose ? VOXNEXUS_MT_LOG_DEBUG : VOXNEXUS_MT_LOG_ERROR);
 
     voxnexus_mt_context * ctx = nullptr;
@@ -154,7 +174,7 @@ int main(int argc, char ** argv) {
             printf("%-10s %s\n", voxnexus_mt_language_code(ctx, i), voxnexus_mt_language_model_code(ctx, i));
         }
     } else if (has_text) {
-        ret = translate_one(ctx, text, src, tgt, stats);
+        ret = translate_one(ctx, text, src, tgt, stats, output_nul);
     } else {
         std::ifstream fin;
         if (!file.empty()) {
@@ -172,12 +192,11 @@ int main(int argc, char ** argv) {
                 line.pop_back();
             }
             if (line.find_first_not_of(" \t") == std::string::npos) {
-                fprintf(stdout, "\n");
+                write_translation("", output_nul);
                 continue;
             }
-            // keep one output line per input line, the error is on stderr
-            if (translate_one(ctx, line, src, tgt, stats) != 0) {
-                fprintf(stdout, "\n");
+            if (translate_one(ctx, line, src, tgt, stats, output_nul) != 0) {
+                write_translation("", output_nul);
                 ret = 1;
             }
         }
