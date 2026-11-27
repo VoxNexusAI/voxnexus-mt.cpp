@@ -2,13 +2,22 @@
 
 On-device machine translation with the VoxNexus translation model `voxnexus-mt`, in C/C++, based on [llama.cpp](https://github.com/ggml-org/llama.cpp).
 
-- **Model**: `voxnexus-mt` 0.6B, an encoder-decoder model of the T5Gemma 2 architecture (12 encoder and 6 decoder layers, 33 languages, Q4_0 quantization-aware trained, 378 MB). The GGUF files will be published on Hugging Face.
+- **Model**: `voxnexus-mt` 0.6B, an encoder-decoder model of the T5Gemma 2 architecture (12 encoder and 6 decoder layers, 33 languages, Q4_0 quantization-aware trained, 378 MB). Weights on Hugging Face: [cybernexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF) (Q4_0 GGUF for this engine) and [cybernexusai/VoxNexus-MT-0.6B](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B) (BF16 checkpoint for Transformers).
 - **Library**: `libvoxnexus-mt`, a small C API (load once, translate, stream, cancel), see [tools/voxnexus-mt/voxnexus-mt.h](tools/voxnexus-mt/voxnexus-mt.h).
 - **Tools**: `voxnexus-mt-cli` (translate text, files or stdin), `voxnexus-mt-bench` (latency and memory benchmark), `voxnexus-mt-simple` (minimal C example).
 - **Platforms**: Linux x86-64 and Android arm64-v8a are tested; one Android build selects the CPU code for the phone (NEON, dotprod, i8mm, SVE) at run time. GPU backends of llama.cpp (CUDA tested) can be used with `--n-gpu-layers -1`.
 - **Converter**: `convert_hf_to_gguf.py` converts `T5Gemma2ForConditionalGeneration` checkpoints to GGUF.
 
 Status: version 0.1.0, not released yet.
+
+## Model
+
+| Hugging Face repository | files | use with |
+| --- | --- | --- |
+| [cybernexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF) | `VoxNexus-MT-0.6B-Q4_0.gguf` (Q4_0) | this engine: `voxnexus-mt-cli`, `libvoxnexus-mt`, `voxnexus-mt-bench`, the Android build |
+| [cybernexusai/VoxNexus-MT-0.6B](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B) | BF16 checkpoint (`model.safetensors`, config and tokenizer files) | Transformers, the quality [evaluation](evaluation/README.md) |
+
+How to download, pin and check the files: [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md#model-files). The weights are distributed under the Gemma Terms of Use, see [License](#license) and the model cards.
 
 ## Quick start
 
@@ -18,9 +27,14 @@ cd voxnexus-mt.cpp
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j --target voxnexus-mt-cli
 
-./build/bin/voxnexus-mt-cli --model ./voxnexus-mt-0.6b-Q4_0.gguf --source zh --target en --text "请问最近的地铁站在哪里？"
+# download the model (Hugging Face CLI: pip install -U huggingface_hub)
+hf download cybernexusai/VoxNexus-MT-0.6B-GGUF VoxNexus-MT-0.6B-Q4_0.gguf --local-dir .
+
+./build/bin/voxnexus-mt-cli --model ./VoxNexus-MT-0.6B-Q4_0.gguf --source zh --target en --text "请问最近的地铁站在哪里？"
 # Where is the nearest subway station?
 ```
+
+Without the `hf` tool, download the file with `curl -L -O https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF/resolve/main/VoxNexus-MT-0.6B-Q4_0.gguf`.
 
 To convert a Hugging Face checkpoint instead of downloading a GGUF:
 
