@@ -1,0 +1,125 @@
+diff --git a/ggml/src/ggml-cpu/quants.c b/ggml/src/ggml-cpu/quants.c
+index 672e5cf..bf1c974 100644
+--- a/ggml/src/ggml-cpu/quants.c
++++ b/ggml/src/ggml-cpu/quants.c
+@@ -532,14 +532,18 @@ void ggml_vec_dot_stq1_0_q8_K_generic(int n, float * GGML_RESTRICT s, size_t bs,
+     for (int i = 0; i < nb; ++i) {
+         int32_t sumi = 0;
+ 
++        // Groups are stride-16 within each 64-byte chunk: group g (chunk-local
++        // in 0..15) pairs with {y[c*64 + g + p*16] : p in 0..3}.
+         for (int g = 0; g < QK_K/4; ++g) {
+             const uint8_t code = (x[i].qs[g/2] >> (4 * (g & 1))) & 0x0F;
+             const uint8_t sign = (x[i].sign[g/8] >> (g % 8)) & 0x01;
+             const uint8_t qpack = stq1_0_codebook[((uint32_t) sign << 4) | code];
+ 
++            const int chunk = g / 16;
++            const int gloc  = g % 16;
+             for (int p = 0; p < 4; ++p) {
+                 const int q = (qpack >> (2*p)) & 0x3;
+-                sumi += (q - 1) * y[i].qs[g*4 + p];
++                sumi += (q - 1) * y[i].qs[chunk*64 + gloc + p*16];
+             }
+         }
+ 
+diff --git a/ggml/src/ggml-cuda/convert.cu b/ggml/src/ggml-cuda/convert.cu
+index 7ce94c7..63a5cc0 100644
+--- a/ggml/src/ggml-cuda/convert.cu
++++ b/ggml/src/ggml-cuda/convert.cu
+@@ -439,7 +439,7 @@ static __global__ void dequantize_block_stq1_0(const void * __restrict__ vx, dst
+     const block_stq1_0 * x = (const block_stq1_0 *) vx + i;
+ 
+     const int64_t tid = threadIdx.x; // 0..31
+-    dst_t * y = yy + i * QK_K + tid * 8;
++    dst_t * y = yy + i * QK_K;
+ 
+     const float d = __half2float(x->d);
+ 
+@@ -457,7 +457,7 @@ static __global__ void dequantize_block_stq1_0(const void * __restrict__ vx, dst
+ 
+     for (int p = 0; p < 4; ++p) {
+         const int q = (qpack1 >> (2 * p)) & 0x3;
+-        y[p] = ggml_cuda_cast<dst_t>((float) (q - 1) * d);
++        y[((2*tid)/16)*64 + ((2*tid)%16) + p*16] = ggml_cuda_cast<dst_t>((float) (q - 1) * d);
+     }
+ 
+     // For group 2: g = 2*tid + 1
+@@ -467,7 +467,7 @@ static __global__ void dequantize_block_stq1_0(const void * __restrict__ vx, dst
+ 
+     for (int p = 0; p < 4; ++p) {
+         const int q = (qpack2 >> (2 * p)) & 0x3;
+-        y[p + 4] = ggml_cuda_cast<dst_t>((float) (q - 1) * d);
++        y[((2*tid+1)/16)*64 + ((2*tid+1)%16) + p*16] = ggml_cuda_cast<dst_t>((float) (q - 1) * d);
+     }
+ }
+ 
+diff --git a/ggml/src/ggml-cuda/ggml-cuda.cu b/ggml/src/ggml-cuda/ggml-cuda.cu
+index e992f6c..6b7fca5 100644
+--- a/ggml/src/ggml-cuda/ggml-cuda.cu
++++ b/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -2354,7 +2354,7 @@ static bool ggml_cuda_should_fuse_mul_mat_vec_q(const ggml_tensor * tensor) {
+                                    ggml_nbytes(src0) != ggml_backend_buffer_get_alloc_size(src0->buffer, src0) &&
+                                    src0->view_src;
+ 
+-    bool use_mul_mat_vec_q = ggml_is_quantized(src0->type)  && !bad_padding_clear && src1->type == GGML_TYPE_F32 &&
++    bool use_mul_mat_vec_q = src0->type != GGML_TYPE_STQ1_0 && ggml_is_quantized(src0->type)  && !bad_padding_clear && src1->type == GGML_TYPE_F32 &&
+                              dst->type == GGML_TYPE_F32 && src1->ne[1] <= MMVQ_MAX_BATCH_SIZE;
+ 
+     // fusion is not universally faster on Pascal
+@@ -2396,10 +2396,10 @@ static void ggml_cuda_mul_mat(ggml_backend_cuda_context & ctx, const ggml_tensor
+         && src1->type == GGML_TYPE_F32 && dst->type == GGML_TYPE_F32;
+     bool use_mul_mat_f     = !ggml_is_quantized(src0->type)
+         && src1->type == GGML_TYPE_F32 && dst->type == GGML_TYPE_F32;
+-    bool use_mul_mat_vec_q = ggml_is_quantized(src0->type) && !bad_padding_clear 
++    bool use_mul_mat_vec_q = src0->type != GGML_TYPE_STQ1_0 && ggml_is_quantized(src0->type) && !bad_padding_clear 
+         && src1->type == GGML_TYPE_F32 && dst->type == GGML_TYPE_F32
+         && src1->ne[1] <= MMVQ_MAX_BATCH_SIZE;
+-    bool use_mul_mat_q = ggml_is_quantized(src0->type) && !bad_padding_clear
++    bool use_mul_mat_q = src0->type != GGML_TYPE_STQ1_0 && ggml_is_quantized(src0->type) && !bad_padding_clear
+         && src1->type == GGML_TYPE_F32 && dst->type == GGML_TYPE_F32;
+     bool any_gpus_with_slow_fp16 = false;
+ 
+diff --git a/ggml/src/ggml-quants.c b/ggml/src/ggml-quants.c
+index fdeeae9..e4d4ff1 100644
+--- a/ggml/src/ggml-quants.c
++++ b/ggml/src/ggml-quants.c
+@@ -2472,16 +2472,22 @@ void dequantize_row_stq1_0(const block_stq1_0 * GGML_RESTRICT x, float * GGML_RE
+     for (int64_t i = 0; i < nb; ++i) {
+         const float d = GGML_FP16_TO_FP32(x[i].d);
+ 
++        // Groups are stride-16 within each 64-weight chunk: group g (chunk-local
++        // in 0..15) writes to {y[c*64 + g + p*16] : p in 0..3}.
+         for (int g = 0; g < QK_K/4; ++g) {
+             const uint8_t code = (x[i].qs[g/2] >> (4 * (g & 1))) & 0x0F;
+             const uint8_t sign = (x[i].sign[g/8] >> (g % 8)) & 0x01;
+             const uint8_t qpack = stq1_0_codebook[((uint32_t) sign << 4) | code];
+ 
++            const int chunk = g / 16;
++            const int gloc  = g % 16;
+             for (int p = 0; p < 4; ++p) {
+                 const int q = (qpack >> (2*p)) & 0x3;
+-                *y++ = (float) (q - 1) * d;
++                y[chunk*64 + gloc + p*16] = (float) (q - 1) * d;
+             }
+         }
++
++        y += QK_K;
+     }
+ }
+ 
+diff --git a/tools/server/server-task.h b/tools/server/server-task.h
+index 289e1fb..4d51ec3 100644
+--- a/tools/server/server-task.h
++++ b/tools/server/server-task.h
+@@ -381,6 +381,11 @@ struct server_task_result_cmpl_final : server_task_result {
+ 
+     virtual void update(task_result_state & state) override {
+         is_updated = true;
++        // Native completion must return raw generated text, including malformed UTF-8.
++        // The HTTP JSON serializer replaces invalid UTF-8; chat parsing is not applicable.
++        if (res_type == TASK_RESPONSE_TYPE_NONE) {
++            return;
++        }
+         oaicompat_msg = state.update_chat_msg(content, false, oaicompat_msg_diffs);
+ 
+         oai_resp_id = state.oai_resp_id;

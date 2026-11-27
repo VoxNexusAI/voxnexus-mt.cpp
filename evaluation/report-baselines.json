@@ -1,0 +1,3998 @@
+{
+  "report": "v8.27",
+  "metrics": [
+    "spBLEU",
+    "chrF++",
+    "cometkiwi-wmt23-xxl",
+    "xcomet-xxl-ref",
+    "xcomet-xxl-qe",
+    "metricx24-ref"
+  ],
+  "coverages": {
+    "C15": {
+      "languages": [
+        "ces_Latn",
+        "deu_Latn",
+        "eng_Latn",
+        "fra_Latn",
+        "hin_Deva",
+        "ita_Latn",
+        "jpn_Jpan",
+        "kor_Hang",
+        "nld_Latn",
+        "pol_Latn",
+        "por_Latn",
+        "rus_Cyrl",
+        "spa_Latn",
+        "ukr_Cyrl",
+        "zho_Hans"
+      ],
+      "wmt24pp": [
+        "en-cs_CZ",
+        "en-de_DE",
+        "en-es_MX",
+        "en-fr_FR",
+        "en-hi_IN",
+        "en-it_IT",
+        "en-ja_JP",
+        "en-ko_KR",
+        "en-nl_NL",
+        "en-pl_PL",
+        "en-pt_PT",
+        "en-ru_RU",
+        "en-uk_UA",
+        "en-zh_CN"
+      ]
+    },
+    "C27": {
+      "languages": [
+        "arb_Arab",
+        "ben_Beng",
+        "ces_Latn",
+        "deu_Latn",
+        "eng_Latn",
+        "fra_Latn",
+        "heb_Hebr",
+        "hin_Deva",
+        "ind_Latn",
+        "ita_Latn",
+        "jpn_Jpan",
+        "khm_Khmr",
+        "kor_Hang",
+        "mya_Mymr",
+        "nld_Latn",
+        "pes_Arab",
+        "pol_Latn",
+        "por_Latn",
+        "rus_Cyrl",
+        "spa_Latn",
+        "tgl_Latn",
+        "tha_Thai",
+        "tur_Latn",
+        "urd_Arab",
+        "vie_Latn",
+        "zho_Hans",
+        "zsm_Latn"
+      ],
+      "wmt24pp": [
+        "en-bn_IN",
+        "en-cs_CZ",
+        "en-de_DE",
+        "en-es_MX",
+        "en-fa_IR",
+        "en-fil_PH",
+        "en-fr_FR",
+        "en-he_IL",
+        "en-hi_IN",
+        "en-id_ID",
+        "en-it_IT",
+        "en-ja_JP",
+        "en-ko_KR",
+        "en-nl_NL",
+        "en-pl_PL",
+        "en-pt_PT",
+        "en-ru_RU",
+        "en-th_TH",
+        "en-tr_TR",
+        "en-ur_PK",
+        "en-vi_VN",
+        "en-zh_CN"
+      ]
+    },
+    "C28-M": {
+      "languages": [
+        "arb_Arab",
+        "ben_Beng",
+        "ces_Latn",
+        "deu_Latn",
+        "eng_Latn",
+        "fra_Latn",
+        "heb_Hebr",
+        "hin_Deva",
+        "ind_Latn",
+        "ita_Latn",
+        "jpn_Jpan",
+        "khm_Khmr",
+        "kor_Hang",
+        "mya_Mymr",
+        "nld_Latn",
+        "pes_Arab",
+        "pol_Latn",
+        "por_Latn",
+        "rus_Cyrl",
+        "spa_Latn",
+        "tam_Taml",
+        "tgl_Latn",
+        "tha_Thai",
+        "tur_Latn",
+        "urd_Arab",
+        "vie_Latn",
+        "zho_Hans",
+        "zsm_Latn"
+      ],
+      "wmt24pp": [
+        "en-bn_IN",
+        "en-cs_CZ",
+        "en-de_DE",
+        "en-es_MX",
+        "en-fa_IR",
+        "en-fil_PH",
+        "en-fr_FR",
+        "en-he_IL",
+        "en-hi_IN",
+        "en-id_ID",
+        "en-it_IT",
+        "en-ja_JP",
+        "en-ko_KR",
+        "en-nl_NL",
+        "en-pl_PL",
+        "en-pt_PT",
+        "en-ru_RU",
+        "en-ta_IN",
+        "en-th_TH",
+        "en-tr_TR",
+        "en-ur_PK",
+        "en-vi_VN",
+        "en-zh_CN"
+      ]
+    },
+    "C28-P": {
+      "languages": [
+        "arb_Arab",
+        "ben_Beng",
+        "deu_Latn",
+        "eng_Latn",
+        "fra_Latn",
+        "guj_Gujr",
+        "heb_Hebr",
+        "hin_Deva",
+        "ind_Latn",
+        "ita_Latn",
+        "jpn_Jpan",
+        "khm_Khmr",
+        "kor_Hang",
+        "mar_Deva",
+        "mya_Mymr",
+        "nld_Latn",
+        "pes_Arab",
+        "pol_Latn",
+        "rus_Cyrl",
+        "spa_Latn",
+        "tam_Taml",
+        "tel_Telu",
+        "tgl_Latn",
+        "tha_Thai",
+        "urd_Arab",
+        "vie_Latn",
+        "zho_Hans",
+        "zsm_Latn"
+      ],
+      "wmt24pp": [
+        "en-bn_IN",
+        "en-de_DE",
+        "en-es_MX",
+        "en-fa_IR",
+        "en-fil_PH",
+        "en-fr_FR",
+        "en-gu_IN",
+        "en-he_IL",
+        "en-hi_IN",
+        "en-id_ID",
+        "en-it_IT",
+        "en-ja_JP",
+        "en-ko_KR",
+        "en-mr_IN",
+        "en-nl_NL",
+        "en-pl_PL",
+        "en-ru_RU",
+        "en-ta_IN",
+        "en-te_IN",
+        "en-th_TH",
+        "en-ur_PK",
+        "en-vi_VN",
+        "en-zh_CN"
+      ]
+    },
+    "C32": {
+      "languages": [
+        "arb_Arab",
+        "ben_Beng",
+        "ces_Latn",
+        "deu_Latn",
+        "eng_Latn",
+        "fra_Latn",
+        "guj_Gujr",
+        "heb_Hebr",
+        "hin_Deva",
+        "ind_Latn",
+        "ita_Latn",
+        "jpn_Jpan",
+        "khm_Khmr",
+        "kor_Hang",
+        "mar_Deva",
+        "mya_Mymr",
+        "nld_Latn",
+        "pes_Arab",
+        "pol_Latn",
+        "por_Latn",
+        "rus_Cyrl",
+        "spa_Latn",
+        "tam_Taml",
+        "tel_Telu",
+        "tgl_Latn",
+        "tha_Thai",
+        "tur_Latn",
+        "ukr_Cyrl",
+        "urd_Arab",
+        "vie_Latn",
+        "zho_Hans",
+        "zsm_Latn"
+      ],
+      "wmt24pp": [
+        "en-bn_IN",
+        "en-cs_CZ",
+        "en-de_DE",
+        "en-es_MX",
+        "en-fa_IR",
+        "en-fil_PH",
+        "en-fr_FR",
+        "en-gu_IN",
+        "en-he_IL",
+        "en-hi_IN",
+        "en-id_ID",
+        "en-it_IT",
+        "en-ja_JP",
+        "en-ko_KR",
+        "en-mr_IN",
+        "en-nl_NL",
+        "en-pl_PL",
+        "en-pt_PT",
+        "en-ru_RU",
+        "en-ta_IN",
+        "en-te_IN",
+        "en-th_TH",
+        "en-tr_TR",
+        "en-uk_UA",
+        "en-ur_PK",
+        "en-vi_VN",
+        "en-zh_CN"
+      ]
+    }
+  },
+  "models": {
+    "tower-plus-2b": {
+      "repo": "Unbabel/Tower-Plus-2B",
+      "revision": "4d779ca939174189c0677d4a75642d36d6a33b66",
+      "files_sha256": {
+        "model-00001-of-00002.safetensors": "3619915fcc094be139c78485859eee6d0a5a7e2be59466094823677eeab1205a",
+        "model-00002-of-00002.safetensors": "7b8182fef776bb6b1da996c72cc52e5ecb897a3cd93a6156048718e1355457ef"
+      },
+      "gated": false,
+      "label": "Tower-Plus-2B",
+      "coverage": "C15",
+      "protocol": {
+        "adapter": "tower-chat",
+        "generation": {
+          "dtype": "bfloat16",
+          "attn_implementation": "eager",
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 8192,
+          "repetition_penalty": 1.0,
+          "use_cache": true,
+          "batch_size": 16,
+          "context_limit": 8192,
+          "source_truncation": false
+        },
+        "prompt_contract": "Official source/target-language translation instruction in one user message; model chat template with generation prompt",
+        "official_language_names": {
+          "deu_Latn": "German",
+          "spa_Latn": "Spanish",
+          "fra_Latn": "French",
+          "ita_Latn": "Italian",
+          "kor_Hang": "Korean",
+          "nld_Latn": "Dutch",
+          "rus_Cyrl": "Russian",
+          "eng_Latn": "English",
+          "por_Latn": "Portuguese (Portugal)",
+          "zho_Hans": "Chinese (Simplified)",
+          "zho_Hant": "Chinese (Traditional)",
+          "ces_Latn": "Czech",
+          "ukr_Cyrl": "Ukrainian",
+          "hin_Deva": "Hindi",
+          "jpn_Jpan": "Japanese",
+          "pol_Latn": "Polish"
+        },
+        "backend": "transformers",
+        "flores_workers": 8,
+        "wmt_max_batch_size": 32
+      },
+      "score_source_sha256": {
+        "flores": "696f9429127ba0b95c37a9fc0b331d2f92850363cb0daa713181d2de16f4fb17",
+        "wmt24pp": "114c24e437148239d4391a09d27a28df4466fca326722a5eb7d52aa6e338b9dc"
+      }
+    },
+    "gemmax2-28-2b": {
+      "repo": "xiaomi-research/GemmaX2-28-2B-v0.2",
+      "revision": "a38074603ec50dbf2624b9b74c5ce358c4f28bfb",
+      "files_sha256": {
+        "model-00001-of-00002.safetensors": "a8880f7b893f1321374b0500309c428e2e452123aa00adfb9de27f5948feb17c",
+        "model-00002-of-00002.safetensors": "f6e6a422784a261f7900f0310eb11fc63dc5b81584fbf32126637cae6b132a0a"
+      },
+      "gated": false,
+      "label": "GemmaX2-28-2B-v0.2",
+      "coverage": "C27",
+      "protocol": {
+        "adapter": "milmmt-raw",
+        "generation": {
+          "dtype": "bfloat16",
+          "attn_implementation": "eager",
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 1024,
+          "repetition_penalty": 1.0,
+          "use_cache": true,
+          "batch_size": 16,
+          "context_limit": 8192,
+          "input_context_limit": 7168,
+          "source_truncation": false
+        },
+        "prompt_contract": "Official v0.2 raw Translate this from NAME to NAME prompt; no BOS/chat template.",
+        "official_language_names": {
+          "zho_Hans": "Chinese",
+          "eng_Latn": "English",
+          "fra_Latn": "French",
+          "por_Latn": "Portuguese",
+          "spa_Latn": "Spanish",
+          "jpn_Jpan": "Japanese",
+          "tur_Latn": "Turkish",
+          "rus_Cyrl": "Russian",
+          "arb_Arab": "Arabic",
+          "kor_Hang": "Korean",
+          "tha_Thai": "Thai",
+          "ita_Latn": "Italian",
+          "deu_Latn": "German",
+          "vie_Latn": "Vietnamese",
+          "zsm_Latn": "Malay",
+          "ind_Latn": "Indonesian",
+          "tgl_Latn": "Tagalog",
+          "hin_Deva": "Hindi",
+          "pol_Latn": "Polish",
+          "ces_Latn": "Czech",
+          "nld_Latn": "Dutch",
+          "khm_Khmr": "Khmer",
+          "mya_Mymr": "Burmese",
+          "pes_Arab": "Persian",
+          "urd_Arab": "Urdu",
+          "heb_Hebr": "Hebrew",
+          "ben_Beng": "Bengali"
+        },
+        "backend": "transformers",
+        "flores_workers": 4,
+        "wmt_max_batch_size": 32
+      },
+      "score_source_sha256": {
+        "flores": "696f9429127ba0b95c37a9fc0b331d2f92850363cb0daa713181d2de16f4fb17",
+        "wmt24pp": "114c24e437148239d4391a09d27a28df4466fca326722a5eb7d52aa6e338b9dc"
+      }
+    },
+    "milmmt-46-1b": {
+      "repo": "xiaomi-research/MiLMMT-46-1B-v1.0",
+      "revision": "4fc480b6c58dec29c159dcdf9fde0f6d5c354995",
+      "files_sha256": {
+        "model.safetensors": "60d322f9b330b231a41f1d4fec4d6f3f5ed99c9631b4ea546478d1f335cc27c6"
+      },
+      "gated": false,
+      "label": "MiLMMT-46-1B-v1.0",
+      "coverage": "C28-M",
+      "protocol": {
+        "adapter": "milmmt-raw",
+        "generation": {
+          "dtype": "bfloat16",
+          "attn_implementation": "sdpa",
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 1024,
+          "repetition_penalty": 1.0,
+          "use_cache": true,
+          "source_truncation": false,
+          "batch_size": 32,
+          "context_limit": 32768
+        },
+        "prompt_contract": "official raw source-and-target-language template, no added special tokens",
+        "official_language_names": {
+          "zho_Hans": "Chinese (Simplified)",
+          "eng_Latn": "English",
+          "fra_Latn": "French",
+          "por_Latn": "Portuguese",
+          "spa_Latn": "Spanish",
+          "jpn_Jpan": "Japanese",
+          "tur_Latn": "Turkish",
+          "rus_Cyrl": "Russian",
+          "arb_Arab": "Arabic",
+          "kor_Hang": "Korean",
+          "tha_Thai": "Thai",
+          "ita_Latn": "Italian",
+          "deu_Latn": "German",
+          "vie_Latn": "Vietnamese",
+          "zsm_Latn": "Malay",
+          "ind_Latn": "Indonesian",
+          "tgl_Latn": "Tagalog",
+          "hin_Deva": "Hindi",
+          "zho_Hant": "Chinese (Traditional)",
+          "pol_Latn": "Polish",
+          "ces_Latn": "Czech",
+          "nld_Latn": "Dutch",
+          "khm_Khmr": "Khmer",
+          "mya_Mymr": "Burmese",
+          "pes_Arab": "Persian",
+          "urd_Arab": "Urdu",
+          "heb_Hebr": "Hebrew",
+          "ben_Beng": "Bengali",
+          "tam_Taml": "Tamil"
+        },
+        "backend": "transformers",
+        "flores_workers": 4,
+        "wmt_max_batch_size": 32
+      },
+      "score_source_sha256": {
+        "flores": "696f9429127ba0b95c37a9fc0b331d2f92850363cb0daa713181d2de16f4fb17",
+        "wmt24pp": "114c24e437148239d4391a09d27a28df4466fca326722a5eb7d52aa6e338b9dc"
+      }
+    },
+    "plamo-3-0.8b": {
+      "repo": "pfnet/plamo-3-translate-0.8b",
+      "revision": "c5a33c561bc6a4fbac38c3460bbb384e15c0b231",
+      "files_sha256": {
+        "model.safetensors": "7c9f0066d166c075bdbe83ada3d444e08bd7a6ee3f345f47a1f3c442aa6898c5",
+        "modeling_plamo.py": "498ff5f52b565315325ffff29b6c5e628a55156a4df5cd2bacb48a9c8697f32b",
+        "tokenization_plamo.py": "68b769d516541603857ce9d2813e48193efe41abb64c1091311b973d491724d9",
+        "config.json": "b825929ff52a9b94f911df21622cde1a2edf0a71c0710ab06b0dc60c83cacbd0",
+        "tokenizer_config.json": "5468ed5c68b5cf4cf971bcb34be6bfbfd749fe30cc5bc65ace5835ae3bff65b3",
+        "tokenizer.jsonl": "bdce9e430e65931b28c56de2054f52b4cf8ed59b322db125e016d724d06dbb0e"
+      },
+      "gated": false,
+      "label": "PLaMo-3-Translate-0.8B",
+      "coverage": "C28-P",
+      "protocol": {
+        "adapter": "plamo3-pfml3",
+        "generation": {
+          "precision": "bfloat16",
+          "backend": "official_custom_torch_sdpa",
+          "batch_size": 128,
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 1024,
+          "context_limit": 32768,
+          "input_context_limit": 31744,
+          "seed": 20261106,
+          "temperature": null,
+          "top_k": null,
+          "top_p": null,
+          "repetition_penalty": 1.0,
+          "presence_penalty": 0.0,
+          "eos_token_id": [
+            1,
+            16
+          ],
+          "pad_token_id": 3
+        },
+        "prompt_contract": {
+          "template": "official chat_template.jinja -> PFML3",
+          "zero_shot": true,
+          "source_language": "explicit official code",
+          "target_language": "explicit official code",
+          "history": false,
+          "context": false,
+          "glossary": false,
+          "system_message": false,
+          "japanese_form": "official default (no form option)",
+          "output_limit": "1024 to match prior sentence evaluation; model card permits adjusting example 512"
+        },
+        "official_language_codes": {
+          "zho_Hans": "zh-hans",
+          "eng_Latn": "en",
+          "fra_Latn": "fr",
+          "spa_Latn": "es",
+          "jpn_Jpan": "ja",
+          "rus_Cyrl": "ru",
+          "arb_Arab": "ar",
+          "kor_Hang": "ko",
+          "tha_Thai": "th",
+          "ita_Latn": "it",
+          "deu_Latn": "de",
+          "vie_Latn": "vi",
+          "zsm_Latn": "ms",
+          "ind_Latn": "id",
+          "tgl_Latn": "tl",
+          "hin_Deva": "hi",
+          "zho_Hant": "zh-hant",
+          "pol_Latn": "pl",
+          "nld_Latn": "nl",
+          "khm_Khmr": "km",
+          "mya_Mymr": "my",
+          "pes_Arab": "fa",
+          "guj_Gujr": "gu",
+          "urd_Arab": "ur",
+          "tel_Telu": "te",
+          "mar_Deva": "mr",
+          "heb_Hebr": "he",
+          "ben_Beng": "bn",
+          "tam_Taml": "ta"
+        },
+        "generation_environment": {
+          "torch": "2.6.0+cu124",
+          "transformers": "5.12.1",
+          "numba": "0.68.1",
+          "numpy": "2.4.6",
+          "llvmlite": "0.50.0"
+        },
+        "backend": "transformers",
+        "flores_workers": 8,
+        "wmt_max_batch_size": 32
+      },
+      "score_source_sha256": {
+        "flores": "4a236a97e928dc3ce80c1d909815cfce560fb44d875be3ec7d21d74688774775",
+        "wmt24pp": "114c24e437148239d4391a09d27a28df4466fca326722a5eb7d52aa6e338b9dc"
+      }
+    },
+    "plamo-3-2b": {
+      "repo": "pfnet/plamo-3-translate-2b",
+      "revision": "1df825232e862b1e338c24f46be51921d415d787",
+      "files_sha256": {
+        "model-00001-of-00002.safetensors": "6548a2e19f6851e79af82b9faea2db8a67efa5a801a071c15594583a802b21c0",
+        "model-00002-of-00002.safetensors": "b40958aadc5eb4b4ae081a6d932bfbfe99906c9155f6caa4265fa1b8ea99040f",
+        "modeling_plamo.py": "498ff5f52b565315325ffff29b6c5e628a55156a4df5cd2bacb48a9c8697f32b",
+        "tokenization_plamo.py": "68b769d516541603857ce9d2813e48193efe41abb64c1091311b973d491724d9",
+        "config.json": "225352fbd3feadcb4a4440f223846f0b7046ed0b0849ef46dd5377783d61f32f",
+        "tokenizer_config.json": "5468ed5c68b5cf4cf971bcb34be6bfbfd749fe30cc5bc65ace5835ae3bff65b3",
+        "tokenizer.jsonl": "bdce9e430e65931b28c56de2054f52b4cf8ed59b322db125e016d724d06dbb0e"
+      },
+      "gated": false,
+      "label": "PLaMo-3-Translate-2B",
+      "coverage": "C28-P",
+      "protocol": {
+        "adapter": "plamo3-pfml3",
+        "generation": {
+          "precision": "bfloat16",
+          "backend": "official_custom_torch_sdpa",
+          "batch_size": 128,
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 1024,
+          "context_limit": 32768,
+          "input_context_limit": 31744,
+          "seed": 20261106,
+          "temperature": null,
+          "top_k": null,
+          "top_p": null,
+          "repetition_penalty": 1.0,
+          "presence_penalty": 0.0,
+          "eos_token_id": [
+            1,
+            16
+          ],
+          "pad_token_id": 3
+        },
+        "prompt_contract": {
+          "template": "official chat_template.jinja -> PFML3",
+          "zero_shot": true,
+          "source_language": "explicit official code",
+          "target_language": "explicit official code",
+          "history": false,
+          "context": false,
+          "glossary": false,
+          "system_message": false,
+          "japanese_form": "official default (no form option)",
+          "output_limit": "1024 to match prior sentence evaluation; model card permits adjusting example 512"
+        },
+        "official_language_codes": {
+          "zho_Hans": "zh-hans",
+          "eng_Latn": "en",
+          "fra_Latn": "fr",
+          "spa_Latn": "es",
+          "jpn_Jpan": "ja",
+          "rus_Cyrl": "ru",
+          "arb_Arab": "ar",
+          "kor_Hang": "ko",
+          "tha_Thai": "th",
+          "ita_Latn": "it",
+          "deu_Latn": "de",
+          "vie_Latn": "vi",
+          "zsm_Latn": "ms",
+          "ind_Latn": "id",
+          "tgl_Latn": "tl",
+          "hin_Deva": "hi",
+          "zho_Hant": "zh-hant",
+          "pol_Latn": "pl",
+          "nld_Latn": "nl",
+          "khm_Khmr": "km",
+          "mya_Mymr": "my",
+          "pes_Arab": "fa",
+          "guj_Gujr": "gu",
+          "urd_Arab": "ur",
+          "tel_Telu": "te",
+          "mar_Deva": "mr",
+          "heb_Hebr": "he",
+          "ben_Beng": "bn",
+          "tam_Taml": "ta"
+        },
+        "generation_environment": {
+          "torch": "2.6.0+cu124",
+          "transformers": "5.12.1",
+          "numba": "0.68.1",
+          "numpy": "2.4.6",
+          "llvmlite": "0.50.0"
+        },
+        "backend": "transformers",
+        "flores_workers": 8,
+        "wmt_max_batch_size": 32
+      },
+      "score_source_sha256": {
+        "flores": "4a236a97e928dc3ce80c1d909815cfce560fb44d875be3ec7d21d74688774775",
+        "wmt24pp": "114c24e437148239d4391a09d27a28df4466fca326722a5eb7d52aa6e338b9dc"
+      }
+    },
+    "nllb-600m": {
+      "repo": "facebook/nllb-200-distilled-600M",
+      "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+      "files_sha256": {
+        "pytorch_model.bin": "c266c2cfd19758b6d09c1fc31ecdf1e485509035f6b51dfe84f1ada83eefcc42"
+      },
+      "gated": false,
+      "label": "NLLB-200-Distilled-600M",
+      "coverage": "C32",
+      "protocol": {
+        "adapter": "nllb-encoder-decoder",
+        "generation": {
+          "dtype": "float32",
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 1023,
+          "batch_size": 64,
+          "context_limit": 1024,
+          "input_context_limit": 1024,
+          "source_truncation": false,
+          "use_cache": true
+        },
+        "prompt_contract": "Raw source; source language prefix + EOS, forced target language BOS. No chat prompt.",
+        "official_language_names": {
+          "zho_Hans": "zho_Hans",
+          "eng_Latn": "eng_Latn",
+          "fra_Latn": "fra_Latn",
+          "por_Latn": "por_Latn",
+          "spa_Latn": "spa_Latn",
+          "jpn_Jpan": "jpn_Jpan",
+          "tur_Latn": "tur_Latn",
+          "rus_Cyrl": "rus_Cyrl",
+          "arb_Arab": "arb_Arab",
+          "kor_Hang": "kor_Hang",
+          "tha_Thai": "tha_Thai",
+          "ita_Latn": "ita_Latn",
+          "deu_Latn": "deu_Latn",
+          "vie_Latn": "vie_Latn",
+          "zsm_Latn": "zsm_Latn",
+          "ind_Latn": "ind_Latn",
+          "tgl_Latn": "tgl_Latn",
+          "hin_Deva": "hin_Deva",
+          "zho_Hant": "zho_Hant",
+          "pol_Latn": "pol_Latn",
+          "ces_Latn": "ces_Latn",
+          "nld_Latn": "nld_Latn",
+          "khm_Khmr": "khm_Khmr",
+          "mya_Mymr": "mya_Mymr",
+          "pes_Arab": "pes_Arab",
+          "guj_Gujr": "guj_Gujr",
+          "urd_Arab": "urd_Arab",
+          "tel_Telu": "tel_Telu",
+          "mar_Deva": "mar_Deva",
+          "heb_Hebr": "heb_Hebr",
+          "ben_Beng": "ben_Beng",
+          "tam_Taml": "tam_Taml",
+          "ukr_Cyrl": "ukr_Cyrl"
+        },
+        "backend": "transformers",
+        "flores_workers": 4,
+        "wmt_max_batch_size": 32
+      },
+      "score_source_sha256": {
+        "flores": "696f9429127ba0b95c37a9fc0b331d2f92850363cb0daa713181d2de16f4fb17",
+        "wmt24pp": "114c24e437148239d4391a09d27a28df4466fca326722a5eb7d52aa6e338b9dc"
+      }
+    },
+    "nllb-1.3b": {
+      "repo": "facebook/nllb-200-1.3B",
+      "revision": "b0de46b488af0cf31749cd8da5ed3171e11b2309",
+      "files_sha256": {
+        "pytorch_model.bin": "8a134f26de3677e0b7c47d3e98c199fdb4c85a8c6577448d861af4ff24e2ad3f"
+      },
+      "gated": false,
+      "label": "NLLB-200-1.3B",
+      "coverage": "C32",
+      "protocol": {
+        "adapter": "nllb-encoder-decoder",
+        "generation": {
+          "dtype": "float32",
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 1023,
+          "batch_size": 32,
+          "context_limit": 1024,
+          "input_context_limit": 1024,
+          "source_truncation": false,
+          "use_cache": true
+        },
+        "prompt_contract": "Raw source; source language prefix + EOS, forced target language BOS. No chat prompt.",
+        "official_language_names": {
+          "zho_Hans": "zho_Hans",
+          "eng_Latn": "eng_Latn",
+          "fra_Latn": "fra_Latn",
+          "por_Latn": "por_Latn",
+          "spa_Latn": "spa_Latn",
+          "jpn_Jpan": "jpn_Jpan",
+          "tur_Latn": "tur_Latn",
+          "rus_Cyrl": "rus_Cyrl",
+          "arb_Arab": "arb_Arab",
+          "kor_Hang": "kor_Hang",
+          "tha_Thai": "tha_Thai",
+          "ita_Latn": "ita_Latn",
+          "deu_Latn": "deu_Latn",
+          "vie_Latn": "vie_Latn",
+          "zsm_Latn": "zsm_Latn",
+          "ind_Latn": "ind_Latn",
+          "tgl_Latn": "tgl_Latn",
+          "hin_Deva": "hin_Deva",
+          "zho_Hant": "zho_Hant",
+          "pol_Latn": "pol_Latn",
+          "ces_Latn": "ces_Latn",
+          "nld_Latn": "nld_Latn",
+          "khm_Khmr": "khm_Khmr",
+          "mya_Mymr": "mya_Mymr",
+          "pes_Arab": "pes_Arab",
+          "guj_Gujr": "guj_Gujr",
+          "urd_Arab": "urd_Arab",
+          "tel_Telu": "tel_Telu",
+          "mar_Deva": "mar_Deva",
+          "heb_Hebr": "heb_Hebr",
+          "ben_Beng": "ben_Beng",
+          "tam_Taml": "tam_Taml",
+          "ukr_Cyrl": "ukr_Cyrl"
+        },
+        "backend": "transformers",
+        "flores_workers": 4,
+        "wmt_max_batch_size": 32
+      },
+      "score_source_sha256": {
+        "flores": "696f9429127ba0b95c37a9fc0b331d2f92850363cb0daa713181d2de16f4fb17",
+        "wmt24pp": "114c24e437148239d4391a09d27a28df4466fca326722a5eb7d52aa6e338b9dc"
+      }
+    },
+    "gemma-3-1b": {
+      "repo": "google/gemma-3-1b-it",
+      "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+      "files_sha256": {
+        "model.safetensors": "3d4ef8d71c14db7e448a09ebe891cfb6bf32c57a9b44499ae0d1c098e48516b6"
+      },
+      "gated": "manual",
+      "label": "Gemma-3-1B-IT",
+      "coverage": "C32",
+      "protocol": {
+        "adapter": "gemma3-official-chat-0shot",
+        "generation": {
+          "dtype": "bfloat16",
+          "attn_implementation": "sdpa",
+          "do_sample": true,
+          "num_beams": 1,
+          "max_new_tokens": 1024,
+          "repetition_penalty": 1.05,
+          "use_cache": true,
+          "batch_size": 128,
+          "context_limit": 4096,
+          "input_context_limit": 3072,
+          "source_truncation": false,
+          "temperature": 0.3,
+          "top_p": 0.9,
+          "top_k": 20,
+          "presence_penalty": 0.5,
+          "seed": 20261105,
+          "eos_token_id": [
+            1,
+            106
+          ],
+          "pad_token_id": 0
+        },
+        "prompt_contract": "Exactly same user-only zero-shot translation instruction as Qwen3.5-2B-v2; official Gemma3 chat template; no demonstrations, no system message, no thinking prefix.",
+        "official_language_names": {
+          "zho_Hans": "Simplified Chinese",
+          "eng_Latn": "English",
+          "fra_Latn": "French",
+          "por_Latn": "Portuguese",
+          "spa_Latn": "Spanish",
+          "jpn_Jpan": "Japanese",
+          "tur_Latn": "Turkish",
+          "rus_Cyrl": "Russian",
+          "arb_Arab": "Arabic",
+          "kor_Hang": "Korean",
+          "tha_Thai": "Thai",
+          "ita_Latn": "Italian",
+          "deu_Latn": "German",
+          "vie_Latn": "Vietnamese",
+          "zsm_Latn": "Malay",
+          "ind_Latn": "Indonesian",
+          "tgl_Latn": "Tagalog",
+          "hin_Deva": "Hindi",
+          "zho_Hant": "Traditional Chinese",
+          "pol_Latn": "Polish",
+          "ces_Latn": "Czech",
+          "nld_Latn": "Dutch",
+          "khm_Khmr": "Khmer",
+          "mya_Mymr": "Burmese",
+          "pes_Arab": "Persian",
+          "guj_Gujr": "Gujarati",
+          "urd_Arab": "Urdu",
+          "tel_Telu": "Telugu",
+          "mar_Deva": "Marathi",
+          "heb_Hebr": "Hebrew",
+          "ben_Beng": "Bengali",
+          "tam_Taml": "Tamil",
+          "ukr_Cyrl": "Ukrainian"
+        },
+        "backend": "transformers",
+        "flores_workers": 4,
+        "wmt_max_batch_size": 32
+      },
+      "score_source_sha256": {
+        "flores": "696f9429127ba0b95c37a9fc0b331d2f92850363cb0daa713181d2de16f4fb17",
+        "wmt24pp": "114c24e437148239d4391a09d27a28df4466fca326722a5eb7d52aa6e338b9dc"
+      }
+    },
+    "hy-mt2-1.8b": {
+      "repo": "tencent/Hy-MT2-1.8B",
+      "revision": "9a341cd1b679d3efd23b46e847b01745a71ed792",
+      "files_sha256": {
+        "model.safetensors": "29e9117a44c79f81857613601968ff482d8a23c2d6736a1710bba9e5ca4762e5"
+      },
+      "gated": false,
+      "label": "Hy-MT2-1.8B BF16",
+      "coverage": "C32",
+      "protocol": {
+        "generation": {
+          "dtype": "bfloat16",
+          "attn_implementation": "sdpa",
+          "do_sample": true,
+          "num_beams": 1,
+          "temperature": 0.7,
+          "top_p": 0.6,
+          "top_k": 20,
+          "repetition_penalty": 1.05,
+          "max_new_tokens": 4096,
+          "batch_size": 128,
+          "padding_side": "left",
+          "source_truncation": false,
+          "seed": 20261101,
+          "seed_policy": "sha256(seed:direction:batch_offset) first 32 bits",
+          "num_return_sequences": 1,
+          "source_normalization": "none; frozen FLORES contains no newlines"
+        },
+        "prompt": {
+          "template": "Translate the following text into {target_lang}. Note that you should only output the translated result without any additional explanation:\n\n{source_text}",
+          "target_names": {
+            "zho_Hans": "Simplified Chinese",
+            "eng_Latn": "English",
+            "fra_Latn": "French",
+            "por_Latn": "Portuguese",
+            "spa_Latn": "Spanish",
+            "jpn_Jpan": "Japanese",
+            "tur_Latn": "Turkish",
+            "rus_Cyrl": "Russian",
+            "arb_Arab": "Arabic",
+            "kor_Hang": "Korean",
+            "tha_Thai": "Thai",
+            "ita_Latn": "Italian",
+            "deu_Latn": "German",
+            "vie_Latn": "Vietnamese",
+            "zsm_Latn": "Malay",
+            "ind_Latn": "Indonesian",
+            "tgl_Latn": "Filipino",
+            "hin_Deva": "Hindi",
+            "zho_Hant": "Traditional Chinese",
+            "pol_Latn": "Polish",
+            "ces_Latn": "Czech",
+            "nld_Latn": "Dutch",
+            "khm_Khmr": "Khmer",
+            "mya_Mymr": "Burmese",
+            "pes_Arab": "Persian",
+            "guj_Gujr": "Gujarati",
+            "urd_Arab": "Urdu",
+            "tel_Telu": "Telugu",
+            "mar_Deva": "Marathi",
+            "heb_Hebr": "Hebrew",
+            "ben_Beng": "Bengali",
+            "tam_Taml": "Tamil",
+            "ukr_Cyrl": "Ukrainian"
+          },
+          "system_prompt": null,
+          "apply_chat_template": true,
+          "add_generation_prompt": true
+        },
+        "backend": "transformers",
+        "flores_workers": 8,
+        "wmt_max_batch_size": 32,
+        "adapter": "hy-mt2-chat"
+      },
+      "score_source_sha256": {
+        "flores": "696f9429127ba0b95c37a9fc0b331d2f92850363cb0daa713181d2de16f4fb17",
+        "wmt24pp": "114c24e437148239d4391a09d27a28df4466fca326722a5eb7d52aa6e338b9dc"
+      }
+    },
+    "index-translate-2b": {
+      "repo": "IndexTeam/Index-Translate-2B",
+      "revision": "9bc08445315723eb9b77d1b93505915eb03c3f01",
+      "files_sha256": {
+        "model.safetensors": "2f499211fe352913464be69365e2e5724f913051efb3ae2b6fd0fa617a4c0b60"
+      },
+      "gated": false,
+      "label": "Index-Translate-2B BF16",
+      "coverage": "C32",
+      "protocol": {
+        "adapter": "index-chat",
+        "generation": {
+          "dtype": "bfloat16",
+          "attn_implementation": "sdpa",
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 1024,
+          "repetition_penalty": 1.0,
+          "use_cache": true,
+          "source_truncation": false,
+          "batch_size": 32,
+          "context_limit": 16384
+        },
+        "prompt_contract": "official plain translation client, source=auto, one user message, enable_thinking=False, no system message",
+        "official_language_names": {
+          "zho_Hans": "\u4e2d\u6587",
+          "eng_Latn": "\u82f1\u8bed",
+          "fra_Latn": "\u6cd5\u8bed",
+          "por_Latn": "\u8461\u8404\u7259\u8bed",
+          "spa_Latn": "\u897f\u73ed\u7259\u8bed",
+          "jpn_Jpan": "\u65e5\u8bed",
+          "tur_Latn": "\u571f\u8033\u5176\u8bed",
+          "rus_Cyrl": "\u4fc4\u8bed",
+          "arb_Arab": "\u963f\u62c9\u4f2f\u8bed",
+          "kor_Hang": "\u97e9\u8bed",
+          "tha_Thai": "\u6cf0\u8bed",
+          "ita_Latn": "\u610f\u5927\u5229\u8bed",
+          "deu_Latn": "\u5fb7\u8bed",
+          "vie_Latn": "\u8d8a\u5357\u8bed",
+          "zsm_Latn": "\u9a6c\u6765\u8bed",
+          "ind_Latn": "\u5370\u5c3c\u8bed",
+          "tgl_Latn": "\u83f2\u5f8b\u5bbe\u8bed",
+          "hin_Deva": "\u5370\u5730\u8bed",
+          "pol_Latn": "\u6ce2\u5170\u8bed",
+          "ces_Latn": "\u6377\u514b\u8bed",
+          "nld_Latn": "\u8377\u5170\u8bed",
+          "khm_Khmr": "\u9ad8\u68c9\u8bed",
+          "mya_Mymr": "\u7f05\u7538\u8bed",
+          "pes_Arab": "\u6ce2\u65af\u8bed",
+          "guj_Gujr": "\u53e4\u5409\u62c9\u7279\u8bed",
+          "urd_Arab": "\u4e4c\u5c14\u90fd\u8bed",
+          "tel_Telu": "\u6cf0\u5362\u56fa\u8bed",
+          "mar_Deva": "\u9a6c\u62c9\u5730\u8bed",
+          "heb_Hebr": "\u5e0c\u4f2f\u6765\u8bed",
+          "ben_Beng": "\u5b5f\u52a0\u62c9\u8bed",
+          "tam_Taml": "\u6cf0\u7c73\u5c14\u8bed",
+          "ukr_Cyrl": "\u4e4c\u514b\u5170\u8bed"
+        },
+        "backend": "transformers",
+        "flores_workers": 4,
+        "wmt_max_batch_size": 32
+      },
+      "score_source_sha256": {
+        "flores": "696f9429127ba0b95c37a9fc0b331d2f92850363cb0daa713181d2de16f4fb17",
+        "wmt24pp": "114c24e437148239d4391a09d27a28df4466fca326722a5eb7d52aa6e338b9dc"
+      }
+    },
+    "qwen3.5-2b": {
+      "repo": "Qwen/Qwen3.5-2B",
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "files_sha256": {
+        "model.safetensors-00001-of-00001.safetensors": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1"
+      },
+      "gated": false,
+      "label": "Qwen3.5-2B",
+      "coverage": "C32",
+      "protocol": {
+        "adapter": "qwen35-chat-nothink",
+        "generation": {
+          "dtype": "bfloat16",
+          "attn_implementation": "sdpa",
+          "do_sample": true,
+          "num_beams": 1,
+          "max_new_tokens": 1024,
+          "repetition_penalty": 1.05,
+          "use_cache": true,
+          "batch_size": 128,
+          "context_limit": 4096,
+          "input_context_limit": 3072,
+          "source_truncation": false,
+          "enable_thinking": false,
+          "temperature": 0.3,
+          "top_p": 0.9,
+          "top_k": 20,
+          "presence_penalty": 0.5,
+          "seed": 20261105,
+          "eos_token_id": [
+            248044,
+            248046
+          ],
+          "pad_token_id": 248044
+        },
+        "prompt_contract": "User-only supplied translation prompt, official apply_chat_template(enable_thinking=False), native+chat EOS, globally dev-selected decoding",
+        "official_language_names": {
+          "zho_Hans": "Simplified Chinese",
+          "eng_Latn": "English",
+          "fra_Latn": "French",
+          "por_Latn": "Portuguese",
+          "spa_Latn": "Spanish",
+          "jpn_Jpan": "Japanese",
+          "tur_Latn": "Turkish",
+          "rus_Cyrl": "Russian",
+          "arb_Arab": "Arabic",
+          "kor_Hang": "Korean",
+          "tha_Thai": "Thai",
+          "ita_Latn": "Italian",
+          "deu_Latn": "German",
+          "vie_Latn": "Vietnamese",
+          "zsm_Latn": "Malay",
+          "ind_Latn": "Indonesian",
+          "tgl_Latn": "Tagalog",
+          "hin_Deva": "Hindi",
+          "zho_Hant": "Traditional Chinese",
+          "pol_Latn": "Polish",
+          "ces_Latn": "Czech",
+          "nld_Latn": "Dutch",
+          "khm_Khmr": "Khmer",
+          "mya_Mymr": "Burmese",
+          "pes_Arab": "Persian",
+          "guj_Gujr": "Gujarati",
+          "urd_Arab": "Urdu",
+          "tel_Telu": "Telugu",
+          "mar_Deva": "Marathi",
+          "heb_Hebr": "Hebrew",
+          "ben_Beng": "Bengali",
+          "tam_Taml": "Tamil",
+          "ukr_Cyrl": "Ukrainian"
+        },
+        "backend": "transformers",
+        "flores_workers": 4,
+        "wmt_max_batch_size": 32
+      },
+      "score_source_sha256": {
+        "flores": "696f9429127ba0b95c37a9fc0b331d2f92850363cb0daa713181d2de16f4fb17",
+        "wmt24pp": "114c24e437148239d4391a09d27a28df4466fca326722a5eb7d52aa6e338b9dc"
+      }
+    },
+    "translategemma-4b": {
+      "repo": "google/translategemma-4b-it",
+      "revision": "10042cb0e6e7fdce748996a71dc3dc432a4e0c89",
+      "files_sha256": {
+        "model-00001-of-00002.safetensors": "6187566ec8d00990103cd9243b306aceaa352697abfa3bb6fcbc5ce7a64ce142",
+        "model-00002-of-00002.safetensors": "40c6a896b2275866e8bf56abc1da85f37a0d1d8fee824ad3008ea3231f4a3b70"
+      },
+      "gated": "manual",
+      "label": "TranslateGemma-4B",
+      "coverage": "C32",
+      "protocol": {
+        "adapter": "translategemma-structured",
+        "generation": {
+          "dtype": "bfloat16",
+          "attn_implementation": "sdpa",
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 1024,
+          "repetition_penalty": 1.0,
+          "use_cache": true,
+          "batch_size": 16,
+          "context_limit": 4096,
+          "input_context_limit": 2048,
+          "source_truncation": false
+        },
+        "prompt_contract": "Official structured one-item text content with source_lang_code/target_lang_code; tokenizer.apply_chat_template; no custom prompt",
+        "official_language_names": {
+          "zho_Hans": "zh-Hans",
+          "eng_Latn": "en",
+          "fra_Latn": "fr",
+          "por_Latn": "pt",
+          "spa_Latn": "es",
+          "jpn_Jpan": "ja",
+          "tur_Latn": "tr",
+          "rus_Cyrl": "ru",
+          "arb_Arab": "ar",
+          "kor_Hang": "ko",
+          "tha_Thai": "th",
+          "ita_Latn": "it",
+          "deu_Latn": "de",
+          "vie_Latn": "vi",
+          "zsm_Latn": "ms",
+          "ind_Latn": "id",
+          "tgl_Latn": "fil-PH",
+          "hin_Deva": "hi",
+          "zho_Hant": "zh-TW",
+          "pol_Latn": "pl",
+          "ces_Latn": "cs",
+          "nld_Latn": "nl",
+          "khm_Khmr": "km",
+          "mya_Mymr": "my",
+          "pes_Arab": "fa",
+          "guj_Gujr": "gu",
+          "urd_Arab": "ur",
+          "tel_Telu": "te",
+          "mar_Deva": "mr",
+          "heb_Hebr": "he",
+          "ben_Beng": "bn",
+          "tam_Taml": "ta",
+          "ukr_Cyrl": "uk"
+        },
+        "backend": "transformers",
+        "flores_workers": 8,
+        "wmt_max_batch_size": 32
+      },
+      "score_source_sha256": {
+        "flores": "696f9429127ba0b95c37a9fc0b331d2f92850363cb0daa713181d2de16f4fb17",
+        "wmt24pp": "114c24e437148239d4391a09d27a28df4466fca326722a5eb7d52aa6e338b9dc"
+      }
+    },
+    "hy-mt2-1.8b-1.25bit": {
+      "repo": "tencent/Hy-MT2-1.8B-1.25Bit-GGUF",
+      "revision": "9df5c824a00a744fb0512a29c640466f4d97dfb0",
+      "files_sha256": {
+        "Hy-MT2-1.8B-1.25Bit.gguf": "cc497fe8f033b52b3b8b00a7669e9661435432f9d4cd43f7ed24400c01507a93"
+      },
+      "gated": false,
+      "label": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C32",
+      "protocol": {
+        "generation": {
+          "temperature": 0.7,
+          "top_p": 0.6,
+          "top_k": 20,
+          "repeat_penalty": 1.05,
+          "repeat_last_n": -1,
+          "n_predict": 4096,
+          "slots_per_gpu": 16,
+          "context_per_slot": 8192,
+          "seed": 20261101,
+          "seed_policy": "sha256(seed:direction:sentence_id) first32bits; llama.cpp per-request RNG",
+          "samplers": [
+            "penalties",
+            "temperature",
+            "top_k",
+            "top_p"
+          ],
+          "cache_prompt": false,
+          "source_truncation": false
+        },
+        "prompt": {
+          "template": "Translate the following text into {target_lang}. Note that you should only output the translated result without any additional explanation:\n\n{source_text}",
+          "target_names": {
+            "zho_Hans": "Simplified Chinese",
+            "eng_Latn": "English",
+            "fra_Latn": "French",
+            "por_Latn": "Portuguese",
+            "spa_Latn": "Spanish",
+            "jpn_Jpan": "Japanese",
+            "tur_Latn": "Turkish",
+            "rus_Cyrl": "Russian",
+            "arb_Arab": "Arabic",
+            "kor_Hang": "Korean",
+            "tha_Thai": "Thai",
+            "ita_Latn": "Italian",
+            "deu_Latn": "German",
+            "vie_Latn": "Vietnamese",
+            "zsm_Latn": "Malay",
+            "ind_Latn": "Indonesian",
+            "tgl_Latn": "Filipino",
+            "hin_Deva": "Hindi",
+            "zho_Hant": "Traditional Chinese",
+            "pol_Latn": "Polish",
+            "ces_Latn": "Czech",
+            "nld_Latn": "Dutch",
+            "khm_Khmr": "Khmer",
+            "mya_Mymr": "Burmese",
+            "pes_Arab": "Persian",
+            "guj_Gujr": "Gujarati",
+            "urd_Arab": "Urdu",
+            "tel_Telu": "Telugu",
+            "mar_Deva": "Marathi",
+            "heb_Hebr": "Hebrew",
+            "ben_Beng": "Bengali",
+            "tam_Taml": "Tamil",
+            "ukr_Cyrl": "Ukrainian"
+          },
+          "system_prompt": null,
+          "apply_chat_template": true,
+          "add_generation_prompt": true
+        },
+        "engine_commit": "144e8bb9cead56e79ed9a70b1c0c0a2be0136200",
+        "engine_source": "https://github.com/ggml-org/llama.cpp/pull/23332",
+        "chat_template": "{% if messages[0]['role'] == 'system' %}{% set loop_messages = messages[1:] %}{% set system_message = messages[0]['content'] %}<\uff5chy_begin\u2581of\u2581sentence\uff5c>{{ system_message }}<\uff5chy_place\u2581holder\u2581no\u25813\uff5c>{% else %}{% set loop_messages = messages %}<\uff5chy_begin\u2581of\u2581sentence\uff5c>{% endif %}{% for message in loop_messages %}{% if message['role'] == 'user' %}<\uff5chy_User\uff5c>{{ message['content'] }}{% elif message['role'] == 'assistant' %}<\uff5chy_Assistant\uff5c>{{ message['content'] }}<\uff5chy_place\u2581holder\u2581no\u25812\uff5c>{% endif %}{% endfor %}{% if add_generation_prompt %}<\uff5chy_Assistant\uff5c>{% else %}<\uff5chy_place\u2581holder\u2581no\u25818\uff5c>{% endif %}",
+        "backend": "llama.cpp-stq",
+        "flores_workers": 8,
+        "publisher_engine_source": "https://github.com/ggml-org/llama.cpp/pull/22836",
+        "build": {
+          "source": "https://github.com/antrc2/llama.cpp.git",
+          "upstream_pr": 23332,
+          "revision": "144e8bb9cead56e79ed9a70b1c0c0a2be0136200",
+          "patch": "stq125.patch",
+          "patch_sha256": "ef63ebf1771704fbb060604e012e4f2744c70ede7b08887edc08ac8f965a8e5a",
+          "cuda_toolkit": "13.2",
+          "cuda_architectures": "90",
+          "archived_sha256": {
+            "llama-server": "5788139a1c1408130dd51b617a6d8b7dd5eabaa76d0f03ddc8c67480a045dbbd",
+            "libggml-cuda.so": "628f2c2d219dffe6ec701a9b2316057c54c9e68a06528182b759704046d9e4dc",
+            "libggml-base.so": "b576d64b45daec1875a542b18126f02fbd471cca56930d67bf820c137570b6fe",
+            "libggml-cpu.so": "34252b8643cadde98409fb57ab9f443f708ad7793ebb45f2013214242b062033",
+            "libllama.so": "a7634baceac4d66e67e8884b0c1d95a814a21c9ef0a1fcf326cc9a6e3807b5e8",
+            "libggml.so": "ac971832d67a5921f26c329bf65435edba6b791d26f0f0bde2eded148190398e"
+          },
+          "wmt24pp_chunk_size": 64,
+          "cmake_options": [
+            "-DLLAMA_BUILD_WEBUI=OFF"
+          ]
+        },
+        "official_build": {
+          "source": "https://github.com/ggml-org/llama.cpp.git",
+          "upstream_pr": 22836,
+          "revision": "1e411d8f5a1e23525fa3265dfb4bd76265465397",
+          "cmake_options": [
+            "-DLLAMA_BUILD_UI=OFF",
+            "-DLLAMA_USE_PREBUILT_UI=OFF"
+          ],
+          "metadata_copy_sha256": "e482a38ceaaf8420573483c96ddc8449922b5f5de6a8023b70316e65d41e6de7",
+          "explicit_repeat_window": true
+        }
+      },
+      "score_source_sha256": {
+        "flores": "696f9429127ba0b95c37a9fc0b331d2f92850363cb0daa713181d2de16f4fb17",
+        "wmt24pp": "114c24e437148239d4391a09d27a28df4466fca326722a5eb7d52aa6e338b9dc"
+      },
+      "gguf_size_bytes": 461860800
+    },
+    "hy-mt3-1.8b": {
+      "repo": "tencent/Hy-MT3-1.8B",
+      "revision": "57bf8ed7fc31768b33da091fdfe0bd018d94567e",
+      "files_sha256": {
+        "model.safetensors": "60f9eeed302c887606f4fee9e96a3113b751123a5132651fdcfd39f2a82bf9f6",
+        "chat_template.jinja": "b7491ec0e9c869dfce20f2176758099bf248d979dd05530ede99deb21698acee",
+        "config.json": "478ada4b2ad7673c55fb76c1fa2501a2751bf55d545c32807275e3198428f0f6",
+        "generation_config.json": "726f6353ca88628275c13ecab6e7f337c8573a9aa70776eae0bbd3eed6888035",
+        "special_tokens_map.json": "bb9f59990034dae326581b9c62471523975417869f78a244b7ae2ce8cbb085eb",
+        "tokenizer.json": "b475bbef1b0b2fd57dcb865332b546475bd1ede2deb3bb91bafd0c047a8a530a",
+        "tokenizer_config.json": "53bd8581b601a8ee9caefeb988207de50b3fc0b733295bdf5ad68dec4cc0b07c"
+      },
+      "gated": false,
+      "label": "Hy-MT3-1.8B BF16",
+      "coverage": "C32",
+      "protocol": {
+        "generation": {
+          "max_new_tokens": 4096,
+          "temperature": 0.7,
+          "top_p": 0.6,
+          "top_k": 20,
+          "repetition_penalty": 1.05,
+          "seed": 20261124,
+          "eos_token_id": 120020,
+          "context_limit": 8192,
+          "parameter_dtype": "bfloat16",
+          "do_sample": true,
+          "no_system_message": true,
+          "prompt": "official English plain translation",
+          "source_truncation": false
+        },
+        "official_language_names": {
+          "zho_Hans": "Chinese",
+          "eng_Latn": "English",
+          "fra_Latn": "French",
+          "por_Latn": "Portuguese",
+          "spa_Latn": "Spanish",
+          "jpn_Jpan": "Japanese",
+          "tur_Latn": "Turkish",
+          "rus_Cyrl": "Russian",
+          "arb_Arab": "Arabic",
+          "kor_Hang": "Korean",
+          "tha_Thai": "Thai",
+          "ita_Latn": "Italian",
+          "deu_Latn": "German",
+          "vie_Latn": "Vietnamese",
+          "zsm_Latn": "Malay",
+          "ind_Latn": "Indonesian",
+          "tgl_Latn": "Filipino",
+          "hin_Deva": "Hindi",
+          "pol_Latn": "Polish",
+          "ces_Latn": "Czech",
+          "nld_Latn": "Dutch",
+          "khm_Khmr": "Khmer",
+          "mya_Mymr": "Burmese",
+          "pes_Arab": "Persian",
+          "guj_Gujr": "Gujarati",
+          "urd_Arab": "Urdu",
+          "tel_Telu": "Telugu",
+          "mar_Deva": "Marathi",
+          "heb_Hebr": "Hebrew",
+          "ben_Beng": "Bengali",
+          "tam_Taml": "Tamil",
+          "ukr_Cyrl": "Ukrainian"
+        },
+        "backend": "transformers",
+        "adapter": "hy-mt3-chat"
+      },
+      "score_source_sha256": {
+        "flores": "b0a8a0d381f36cd1e71f5f6088e7e4c8454871843fd7ec5aaaeb3653c3c766ca",
+        "wmt24pp": "1bb2b179c14235ba9a08c684f6fd8d36a7d2cb64f1a5a7104f4e3b6a87d31662"
+      }
+    },
+    "hy-mt3-1.8b-q4km": {
+      "repo": "tencent/Hy-MT3-1.8B-GGUF",
+      "revision": "4c4370b31f13ccac4ac71133e3a0967c88cc792c",
+      "files_sha256": {
+        "Hy-MT3-1.8B-Q4_K_M.gguf": "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942"
+      },
+      "gated": false,
+      "label": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C32",
+      "protocol": {
+        "generation": {
+          "max_new_tokens": 4096,
+          "temperature": 0.7,
+          "top_p": 0.6,
+          "top_k": 20,
+          "repetition_penalty": 1.05,
+          "seed": 20261124,
+          "eos_token_id": 120020,
+          "context_limit": 8192,
+          "do_sample": true,
+          "no_system_message": true,
+          "prompt": "official English plain translation",
+          "source_truncation": false,
+          "backend": "llama.cpp CUDA",
+          "quantization": "Q4_K_M",
+          "parallel_slots": 24,
+          "slot_context": 8192,
+          "samplers": [
+            "penalties",
+            "temperature",
+            "top_k",
+            "top_p"
+          ]
+        },
+        "official_language_names": {
+          "zho_Hans": "Chinese",
+          "eng_Latn": "English",
+          "fra_Latn": "French",
+          "por_Latn": "Portuguese",
+          "spa_Latn": "Spanish",
+          "jpn_Jpan": "Japanese",
+          "tur_Latn": "Turkish",
+          "rus_Cyrl": "Russian",
+          "arb_Arab": "Arabic",
+          "kor_Hang": "Korean",
+          "tha_Thai": "Thai",
+          "ita_Latn": "Italian",
+          "deu_Latn": "German",
+          "vie_Latn": "Vietnamese",
+          "zsm_Latn": "Malay",
+          "ind_Latn": "Indonesian",
+          "tgl_Latn": "Filipino",
+          "hin_Deva": "Hindi",
+          "pol_Latn": "Polish",
+          "ces_Latn": "Czech",
+          "nld_Latn": "Dutch",
+          "khm_Khmr": "Khmer",
+          "mya_Mymr": "Burmese",
+          "pes_Arab": "Persian",
+          "guj_Gujr": "Gujarati",
+          "urd_Arab": "Urdu",
+          "tel_Telu": "Telugu",
+          "mar_Deva": "Marathi",
+          "heb_Hebr": "Hebrew",
+          "ben_Beng": "Bengali",
+          "tam_Taml": "Tamil",
+          "ukr_Cyrl": "Ukrainian"
+        },
+        "backend": "llama.cpp",
+        "engine_version": "version: 1.0.0-dev (build 1, commit 7e960f4)"
+      },
+      "score_source_sha256": {
+        "flores": "76af49b4e347b76a3eaed011bcbef0ac244b5847bf45b1214ee2d22defa43299",
+        "wmt24pp": "39869e26ee9fce3a921ac0782cd97dd36a8d6888ab16e8535fe637d89850b836"
+      },
+      "gguf_size_bytes": 1348432160
+    },
+    "index-translate-2b-q4ks": {
+      "repo": "IndexTeam/Index-Translate-2B-GGUF",
+      "revision": "3a0eca6ce931d88d00614d427ab3ed8ff0743902",
+      "files_sha256": {
+        "Index-Translate-2B.Q4_K_S.gguf": "e8c8c79bbbc66d92eb64082b3aac6d472f33bd380756064cadf7ea7fe76c872c"
+      },
+      "gated": false,
+      "label": "Index-Translate-2B Q4_K_S",
+      "coverage": "C32",
+      "protocol": {
+        "generation": {
+          "backend": "llama.cpp CUDA",
+          "do_sample": false,
+          "max_new_tokens": 1024,
+          "repetition_penalty": 1.0,
+          "source_truncation": false,
+          "enable_thinking": false,
+          "slot_context": 8192,
+          "parallel_slots": 24,
+          "prompts_per_request": 1
+        },
+        "official_language_names": {
+          "zho_Hans": "\u4e2d\u6587",
+          "eng_Latn": "\u82f1\u8bed",
+          "fra_Latn": "\u6cd5\u8bed",
+          "por_Latn": "\u8461\u8404\u7259\u8bed",
+          "spa_Latn": "\u897f\u73ed\u7259\u8bed",
+          "jpn_Jpan": "\u65e5\u8bed",
+          "tur_Latn": "\u571f\u8033\u5176\u8bed",
+          "rus_Cyrl": "\u4fc4\u8bed",
+          "arb_Arab": "\u963f\u62c9\u4f2f\u8bed",
+          "kor_Hang": "\u97e9\u8bed",
+          "tha_Thai": "\u6cf0\u8bed",
+          "ita_Latn": "\u610f\u5927\u5229\u8bed",
+          "deu_Latn": "\u5fb7\u8bed",
+          "vie_Latn": "\u8d8a\u5357\u8bed",
+          "zsm_Latn": "\u9a6c\u6765\u8bed",
+          "ind_Latn": "\u5370\u5c3c\u8bed",
+          "tgl_Latn": "\u83f2\u5f8b\u5bbe\u8bed",
+          "hin_Deva": "\u5370\u5730\u8bed",
+          "pol_Latn": "\u6ce2\u5170\u8bed",
+          "ces_Latn": "\u6377\u514b\u8bed",
+          "nld_Latn": "\u8377\u5170\u8bed",
+          "khm_Khmr": "\u9ad8\u68c9\u8bed",
+          "mya_Mymr": "\u7f05\u7538\u8bed",
+          "pes_Arab": "\u6ce2\u65af\u8bed",
+          "guj_Gujr": "\u53e4\u5409\u62c9\u7279\u8bed",
+          "urd_Arab": "\u4e4c\u5c14\u90fd\u8bed",
+          "tel_Telu": "\u6cf0\u5362\u56fa\u8bed",
+          "mar_Deva": "\u9a6c\u62c9\u5730\u8bed",
+          "heb_Hebr": "\u5e0c\u4f2f\u6765\u8bed",
+          "ben_Beng": "\u5b5f\u52a0\u62c9\u8bed",
+          "tam_Taml": "\u6cf0\u7c73\u5c14\u8bed",
+          "ukr_Cyrl": "\u4e4c\u514b\u5170\u8bed"
+        },
+        "backend": "llama.cpp",
+        "engine_version": "version: 1.0.0-dev (build 1, commit 7e960f4)"
+      },
+      "score_source_sha256": {
+        "flores": "adae5f3003e3353f5b38639428f3aae3815299e68b530fbd91be872284c5e392",
+        "wmt24pp": "97e0a6ace988790e62beb089d389c293cb823019a14713ca385a9325636a5699"
+      },
+      "gguf_size_bytes": 1246308864
+    },
+    "hy-mt2-1.8b-2bit": {
+      "repo": "tencent/Hy-MT2-1.8B-2Bit-GGUF",
+      "revision": "b630487d19ab7f336664a15b07c638d0d1071471",
+      "files_sha256": {
+        "Hy-MT2-1.8B-2Bit.gguf": "dcc33bbae9b28d923c8c76a64f6157840841d26f8774f3dfd770d5fabeeb1cd7"
+      },
+      "gated": false,
+      "label": "Hy-MT2-1.8B 2bit",
+      "coverage": "C32",
+      "protocol": {
+        "generation": {
+          "temperature": 0.7,
+          "top_p": 0.6,
+          "top_k": 20,
+          "repeat_penalty": 1.05,
+          "repeat_last_n": -1,
+          "n_predict": 4096,
+          "slots_per_gpu": 16,
+          "context_per_slot": 8192,
+          "seed": 20261101,
+          "seed_policy": "sha256(seed:direction:sentence_id) first32bits; llama.cpp per-request RNG",
+          "samplers": [
+            "penalties",
+            "temperature",
+            "top_k",
+            "top_p"
+          ],
+          "cache_prompt": false,
+          "source_truncation": false
+        },
+        "prompt": {
+          "template": "Translate the following text into {target_lang}. Note that you should only output the translated result without any additional explanation:\n\n{source_text}",
+          "target_names": {
+            "zho_Hans": "Simplified Chinese",
+            "eng_Latn": "English",
+            "fra_Latn": "French",
+            "por_Latn": "Portuguese",
+            "spa_Latn": "Spanish",
+            "jpn_Jpan": "Japanese",
+            "tur_Latn": "Turkish",
+            "rus_Cyrl": "Russian",
+            "arb_Arab": "Arabic",
+            "kor_Hang": "Korean",
+            "tha_Thai": "Thai",
+            "ita_Latn": "Italian",
+            "deu_Latn": "German",
+            "vie_Latn": "Vietnamese",
+            "zsm_Latn": "Malay",
+            "ind_Latn": "Indonesian",
+            "tgl_Latn": "Filipino",
+            "hin_Deva": "Hindi",
+            "zho_Hant": "Traditional Chinese",
+            "pol_Latn": "Polish",
+            "ces_Latn": "Czech",
+            "nld_Latn": "Dutch",
+            "khm_Khmr": "Khmer",
+            "mya_Mymr": "Burmese",
+            "pes_Arab": "Persian",
+            "guj_Gujr": "Gujarati",
+            "urd_Arab": "Urdu",
+            "tel_Telu": "Telugu",
+            "mar_Deva": "Marathi",
+            "heb_Hebr": "Hebrew",
+            "ben_Beng": "Bengali",
+            "tam_Taml": "Tamil",
+            "ukr_Cyrl": "Ukrainian"
+          },
+          "system_prompt": null,
+          "apply_chat_template": true,
+          "add_generation_prompt": true
+        },
+        "chat_template": "{% if messages[0]['role'] == 'system' %}{% set loop_messages = messages[1:] %}{% set system_message = messages[0]['content'] %}<\uff5chy_begin\u2581of\u2581sentence\uff5c>{{ system_message }}<\uff5chy_place\u2581holder\u2581no\u25813\uff5c>{% else %}{% set loop_messages = messages %}<\uff5chy_begin\u2581of\u2581sentence\uff5c>{% endif %}{% for message in loop_messages %}{% if message['role'] == 'user' %}<\uff5chy_User\uff5c>{{ message['content'] }}{% elif message['role'] == 'assistant' %}<\uff5chy_Assistant\uff5c>{{ message['content'] }}<\uff5chy_place\u2581holder\u2581no\u25812\uff5c>{% endif %}{% endfor %}{% if add_generation_prompt %}<\uff5chy_Assistant\uff5c>{% else %}<\uff5chy_place\u2581holder\u2581no\u25818\uff5c>{% endif %}",
+        "backend": "llama.cpp-stq2",
+        "publisher_engine_source": "https://github.com/ggml-org/llama.cpp/pull/19357",
+        "build": {
+          "source": "https://github.com/chaxu01/llama.cpp.git",
+          "upstream_pr": 19357,
+          "revision": "2af64dd00a6689a7bfaf69b4768a944d0ec6bade",
+          "patch": "stq2.patch",
+          "patch_sha256": "7567e8c633f317727165efbfc8daa4c4144dc003b90106d11d25337f2fe37d12",
+          "cuda_toolkit": "13.0",
+          "cuda_architectures": "90",
+          "archived_sha256": {
+            "llama-server": "e9222ec8332a5ab47200d4805cb9f1bf454813d3b8b8bb2c4540540e111f5b49",
+            "libllama-server-impl.so": "6cc270310433cdff482634e5895959d6aaeb0bddafc7d6c119e21be509e52b7a",
+            "libggml-base.so": "d8ce5ce095dda9f880ba5de543dd91d3db267a6951766c3aea741775e4bcf94f",
+            "libmtmd.so": "ff8601fb2520ed9e977b2771bbec07c1944ae3f3e9d6f2fd7efcf97df6d8bbe5",
+            "libggml-cpu.so": "2bc4e98624b45afd2c7bfdc2faa97cec4792bd3cc6a0aec290387e5ca187bbc0",
+            "libggml.so": "e8406df55ff9e66506639b2ffba5b645e1f1def6cabbc8a6cccb715e8f54664b",
+            "libllama-common.so": "4c3cecc2dc1a1f2325738a06c0c8779184206ffa50f5dd99b3396b58d8e0620a",
+            "libllama.so": "ca7a5aa7c4f68fd6d95c01a9458f8bae30c22a82574925018b2d8d15365c75a4",
+            "libggml-cuda.so": "b14326cf335c93b4e112f20cca837b1a5240505edc2a5013c9061ecfbef91c70"
+          },
+          "cmake_options": [
+            "-DLLAMA_BUILD_UI=OFF",
+            "-DLLAMA_USE_PREBUILT_UI=OFF"
+          ]
+        },
+        "official_build": {
+          "source": "https://github.com/ggml-org/llama.cpp.git",
+          "upstream_pr": 19357,
+          "revision": "2af64dd00a6689a7bfaf69b4768a944d0ec6bade",
+          "cmake_options": [
+            "-DLLAMA_BUILD_UI=OFF",
+            "-DLLAMA_USE_PREBUILT_UI=OFF"
+          ]
+        }
+      },
+      "score_source_sha256": {
+        "flores": "024eaef2bdfba6f46eab50c3e7a88c8fbd76db427c15438951cc8bd6353fec06",
+        "wmt24pp": "41c58eb1553e0aa31c2c7dd63d8856b636f4eaece94be1540145aeb543c9eb86"
+      },
+      "gguf_size_bytes": 600534880
+    },
+    "plamo-3-0.8b-q2k": {
+      "repo": "pfnet/plamo-3-translate-0.8b-GGUF",
+      "revision": "7de4409f84a9d70e3a5e87b81e84883d49f77b58",
+      "files_sha256": {
+        "plamo-3-translate-0.8b-Q2_K.gguf": "97f0fd4a68d3d8eda39b018fd2f1ce2c58a6f86fad7dafd6d8b17cbdfab60709"
+      },
+      "gated": false,
+      "label": "PLaMo-3-Translate-0.8B Q2_K",
+      "coverage": "C28-P",
+      "protocol": {
+        "generation": {
+          "backend": "llama.cpp CUDA",
+          "revision": "7e960f40fb0bd2eede76406f807d6bc3f7aa339c",
+          "do_sample": false,
+          "num_beams": 1,
+          "repetition_penalty": 1.0,
+          "max_new_tokens": 1024,
+          "source_truncation": false,
+          "parallel_slots": 24,
+          "slot_context": 8192,
+          "prompt": "Exact archived BF16 PFML3 with explicit source and target",
+          "stop": [
+            "<|plamo:tag|>",
+            "<|plamo:bos|>"
+          ]
+        },
+        "official_language_codes": {
+          "zho_Hans": "zh-hans",
+          "eng_Latn": "en",
+          "fra_Latn": "fr",
+          "spa_Latn": "es",
+          "jpn_Jpan": "ja",
+          "rus_Cyrl": "ru",
+          "arb_Arab": "ar",
+          "kor_Hang": "ko",
+          "tha_Thai": "th",
+          "ita_Latn": "it",
+          "deu_Latn": "de",
+          "vie_Latn": "vi",
+          "zsm_Latn": "ms",
+          "ind_Latn": "id",
+          "tgl_Latn": "tl",
+          "hin_Deva": "hi",
+          "zho_Hant": "zh-hant",
+          "pol_Latn": "pl",
+          "nld_Latn": "nl",
+          "khm_Khmr": "km",
+          "mya_Mymr": "my",
+          "pes_Arab": "fa",
+          "guj_Gujr": "gu",
+          "urd_Arab": "ur",
+          "tel_Telu": "te",
+          "mar_Deva": "mr",
+          "heb_Hebr": "he",
+          "ben_Beng": "bn",
+          "tam_Taml": "ta"
+        },
+        "backend": "llama.cpp",
+        "engine_version": "version: 1.0.0-dev (build 1, commit 7e960f4)"
+      },
+      "score_source_sha256": {
+        "flores": "6f8470615be9f633c0649da9a2d7d1cd203dd7b755b15becb58d9f4b91dc87e2",
+        "wmt24pp": "19b4600cb57988bda420e81752665bb371c8cdb950365b5f6f8e3ce160598ed2"
+      },
+      "gguf_size_bytes": 410138816
+    },
+    "plamo-3-0.8b-q40": {
+      "repo": "pfnet/plamo-3-translate-0.8b-GGUF",
+      "revision": "7de4409f84a9d70e3a5e87b81e84883d49f77b58",
+      "files_sha256": {
+        "plamo-3-translate-0.8b-Q4_0.gguf": "33deed2822f799de4d15bb03bea1ac40efa7d663d9239ee54cc7f65f5ab92917"
+      },
+      "gated": false,
+      "label": "PLaMo-3-Translate-0.8B Q4_0",
+      "coverage": "C28-P",
+      "protocol": {
+        "generation": {
+          "backend": "llama.cpp CUDA",
+          "revision": "7e960f40fb0bd2eede76406f807d6bc3f7aa339c",
+          "do_sample": false,
+          "num_beams": 1,
+          "repetition_penalty": 1.0,
+          "max_new_tokens": 1024,
+          "source_truncation": false,
+          "parallel_slots": 24,
+          "slot_context": 8192,
+          "prompt": "Exact archived BF16 PFML3 with explicit source and target",
+          "stop": [
+            "<|plamo:tag|>",
+            "<|plamo:bos|>"
+          ]
+        },
+        "official_language_codes": {
+          "zho_Hans": "zh-hans",
+          "eng_Latn": "en",
+          "fra_Latn": "fr",
+          "spa_Latn": "es",
+          "jpn_Jpan": "ja",
+          "rus_Cyrl": "ru",
+          "arb_Arab": "ar",
+          "kor_Hang": "ko",
+          "tha_Thai": "th",
+          "ita_Latn": "it",
+          "deu_Latn": "de",
+          "vie_Latn": "vi",
+          "zsm_Latn": "ms",
+          "ind_Latn": "id",
+          "tgl_Latn": "tl",
+          "hin_Deva": "hi",
+          "zho_Hant": "zh-hant",
+          "pol_Latn": "pl",
+          "nld_Latn": "nl",
+          "khm_Khmr": "km",
+          "mya_Mymr": "my",
+          "pes_Arab": "fa",
+          "guj_Gujr": "gu",
+          "urd_Arab": "ur",
+          "tel_Telu": "te",
+          "mar_Deva": "mr",
+          "heb_Hebr": "he",
+          "ben_Beng": "bn",
+          "tam_Taml": "ta"
+        },
+        "backend": "llama.cpp",
+        "engine_version": "version: 1.0.0-dev (build 1, commit 7e960f4)"
+      },
+      "score_source_sha256": {
+        "flores": "24d2540ac7467bffdbc70e6a1dbc3091003718f260d6b4d72c19c616b38c8229",
+        "wmt24pp": "5491a11b8a19205c38be486311c1fe5bf20a1137d9d2ca2a3b29fc40742c54b6"
+      },
+      "gguf_size_bytes": 547543232
+    },
+    "plamo-3-2b-q2k": {
+      "repo": "pfnet/plamo-3-translate-2b-GGUF",
+      "revision": "caf0267797e8a4ae418e7d8c480746be2ea6040c",
+      "files_sha256": {
+        "plamo-3-translate-2b-Q2_K.gguf": "238232fe01810b5a0b42e93a4788bedb6b8831cc0baa4e1213ffb8394053b20d"
+      },
+      "gated": false,
+      "label": "PLaMo-3-Translate-2B Q2_K",
+      "coverage": "C28-P",
+      "protocol": {
+        "generation": {
+          "backend": "llama.cpp CUDA",
+          "revision": "7e960f40fb0bd2eede76406f807d6bc3f7aa339c",
+          "do_sample": false,
+          "num_beams": 1,
+          "repetition_penalty": 1.0,
+          "max_new_tokens": 1024,
+          "source_truncation": false,
+          "parallel_slots": 24,
+          "slot_context": 8192,
+          "prompt": "Exact archived BF16 PFML3 with explicit source and target",
+          "stop": [
+            "<|plamo:tag|>",
+            "<|plamo:bos|>"
+          ]
+        },
+        "official_language_codes": {
+          "zho_Hans": "zh-hans",
+          "eng_Latn": "en",
+          "fra_Latn": "fr",
+          "spa_Latn": "es",
+          "jpn_Jpan": "ja",
+          "rus_Cyrl": "ru",
+          "arb_Arab": "ar",
+          "kor_Hang": "ko",
+          "tha_Thai": "th",
+          "ita_Latn": "it",
+          "deu_Latn": "de",
+          "vie_Latn": "vi",
+          "zsm_Latn": "ms",
+          "ind_Latn": "id",
+          "tgl_Latn": "tl",
+          "hin_Deva": "hi",
+          "zho_Hant": "zh-hant",
+          "pol_Latn": "pl",
+          "nld_Latn": "nl",
+          "khm_Khmr": "km",
+          "mya_Mymr": "my",
+          "pes_Arab": "fa",
+          "guj_Gujr": "gu",
+          "urd_Arab": "ur",
+          "tel_Telu": "te",
+          "mar_Deva": "mr",
+          "heb_Hebr": "he",
+          "ben_Beng": "bn",
+          "tam_Taml": "ta"
+        },
+        "backend": "llama.cpp",
+        "engine_version": "version: 1.0.0-dev (build 1, commit 7e960f4)"
+      },
+      "score_source_sha256": {
+        "flores": "91480aec63a3b8280910c29a88af00bd83103273815677feeaa9869ab95318d7",
+        "wmt24pp": "e45c22aa07164894252198d197faa22a302f2a5a455aed3e1125043ca7b33c0d"
+      },
+      "gguf_size_bytes": 1225612000
+    },
+    "plamo-3-2b-q40": {
+      "repo": "pfnet/plamo-3-translate-2b-GGUF",
+      "revision": "caf0267797e8a4ae418e7d8c480746be2ea6040c",
+      "files_sha256": {
+        "plamo-3-translate-2b-Q4_0.gguf": "429b7934c88332262b4cca9fd5de36eb02e00f42dcd08ceb511a23e7ee4abafb"
+      },
+      "gated": false,
+      "label": "PLaMo-3-Translate-2B Q4_0",
+      "coverage": "C28-P",
+      "protocol": {
+        "generation": {
+          "backend": "llama.cpp CUDA",
+          "revision": "7e960f40fb0bd2eede76406f807d6bc3f7aa339c",
+          "do_sample": false,
+          "num_beams": 1,
+          "repetition_penalty": 1.0,
+          "max_new_tokens": 1024,
+          "source_truncation": false,
+          "parallel_slots": 24,
+          "slot_context": 8192,
+          "prompt": "Exact archived BF16 PFML3 with explicit source and target",
+          "stop": [
+            "<|plamo:tag|>",
+            "<|plamo:bos|>"
+          ]
+        },
+        "official_language_codes": {
+          "zho_Hans": "zh-hans",
+          "eng_Latn": "en",
+          "fra_Latn": "fr",
+          "spa_Latn": "es",
+          "jpn_Jpan": "ja",
+          "rus_Cyrl": "ru",
+          "arb_Arab": "ar",
+          "kor_Hang": "ko",
+          "tha_Thai": "th",
+          "ita_Latn": "it",
+          "deu_Latn": "de",
+          "vie_Latn": "vi",
+          "zsm_Latn": "ms",
+          "ind_Latn": "id",
+          "tgl_Latn": "tl",
+          "hin_Deva": "hi",
+          "zho_Hant": "zh-hant",
+          "pol_Latn": "pl",
+          "nld_Latn": "nl",
+          "khm_Khmr": "km",
+          "mya_Mymr": "my",
+          "pes_Arab": "fa",
+          "guj_Gujr": "gu",
+          "urd_Arab": "ur",
+          "tel_Telu": "te",
+          "mar_Deva": "mr",
+          "heb_Hebr": "he",
+          "ben_Beng": "bn",
+          "tam_Taml": "ta"
+        },
+        "backend": "llama.cpp",
+        "engine_version": "version: 1.0.0-dev (build 1, commit 7e960f4)"
+      },
+      "score_source_sha256": {
+        "flores": "be9d93d6190fea47b8115a0eafa9c741f649c78966716699a1d16751aadc173b",
+        "wmt24pp": "32ce5786a242adfcd34056137b3e77029c453dbea39212838e43e3023be6de86"
+      },
+      "gguf_size_bytes": 1698577120
+    }
+  },
+  "published_panels": [
+    {
+      "table": "4",
+      "model": "Tower-Plus-2B",
+      "coverage": "C15",
+      "panel": "wmt24pp",
+      "scores": [
+        "29.68",
+        "47.95",
+        "75.41",
+        "78.42",
+        "81.89",
+        "4.201"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "Tower-Plus-2B",
+      "coverage": "C15",
+      "panel": "flores",
+      "scores": [
+        "28.00",
+        "44.96",
+        "81.20",
+        "87.14",
+        "82.52",
+        "2.924"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "GemmaX2-28-2B-v0.2",
+      "coverage": "C27",
+      "panel": "wmt24pp",
+      "scores": [
+        "31.96",
+        "49.57",
+        "77.31",
+        "79.53",
+        "82.43",
+        "3.870"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "GemmaX2-28-2B-v0.2",
+      "coverage": "C27",
+      "panel": "flores",
+      "scores": [
+        "27.49",
+        "44.82",
+        "77.38",
+        "81.82",
+        "74.90",
+        "3.086"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "MiLMMT-46-1B-v1.0",
+      "coverage": "C28-M",
+      "panel": "wmt24pp",
+      "scores": [
+        "27.23",
+        "46.43",
+        "74.54",
+        "75.59",
+        "79.18",
+        "4.137"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "MiLMMT-46-1B-v1.0",
+      "coverage": "C28-M",
+      "panel": "flores",
+      "scores": [
+        "23.20",
+        "41.86",
+        "74.13",
+        "76.40",
+        "71.15",
+        "3.581"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "PLaMo-3-Translate-0.8B",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "scores": [
+        "30.14",
+        "47.53",
+        "72.26",
+        "74.38",
+        "77.82",
+        "4.445"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "PLaMo-3-Translate-0.8B",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "scores": [
+        "22.83",
+        "40.98",
+        "68.22",
+        "71.56",
+        "67.73",
+        "4.414"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "PLaMo-3-Translate-2B",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "scores": [
+        "31.76",
+        "48.80",
+        "76.74",
+        "79.35",
+        "82.24",
+        "3.810"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "PLaMo-3-Translate-2B",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "scores": [
+        "25.85",
+        "43.33",
+        "73.04",
+        "79.33",
+        "74.03",
+        "3.388"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "NLLB-200-Distilled-600M",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "scores": [
+        "21.41",
+        "39.70",
+        "54.91",
+        "58.97",
+        "62.88",
+        "7.141"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "NLLB-200-Distilled-600M",
+      "coverage": "C32",
+      "panel": "flores",
+      "scores": [
+        "20.47",
+        "39.09",
+        "62.48",
+        "65.71",
+        "60.86",
+        "5.559"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "NLLB-200-1.3B",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "scores": [
+        "24.16",
+        "42.00",
+        "59.79",
+        "62.87",
+        "66.67",
+        "6.360"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "NLLB-200-1.3B",
+      "coverage": "C32",
+      "panel": "flores",
+      "scores": [
+        "23.26",
+        "41.21",
+        "66.93",
+        "71.42",
+        "65.46",
+        "4.638"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "Gemma-3-1B-IT",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "scores": [
+        "19.23",
+        "38.41",
+        "53.38",
+        "54.11",
+        "58.65",
+        "7.737"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "Gemma-3-1B-IT",
+      "coverage": "C32",
+      "panel": "flores",
+      "scores": [
+        "10.68",
+        "26.42",
+        "48.87",
+        "47.88",
+        "48.85",
+        "8.289"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "Hy-MT2-1.8B BF16",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "scores": [
+        "28.42",
+        "46.69",
+        "77.48",
+        "81.35",
+        "84.00",
+        "3.683"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "Hy-MT2-1.8B BF16",
+      "coverage": "C32",
+      "panel": "flores",
+      "scores": [
+        "23.06",
+        "41.78",
+        "73.29",
+        "79.26",
+        "74.03",
+        "3.482"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "Index-Translate-2B BF16",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "scores": [
+        "30.01",
+        "48.14",
+        "75.86",
+        "77.35",
+        "80.56",
+        "4.251"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "Index-Translate-2B BF16",
+      "coverage": "C32",
+      "panel": "flores",
+      "scores": [
+        "22.46",
+        "41.32",
+        "71.10",
+        "74.20",
+        "70.27",
+        "4.216"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "Qwen3.5-2B",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "scores": [
+        "18.62",
+        "38.39",
+        "56.26",
+        "56.25",
+        "60.20",
+        "7.609"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "Qwen3.5-2B",
+      "coverage": "C32",
+      "panel": "flores",
+      "scores": [
+        "11.16",
+        "27.86",
+        "48.19",
+        "47.27",
+        "46.94",
+        "8.466"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "TranslateGemma-4B",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "scores": [
+        "26.33",
+        "45.45",
+        "77.05",
+        "78.68",
+        "81.94",
+        "3.798"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "TranslateGemma-4B",
+      "coverage": "C32",
+      "panel": "flores",
+      "scores": [
+        "21.57",
+        "40.72",
+        "71.10",
+        "76.18",
+        "69.43",
+        "3.748"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "Hy-MT3-1.8B BF16",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "scores": [
+        "31.38",
+        "49.07",
+        "76.18",
+        "77.59",
+        "80.43",
+        "4.023"
+      ]
+    },
+    {
+      "table": "4",
+      "model": "Hy-MT3-1.8B BF16",
+      "coverage": "C32",
+      "panel": "flores",
+      "scores": [
+        "24.56",
+        "42.93",
+        "73.77",
+        "78.64",
+        "73.80",
+        "3.516"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "scores": [
+        "29.76",
+        "47.80",
+        "76.16",
+        "79.11",
+        "81.90",
+        "3.886"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C32",
+      "panel": "flores",
+      "scores": [
+        "22.87",
+        "41.75",
+        "71.60",
+        "76.45",
+        "71.81",
+        "3.777"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "scores": [
+        "28.83",
+        "47.03",
+        "77.10",
+        "81.68",
+        "84.07",
+        "3.625"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C32",
+      "panel": "flores",
+      "scores": [
+        "21.99",
+        "41.18",
+        "71.65",
+        "77.78",
+        "72.70",
+        "3.632"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "scores": [
+        "30.93",
+        "48.76",
+        "75.64",
+        "76.99",
+        "79.94",
+        "4.104"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C32",
+      "panel": "flores",
+      "scores": [
+        "24.02",
+        "42.56",
+        "73.28",
+        "77.71",
+        "73.11",
+        "3.640"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "scores": [
+        "29.36",
+        "47.66",
+        "74.96",
+        "76.41",
+        "79.79",
+        "4.397"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C32",
+      "panel": "flores",
+      "scores": [
+        "19.40",
+        "38.41",
+        "64.71",
+        "65.86",
+        "62.85",
+        "5.340"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "scores": [
+        "22.28",
+        "40.93",
+        "70.83",
+        "76.15",
+        "71.97",
+        "3.686"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "scores": [
+        "29.19",
+        "46.98",
+        "76.21",
+        "79.14",
+        "81.88",
+        "3.715"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "scores": [
+        "21.39",
+        "40.33",
+        "70.75",
+        "77.45",
+        "72.84",
+        "3.552"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "scores": [
+        "28.08",
+        "46.05",
+        "76.93",
+        "81.60",
+        "83.99",
+        "3.484"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "scores": [
+        "23.36",
+        "41.72",
+        "72.55",
+        "77.34",
+        "73.23",
+        "3.557"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "scores": [
+        "30.30",
+        "47.93",
+        "75.75",
+        "76.89",
+        "79.85",
+        "3.931"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "scores": [
+        "18.37",
+        "37.23",
+        "63.13",
+        "64.26",
+        "61.86",
+        "5.398"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "scores": [
+        "28.88",
+        "46.93",
+        "75.03",
+        "76.26",
+        "79.65",
+        "4.239"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-0.8B Q2_K",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "scores": [
+        "15.21",
+        "34.57",
+        "50.58",
+        "50.43",
+        "48.28",
+        "8.264"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-0.8B Q2_K",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "scores": [
+        "25.15",
+        "43.54",
+        "59.32",
+        "61.79",
+        "65.46",
+        "6.827"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-0.8B Q4_0",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "scores": [
+        "22.18",
+        "40.51",
+        "67.02",
+        "69.80",
+        "66.26",
+        "4.687"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-0.8B Q4_0",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "scores": [
+        "29.67",
+        "47.26",
+        "71.29",
+        "73.29",
+        "76.73",
+        "4.619"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-2B Q2_K",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "scores": [
+        "23.63",
+        "41.68",
+        "69.81",
+        "74.09",
+        "69.80",
+        "4.175"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-2B Q2_K",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "scores": [
+        "30.47",
+        "47.84",
+        "73.64",
+        "76.06",
+        "79.28",
+        "4.372"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-2B Q4_0",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "scores": [
+        "25.53",
+        "43.07",
+        "72.65",
+        "78.65",
+        "73.58",
+        "3.489"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-2B Q4_0",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "scores": [
+        "31.75",
+        "48.74",
+        "76.35",
+        "79.06",
+        "81.99",
+        "3.859"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "Tower-Plus-2B",
+      "coverage": "C15",
+      "panel": "eng_Latn",
+      "scores": [
+        "39.11",
+        "56.98",
+        "88.07",
+        "93.45",
+        "94.37",
+        "2.384"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "Tower-Plus-2B",
+      "coverage": "C15",
+      "panel": "zho_Hans",
+      "scores": [
+        "25.54",
+        "34.29",
+        "77.83",
+        "86.26",
+        "79.32",
+        "2.447"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "GemmaX2-28-2B-v0.2",
+      "coverage": "C27",
+      "panel": "eng_Latn",
+      "scores": [
+        "39.99",
+        "57.75",
+        "88.10",
+        "91.68",
+        "92.48",
+        "2.383"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "GemmaX2-28-2B-v0.2",
+      "coverage": "C27",
+      "panel": "zho_Hans",
+      "scores": [
+        "27.49",
+        "34.51",
+        "78.93",
+        "85.47",
+        "77.44",
+        "2.481"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "MiLMMT-46-1B-v1.0",
+      "coverage": "C28-M",
+      "panel": "eng_Latn",
+      "scores": [
+        "35.62",
+        "55.10",
+        "86.27",
+        "89.00",
+        "90.32",
+        "2.709"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "MiLMMT-46-1B-v1.0",
+      "coverage": "C28-M",
+      "panel": "zho_Hans",
+      "scores": [
+        "23.30",
+        "31.75",
+        "76.82",
+        "81.18",
+        "74.89",
+        "2.846"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "PLaMo-3-Translate-0.8B",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "scores": [
+        "35.37",
+        "54.09",
+        "83.62",
+        "86.17",
+        "87.46",
+        "3.143"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "PLaMo-3-Translate-0.8B",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "scores": [
+        "23.37",
+        "31.63",
+        "73.86",
+        "78.27",
+        "72.46",
+        "3.302"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "PLaMo-3-Translate-2B",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "scores": [
+        "37.56",
+        "55.73",
+        "86.09",
+        "89.85",
+        "90.74",
+        "2.598"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "PLaMo-3-Translate-2B",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "scores": [
+        "25.85",
+        "33.42",
+        "77.60",
+        "83.68",
+        "76.44",
+        "2.689"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "NLLB-200-Distilled-600M",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "scores": [
+        "33.26",
+        "52.64",
+        "78.04",
+        "81.44",
+        "82.77",
+        "4.014"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "NLLB-200-Distilled-600M",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "scores": [
+        "15.65",
+        "25.19",
+        "56.12",
+        "60.82",
+        "54.84",
+        "6.144"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "NLLB-200-1.3B",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "scores": [
+        "36.03",
+        "54.59",
+        "80.64",
+        "84.43",
+        "85.45",
+        "3.479"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "NLLB-200-1.3B",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "scores": [
+        "18.37",
+        "27.17",
+        "61.52",
+        "66.17",
+        "59.30",
+        "5.280"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "Gemma-3-1B-IT",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "scores": [
+        "23.49",
+        "43.92",
+        "69.01",
+        "68.76",
+        "70.78",
+        "5.739"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "Gemma-3-1B-IT",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "scores": [
+        "11.26",
+        "19.79",
+        "56.92",
+        "57.28",
+        "56.78",
+        "6.017"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "Hy-MT2-1.8B BF16",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "scores": [
+        "32.94",
+        "53.09",
+        "85.53",
+        "89.85",
+        "90.97",
+        "2.722"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "Hy-MT2-1.8B BF16",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "scores": [
+        "23.48",
+        "31.70",
+        "77.74",
+        "84.11",
+        "77.60",
+        "2.733"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "Index-Translate-2B BF16",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "scores": [
+        "35.04",
+        "54.39",
+        "84.79",
+        "87.53",
+        "88.90",
+        "3.045"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "Index-Translate-2B BF16",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "scores": [
+        "23.99",
+        "32.18",
+        "76.65",
+        "81.69",
+        "74.70",
+        "2.973"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "Qwen3.5-2B",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "scores": [
+        "22.86",
+        "43.67",
+        "69.04",
+        "67.55",
+        "69.08",
+        "5.894"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "Qwen3.5-2B",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "scores": [
+        "15.71",
+        "25.54",
+        "59.92",
+        "60.96",
+        "55.98",
+        "5.370"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "TranslateGemma-4B",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "scores": [
+        "30.86",
+        "51.75",
+        "84.54",
+        "87.65",
+        "88.22",
+        "2.823"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "TranslateGemma-4B",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "scores": [
+        "21.71",
+        "30.65",
+        "76.06",
+        "80.96",
+        "73.20",
+        "2.940"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "Hy-MT3-1.8B BF16",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "scores": [
+        "35.78",
+        "55.23",
+        "85.72",
+        "89.37",
+        "90.64",
+        "2.733"
+      ]
+    },
+    {
+      "table": "D1",
+      "model": "Hy-MT3-1.8B BF16",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "scores": [
+        "24.04",
+        "31.86",
+        "77.56",
+        "83.04",
+        "76.53",
+        "2.781"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "scores": [
+        "33.14",
+        "53.36",
+        "84.35",
+        "88.02",
+        "89.33",
+        "2.952"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "scores": [
+        "22.84",
+        "31.40",
+        "76.20",
+        "81.49",
+        "75.46",
+        "2.935"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "scores": [
+        "30.67",
+        "51.87",
+        "84.21",
+        "88.76",
+        "89.84",
+        "2.886"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "scores": [
+        "22.45",
+        "31.09",
+        "76.61",
+        "83.08",
+        "76.82",
+        "2.786"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "scores": [
+        "35.21",
+        "54.86",
+        "85.40",
+        "88.87",
+        "90.25",
+        "2.806"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "scores": [
+        "23.62",
+        "31.58",
+        "77.28",
+        "82.47",
+        "76.17",
+        "2.843"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "scores": [
+        "32.22",
+        "51.93",
+        "82.01",
+        "82.38",
+        "83.54",
+        "3.656"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "scores": [
+        "22.02",
+        "30.92",
+        "73.01",
+        "76.95",
+        "71.30",
+        "3.425"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "scores": [
+        "32.26",
+        "52.49",
+        "83.94",
+        "87.67",
+        "88.99",
+        "2.909"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "scores": [
+        "22.61",
+        "31.13",
+        "75.90",
+        "81.22",
+        "75.45",
+        "2.889"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "scores": [
+        "29.82",
+        "50.99",
+        "83.73",
+        "88.42",
+        "89.53",
+        "2.849"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "scores": [
+        "22.20",
+        "30.78",
+        "76.22",
+        "82.78",
+        "76.77",
+        "2.748"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "scores": [
+        "34.25",
+        "53.96",
+        "84.93",
+        "88.41",
+        "89.86",
+        "2.778"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "scores": [
+        "23.35",
+        "31.28",
+        "77.02",
+        "82.17",
+        "76.16",
+        "2.803"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "scores": [
+        "30.92",
+        "50.72",
+        "81.17",
+        "81.07",
+        "82.29",
+        "3.725"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "scores": [
+        "21.46",
+        "30.41",
+        "72.15",
+        "75.80",
+        "70.76",
+        "3.471"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-0.8B Q2_K",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "scores": [
+        "28.48",
+        "49.03",
+        "73.67",
+        "73.67",
+        "75.14",
+        "5.317"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-0.8B Q2_K",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "scores": [
+        "17.96",
+        "27.84",
+        "61.87",
+        "63.77",
+        "59.79",
+        "5.475"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-0.8B Q4_0",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "scores": [
+        "34.86",
+        "53.77",
+        "83.00",
+        "85.33",
+        "86.67",
+        "3.289"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-0.8B Q4_0",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "scores": [
+        "22.86",
+        "31.36",
+        "73.02",
+        "77.07",
+        "71.60",
+        "3.457"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-2B Q2_K",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "scores": [
+        "35.88",
+        "54.57",
+        "84.46",
+        "87.53",
+        "88.76",
+        "2.989"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-2B Q2_K",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "scores": [
+        "24.13",
+        "32.39",
+        "75.58",
+        "80.47",
+        "74.20",
+        "3.109"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-2B Q4_0",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "scores": [
+        "37.30",
+        "55.54",
+        "85.93",
+        "89.60",
+        "90.55",
+        "2.643"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-2B Q4_0",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "scores": [
+        "25.62",
+        "33.25",
+        "77.42",
+        "83.31",
+        "76.35",
+        "2.745"
+      ]
+    }
+  ],
+  "published_deltas": [
+    {
+      "table": "6(a)",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "+1.34",
+        "+1.12",
+        "-1.32",
+        "-2.24",
+        "-2.10",
+        "+0.204"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C32",
+      "panel": "flores",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "-0.20",
+        "-0.04",
+        "-1.68",
+        "-2.81",
+        "-2.22",
+        "+0.295"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "+0.41",
+        "+0.34",
+        "-0.38",
+        "+0.33",
+        "+0.08",
+        "-0.058"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C32",
+      "panel": "flores",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "-1.07",
+        "-0.61",
+        "-1.63",
+        "-1.49",
+        "-1.32",
+        "+0.150"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "baseline": "Hy-MT3-1.8B BF16",
+      "scores": [
+        "-0.45",
+        "-0.31",
+        "-0.53",
+        "-0.60",
+        "-0.49",
+        "+0.081"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C32",
+      "panel": "flores",
+      "baseline": "Hy-MT3-1.8B BF16",
+      "scores": [
+        "-0.55",
+        "-0.37",
+        "-0.49",
+        "-0.94",
+        "-0.70",
+        "+0.124"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C32",
+      "panel": "wmt24pp",
+      "baseline": "Index-Translate-2B BF16",
+      "scores": [
+        "-0.65",
+        "-0.47",
+        "-0.90",
+        "-0.94",
+        "-0.77",
+        "+0.147"
+      ]
+    },
+    {
+      "table": "6(a)",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C32",
+      "panel": "flores",
+      "baseline": "Index-Translate-2B BF16",
+      "scores": [
+        "-3.06",
+        "-2.92",
+        "-6.39",
+        "-8.34",
+        "-7.42",
+        "+1.124"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "-0.19",
+        "-0.02",
+        "-1.58",
+        "-2.80",
+        "-2.21",
+        "+0.278"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "+1.32",
+        "+1.12",
+        "-1.18",
+        "-2.12",
+        "-2.00",
+        "+0.175"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "-1.08",
+        "-0.62",
+        "-1.65",
+        "-1.50",
+        "-1.35",
+        "+0.144"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "+0.20",
+        "+0.19",
+        "-0.45",
+        "+0.34",
+        "+0.12",
+        "-0.056"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "baseline": "Hy-MT3-1.8B BF16",
+      "scores": [
+        "-0.56",
+        "-0.38",
+        "-0.49",
+        "-0.97",
+        "-0.74",
+        "+0.125"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "baseline": "Hy-MT3-1.8B BF16",
+      "scores": [
+        "-0.48",
+        "-0.33",
+        "-0.51",
+        "-0.63",
+        "-0.50",
+        "+0.074"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "baseline": "Index-Translate-2B BF16",
+      "scores": [
+        "-3.34",
+        "-3.18",
+        "-7.07",
+        "-9.32",
+        "-8.37",
+        "+1.219"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "baseline": "Index-Translate-2B BF16",
+      "scores": [
+        "-0.64",
+        "-0.47",
+        "-0.88",
+        "-0.98",
+        "-0.78",
+        "+0.147"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-0.8B Q2_K",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "baseline": "PLaMo-3-Translate-0.8B",
+      "scores": [
+        "-7.62",
+        "-6.41",
+        "-17.64",
+        "-21.14",
+        "-19.45",
+        "+3.850"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-0.8B Q2_K",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "baseline": "PLaMo-3-Translate-0.8B",
+      "scores": [
+        "-4.99",
+        "-3.99",
+        "-12.95",
+        "-12.59",
+        "-12.36",
+        "+2.382"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-0.8B Q4_0",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "baseline": "PLaMo-3-Translate-0.8B",
+      "scores": [
+        "-0.65",
+        "-0.47",
+        "-1.19",
+        "-1.76",
+        "-1.47",
+        "+0.273"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-0.8B Q4_0",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "baseline": "PLaMo-3-Translate-0.8B",
+      "scores": [
+        "-0.47",
+        "-0.28",
+        "-0.97",
+        "-1.10",
+        "-1.09",
+        "+0.174"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-2B Q2_K",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "baseline": "PLaMo-3-Translate-2B",
+      "scores": [
+        "-2.22",
+        "-1.65",
+        "-3.22",
+        "-5.25",
+        "-4.23",
+        "+0.787"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-2B Q2_K",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "baseline": "PLaMo-3-Translate-2B",
+      "scores": [
+        "-1.29",
+        "-0.96",
+        "-3.11",
+        "-3.29",
+        "-2.96",
+        "+0.562"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-2B Q4_0",
+      "coverage": "C28-P",
+      "panel": "flores",
+      "baseline": "PLaMo-3-Translate-2B",
+      "scores": [
+        "-0.32",
+        "-0.25",
+        "-0.39",
+        "-0.68",
+        "-0.45",
+        "+0.101"
+      ]
+    },
+    {
+      "table": "6(b)",
+      "model": "PLaMo-3-Translate-2B Q4_0",
+      "coverage": "C28-P",
+      "panel": "wmt24pp",
+      "baseline": "PLaMo-3-Translate-2B",
+      "scores": [
+        "-0.01",
+        "-0.06",
+        "-0.39",
+        "-0.29",
+        "-0.25",
+        "+0.049"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "+0.20",
+        "+0.27",
+        "-1.18",
+        "-1.83",
+        "-1.64",
+        "+0.231"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "-0.64",
+        "-0.30",
+        "-1.54",
+        "-2.62",
+        "-2.14",
+        "+0.202"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "-2.27",
+        "-1.22",
+        "-1.32",
+        "-1.09",
+        "-1.12",
+        "+0.165"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "-1.03",
+        "-0.60",
+        "-1.14",
+        "-1.03",
+        "-0.78",
+        "+0.052"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "baseline": "Hy-MT3-1.8B BF16",
+      "scores": [
+        "-0.57",
+        "-0.37",
+        "-0.33",
+        "-0.50",
+        "-0.39",
+        "+0.073"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "baseline": "Hy-MT3-1.8B BF16",
+      "scores": [
+        "-0.43",
+        "-0.28",
+        "-0.28",
+        "-0.57",
+        "-0.36",
+        "+0.062"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C32",
+      "panel": "eng_Latn",
+      "baseline": "Index-Translate-2B BF16",
+      "scores": [
+        "-2.82",
+        "-2.47",
+        "-2.78",
+        "-5.15",
+        "-5.36",
+        "+0.610"
+      ]
+    },
+    {
+      "table": "D2",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C32",
+      "panel": "zho_Hans",
+      "baseline": "Index-Translate-2B BF16",
+      "scores": [
+        "-1.98",
+        "-1.26",
+        "-3.64",
+        "-4.74",
+        "-3.40",
+        "+0.451"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "+0.23",
+        "+0.29",
+        "-1.10",
+        "-1.81",
+        "-1.64",
+        "+0.220"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Hy-MT2-1.8B 2bit",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "-0.62",
+        "-0.26",
+        "-1.47",
+        "-2.56",
+        "-2.09",
+        "+0.193"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "-2.22",
+        "-1.21",
+        "-1.31",
+        "-1.06",
+        "-1.10",
+        "+0.160"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Hy-MT2-1.8B 1.25bit",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "baseline": "Hy-MT2-1.8B BF16",
+      "scores": [
+        "-1.03",
+        "-0.60",
+        "-1.16",
+        "-1.00",
+        "-0.77",
+        "+0.052"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "baseline": "Hy-MT3-1.8B BF16",
+      "scores": [
+        "-0.57",
+        "-0.37",
+        "-0.33",
+        "-0.53",
+        "-0.42",
+        "+0.075"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Hy-MT3-1.8B Q4_K_M",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "baseline": "Hy-MT3-1.8B BF16",
+      "scores": [
+        "-0.45",
+        "-0.29",
+        "-0.28",
+        "-0.59",
+        "-0.39",
+        "+0.060"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "baseline": "Index-Translate-2B BF16",
+      "scores": [
+        "-3.16",
+        "-2.77",
+        "-3.11",
+        "-5.85",
+        "-6.10",
+        "+0.687"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "Index-Translate-2B Q4_K_S",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "baseline": "Index-Translate-2B BF16",
+      "scores": [
+        "-2.19",
+        "-1.40",
+        "-4.11",
+        "-5.36",
+        "-3.84",
+        "+0.504"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-0.8B Q2_K",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "baseline": "PLaMo-3-Translate-0.8B",
+      "scores": [
+        "-6.89",
+        "-5.06",
+        "-9.96",
+        "-12.50",
+        "-12.32",
+        "+2.174"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-0.8B Q2_K",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "baseline": "PLaMo-3-Translate-0.8B",
+      "scores": [
+        "-5.40",
+        "-3.79",
+        "-11.99",
+        "-14.50",
+        "-12.67",
+        "+2.174"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-0.8B Q4_0",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "baseline": "PLaMo-3-Translate-0.8B",
+      "scores": [
+        "-0.52",
+        "-0.33",
+        "-0.63",
+        "-0.84",
+        "-0.79",
+        "+0.146"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-0.8B Q4_0",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "baseline": "PLaMo-3-Translate-0.8B",
+      "scores": [
+        "-0.51",
+        "-0.27",
+        "-0.84",
+        "-1.20",
+        "-0.87",
+        "+0.155"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-2B Q2_K",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "baseline": "PLaMo-3-Translate-2B",
+      "scores": [
+        "-1.68",
+        "-1.16",
+        "-1.63",
+        "-2.32",
+        "-1.98",
+        "+0.391"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-2B Q2_K",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "baseline": "PLaMo-3-Translate-2B",
+      "scores": [
+        "-1.72",
+        "-1.03",
+        "-2.02",
+        "-3.21",
+        "-2.24",
+        "+0.420"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-2B Q4_0",
+      "coverage": "C28-P",
+      "panel": "eng_Latn",
+      "baseline": "PLaMo-3-Translate-2B",
+      "scores": [
+        "-0.26",
+        "-0.19",
+        "-0.16",
+        "-0.25",
+        "-0.19",
+        "+0.045"
+      ]
+    },
+    {
+      "table": "D3",
+      "model": "PLaMo-3-Translate-2B Q4_0",
+      "coverage": "C28-P",
+      "panel": "zho_Hans",
+      "baseline": "PLaMo-3-Translate-2B",
+      "scores": [
+        "-0.23",
+        "-0.17",
+        "-0.17",
+        "-0.37",
+        "-0.10",
+        "+0.056"
+      ]
+    }
+  ]
+}

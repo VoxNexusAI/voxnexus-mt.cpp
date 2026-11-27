@@ -1,0 +1,8 @@
+torch>=2.6,<3
+transformers==4.33.2
+huggingface-hub==0.36.2
+unbabel-comet==2.2.7
+pytorch-lightning==2.6.5
+sacrebleu==2.6.0
+sentencepiece==0.2.1
+setuptools<81
