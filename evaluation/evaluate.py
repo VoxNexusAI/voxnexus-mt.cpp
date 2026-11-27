@@ -34,8 +34,8 @@ WMT_REVISION = 'fd7405c06494bc66a57b25f55d217a72f96e60dc'
 BF16_REPO = 'cybernexusai/VoxNexus-MT-0.6B'
 BF16_REVISION = 'ef87e51470ed5e6cebf7def1ff665edac83dbab9'
 GGUF_REPO = 'cybernexusai/VoxNexus-MT-0.6B-GGUF'
-GGUF_REVISION = '1d265083f4a4f79beabd35ca5092d554b9207190'
-GGUF_NAME = 'VoxNexus-MT-0.6-Q4_0.gguf'
+GGUF_REVISION = '9d18dba1b480e07c03661a55d801f630ba76b549'
+GGUF_NAME = 'VoxNexus-MT-0.6B-Q4_0.gguf'
 HF_FILES = ['config.json', 'generation_config.json', 'hf_textonly.py', 'tokenizer.json',
             'tokenizer_config.json', 'model.safetensors']
 METRICS = ('spBLEU', 'chrF++', 'cometkiwi-wmt23-xxl', 'xcomet-xxl-ref', 'xcomet-xxl-qe', 'metricx24-ref')
