@@ -206,7 +206,7 @@ def main():
             att = s['meta']['attempts']
             mine = [c for c in all_cells if c['session'] == s['dir']]
             w.writerow([s['dir'], s['phone'], s['meta']['plan'], len(att), ' '.join(sorted({a['identity']['unit'] for a in att})),
-                        ' '.join(sorted({str(a['core']) for a in att})), len(mine), sum(c['used'] for c in mine),
+                        ' '.join(sorted({str(a['core']) if a.get('core_last', a['core']) == a['core'] else f"{a['core']}-{a['core_last']}" for a in att})), len(mine), sum(c['used'] for c in mine),
                         sum(c['used'] and c['accepted'] for c in mine), f'{ck["deviation"]:+.3f}' if ck['deviation'] is not None else '',
                         ck['rerun']])
 

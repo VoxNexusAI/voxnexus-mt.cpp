@@ -35,7 +35,11 @@ def validate(row, case_id, mode, threads=1):
     if row.get('threads') != [threads, threads] or row.get('poll') != 0:
         reasons.add('threads_or_poll')
     if row.get('selected_cpu', -1) >= 0:
-        if not row.get('affinity_verified') or row.get('cpu_start') != row.get('cpu_end') or row.get('cpu_start') != row.get('selected_cpu'):
+        # one CPU, or a cluster of identical CPUs (selected_cpu..selected_cpu_last) within which the thread may move
+        first = row['selected_cpu']
+        last = row.get('selected_cpu_last', first)
+        inside = all(isinstance(row.get(k), int) and first <= row[k] <= last for k in ('cpu_start', 'cpu_end'))
+        if not row.get('affinity_verified') or not inside:
             reasons.add('affinity')
     if row.get('case_id') != case_id:
         reasons.add('case_identity')

@@ -82,7 +82,7 @@ The runner checks that the runtime tokenizer gives the same ids. The official Ge
 
 **Execution settings:**
 
-- one CPU core (the one with the largest `cpu_capacity`, or the override in [devices.json](devices.json)), 1 thread for both prompt processing and decoding
+- one CPU core (the one with the largest `cpu_capacity`, or the override in [devices.json](devices.json)), 1 thread for both prompt processing and decoding. On the Galaxy A05s the kernel pauses idle big cores (core control), so that a single one cannot always be bound: there the thread is bound to the cluster of its four identical Cortex-A73 cores, which share one frequency policy, and may move between them
 - idle threads sleep (`poll` 0)
 - greedy decoding with the model's own repetition penalty
 - at most 512 output tokens
@@ -104,7 +104,7 @@ The runner checks that the runtime tokenizer gives the same ids. The official Ge
 
 **Acceptance.** Every call is checked by `validate()` in [protocol.py](protocol.py):
 
-- one thread on the bound core, verified for every thread of the process
+- one thread on the bound core (or cluster), verified for every thread of the process
 - the expected input
 - status `ok`: stopped at the end-of-sequence token, non-empty valid UTF-8, no control tokens in the text
 - the same output in every call

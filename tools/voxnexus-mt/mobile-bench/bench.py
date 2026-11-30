@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Runs one plan (our engine and two competitors, plans.json) on one Android phone over adb and records every call.
-# Protocol: one bound CPU core, 1 thread, poll 0, greedy decoding, at most 512 output tokens, 180 s per request; one process
+# Protocol: one bound CPU core (a cluster of identical cores on the phones of devices.json that need it), 1 thread, poll 0, greedy decoding, at most 512 output tokens, 180 s per request; one process
 # per (model, input, mode) with 2 warm-up and ROUNDS measured calls; speed and memory (20 ms PSS sampling) in separate
 # processes; the models of a plan run back to back in a rotated order for every input and mode. Cool-down gate: before each
 # process, and in speed processes before every call, the thermal status must be 0 and the frequency cap of the core at least
@@ -95,18 +95,27 @@ def topology(dev):
     return sorted(cpus, key=lambda c: c['id'])
 
 
+def cpu_spec(core, last):
+    """the CPU argument of the runners: one CPU (N) or a cluster of identical CPUs (N-M)"""
+    return str(core) if last == core else f'{core}-{last}'
+
+
 def bench_core(dev, ident, cpus, forced):
+    """(first CPU, last CPU, source): one core, or for a phone of devices.json with core_last the cluster core..core_last"""
+    last = None
     if forced is not None:
         core, source = forced, 'command line'
     else:
         core, source = choose_core(cpus), 'largest cpu_capacity'
         for o in json.loads((HERE / 'devices.json').read_text())['overrides']:
             if ident['ro.soc.model'] == o['soc'] and ident['ro.product.model'].startswith(o['product_prefix']):
-                core, source = o['core'], 'devices.json: ' + o['reason']
-    probe = dev.shell(f'taskset {1 << core:x} sh -c "grep Cpus_allowed_list /proc/self/status"', check=False).split()
-    if not probe or probe[-1] != str(core):
-        raise RuntimeError(f'CPU {core} cannot be bound: {probe}')
-    return core, source
+                core, last, source = o['core'], o.get('core_last'), 'devices.json: ' + o['reason']
+    last = core if last is None else last
+    mask = sum(1 << c for c in range(core, last + 1))
+    probe = dev.shell(f'taskset {mask:x} sh -c "grep Cpus_allowed_list /proc/self/status"', check=False).split()
+    if not probe or probe[-1] != cpu_spec(core, last):
+        raise RuntimeError(f'CPU {cpu_spec(core, last)} cannot be bound: {probe}')
+    return core, last, source
 
 
 def assets(work, models, cases):
@@ -135,12 +144,12 @@ def groups(models, cases):
     return out
 
 
-def run_process(dev, rem, m, case_id, mode, core, rounds, cool_wait, raw):
+def run_process(dev, rem, m, case_id, mode, cpu, rounds, cool_wait, raw):
     """one runner process; the gate before every call runs in speed processes only (memory does not depend on the clock)"""
     model_path = f'{rem}/models/{m["id"]}' + ('' if m['runner'] == 'ort' else '/model.gguf')
     gate = int(cool_wait) if mode == 'speed' else 0
     cmd = (f'cd {rem}/stage/{m["runtime"]} && LD_LIBRARY_PATH=. ./{m["runner"]}-runner {model_path} '
-           f'{rem}/prompts/{m["id"]}/{case_id}.json {core} {mode} {rounds} 1 {gate}; echo "{EXIT_MARKER}$?"')
+           f'{rem}/prompts/{m["id"]}/{case_id}.json {cpu} {mode} {rounds} 1 {gate}; echo "{EXIT_MARKER}$?"')
     t0 = time.time()
     try:
         r = subprocess.run(dev.adb + ['shell', cmd], capture_output=True, text=True, timeout=(2 + rounds) * (180 + gate) + 600)
@@ -205,10 +214,10 @@ def main():
     dev = Device(args.serial, args.adb)
     ident = identity(dev)
     cpus = topology(dev)
-    core, core_source = bench_core(dev, ident, cpus, args.core)
+    core, core_last, core_source = bench_core(dev, ident, cpus, args.core)
     hw_max = next(c['max_freq_khz'] for c in cpus if c['id'] == core)
-    log.info('%s %s, Android %s, unit %s, bench core %d (%s), %d kHz', ident['ro.product.manufacturer'], ident['ro.product.model'],
-             ident['ro.build.version.sdk'], ident['unit'], core, core_source, hw_max)
+    log.info('%s %s, Android %s, unit %s, bench core %s (%s), %d kHz', ident['ro.product.manufacturer'], ident['ro.product.model'],
+             ident['ro.build.version.sdk'], ident['unit'], cpu_spec(core, core_last), core_source, hw_max)
 
     files = assets(work, models, cases)
     hashes = {k: sha256(v) for k, v in files.items()}
@@ -236,7 +245,7 @@ def main():
                     'cool_wait_s': args.cool_wait, 'cool_min_cap': COOL_MIN_CAP, 'asset_sha256': hashes,
                     'build_info': json.loads((work / 'build-info.json').read_text()), 'harness_commit': commit, 'attempts': []}
     meta['attempts'].append({'attempt': attempt, 'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'identity': ident,
-                             'cpus': cpus, 'core': core, 'core_source': core_source, 'core_hw_max_khz': hw_max,
+                             'cpus': cpus, 'core': core, 'core_last': core_last, 'core_source': core_source, 'core_hw_max_khz': hw_max,
                              'harness_commit': commit, 'harness_clean': clean, 'groups': [g['key'] for g in todo]})
     meta_path.write_text(json.dumps(meta, indent=1) + '\n')
 
@@ -248,7 +257,7 @@ def main():
             m = registry[mid]
             waited, status, f0, capped = cool_down(dev, core, hw_max, args.cool_wait)
             raw = out / 'raw' / (f'{mid}-{g["case"]}-{g["mode"]}' + (f'.a{attempt}' if attempt else '') + '.txt')
-            items, rc, transport, err, host_s = run_process(dev, rem, m, g['case'], g['mode'], core, args.rounds, args.cool_wait, raw)
+            items, rc, transport, err, host_s = run_process(dev, rem, m, g['case'], g['mode'], cpu_spec(core, core_last), args.rounds, args.cool_wait, raw)
             f1 = dev.freq(core)
             rows = [x for x in items if x.get('kind') == 'run' and not x.get('warmup')]
             load = next((x for x in items if x.get('kind') == 'load'), None)

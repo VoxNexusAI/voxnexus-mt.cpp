@@ -102,8 +102,8 @@ struct deadline_guard {
 int main(int argc, char ** argv) {
     try {
         const runner_args a = parse_runner_args(argc, argv);
-        if (!bind_core(a.core, true)) {
-            throw std::runtime_error("cannot bind to CPU " + std::to_string(a.core));
+        if (!bind_core(a.core, a.core_last, true)) {
+            throw std::runtime_error("cannot bind to CPU " + std::to_string(a.core) + "-" + std::to_string(a.core_last));
         }
         json cases = read_cases(a.cases_path);
         const std::string dir = a.model;
@@ -137,8 +137,8 @@ int main(int argc, char ** argv) {
         for (size_t i = 0; i < vocab.size(); ++i) {
             piece_id.emplace(vocab[i], (int64_t) i);
         }
-        if (!bind_core(a.core, true)) {
-            throw std::runtime_error("cannot bind to CPU " + std::to_string(a.core));
+        if (!bind_core(a.core, a.core_last, true)) {
+            throw std::runtime_error("cannot bind to CPU " + std::to_string(a.core) + "-" + std::to_string(a.core_last));
         }
 
         io_names enc_in, enc_out, dec_in, dec_out;

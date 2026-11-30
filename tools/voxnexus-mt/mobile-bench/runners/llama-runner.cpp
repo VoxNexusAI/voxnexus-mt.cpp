@@ -93,8 +93,8 @@ static std::string token_piece(const llama_vocab * vocab, llama_token token) {
 int main(int argc, char ** argv) {
     try {
         const runner_args a = parse_runner_args(argc, argv);
-        if (!bind_core(a.core, true)) {
-            throw std::runtime_error("cannot bind to CPU " + std::to_string(a.core));
+        if (!bind_core(a.core, a.core_last, true)) {
+            throw std::runtime_error("cannot bind to CPU " + std::to_string(a.core) + "-" + std::to_string(a.core_last));
         }
         json cases = read_cases(a.cases_path);
 
@@ -155,8 +155,8 @@ int main(int argc, char ** argv) {
             throw std::runtime_error("threadpool creation failed");
         }
         // ggml binds the creating thread to the threadpool mask, bind again
-        if (!bind_core(a.core, true)) {
-            throw std::runtime_error("cannot bind to CPU " + std::to_string(a.core));
+        if (!bind_core(a.core, a.core_last, true)) {
+            throw std::runtime_error("cannot bind to CPU " + std::to_string(a.core) + "-" + std::to_string(a.core_last));
         }
         llama_attach_threadpool(ctx, pool, nullptr);
 

@@ -64,8 +64,8 @@ struct live_view {
 int main(int argc, char ** argv) {
     try {
         const runner_args a = parse_runner_args(argc, argv);
-        if (!bind_core(a.core, true)) {
-            throw std::runtime_error("cannot bind to CPU " + std::to_string(a.core));
+        if (!bind_core(a.core, a.core_last, true)) {
+            throw std::runtime_error("cannot bind to CPU " + std::to_string(a.core) + "-" + std::to_string(a.core_last));
         }
         json cases = read_cases(a.cases_path);
 
@@ -89,8 +89,8 @@ int main(int argc, char ** argv) {
             throw std::runtime_error(std::string("model load failed: ") + voxnexus_mt_last_error());
         }
         // ggml binds the thread that creates a threadpool to its mask, bind again
-        if (!bind_core(a.core, true)) {
-            throw std::runtime_error("cannot bind to CPU " + std::to_string(a.core));
+        if (!bind_core(a.core, a.core_last, true)) {
+            throw std::runtime_error("cannot bind to CPU " + std::to_string(a.core) + "-" + std::to_string(a.core_last));
         }
 
         json load = { { "kind", "load" }, { "schema", BENCH_SCHEMA_VERSION }, { "runner", "voxnexus-mt" }, { "version", voxnexus_mt_version() },

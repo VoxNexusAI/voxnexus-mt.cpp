@@ -75,13 +75,15 @@ inline void stream_piece(int run, double t_ms, const std::string & bytes, bool r
     std::cout << row.dump() << std::endl;
 }
 
-// binds every thread of the process to one CPU (apply) and checks that each thread has exactly that CPU
+// binds every thread of the process to the CPUs core..last (apply) and checks that each thread can run on some of these
+// CPUs and on no other; one CPU (last == core), or a cluster of identical CPUs for phones whose kernel pauses single idle
+// cores (sched_getaffinity leaves out paused CPUs, so a thread bound to a cluster may report a part of it)
 // core < 0: no binding, always true
-inline bool bind_core(int core, bool apply) {
+inline bool bind_core(int core, int last, bool apply) {
     if (core < 0) {
         return true;
     }
-    if (core >= CPU_SETSIZE) {
+    if (last < core || last >= CPU_SETSIZE) {
         return false;
     }
     DIR * d = opendir("/proc/self/task");
@@ -90,7 +92,9 @@ inline bool bind_core(int core, bool apply) {
     }
     cpu_set_t wanted;
     CPU_ZERO(&wanted);
-    CPU_SET(core, &wanted);
+    for (int c = core; c <= last; ++c) {
+        CPU_SET(c, &wanted);
+    }
     bool ok = true;
     while (dirent * e = readdir(d)) {
         if (e->d_name[0] < '0' || e->d_name[0] > '9') {
@@ -105,10 +109,17 @@ inline bool bind_core(int core, bool apply) {
             ok = false;
             continue;
         }
+        int n = 0;
         for (int c = 0; c < CPU_SETSIZE; ++c) {
-            if ((CPU_ISSET(c, &actual) != 0) != (c == core)) {
-                ok = false;
+            if (CPU_ISSET(c, &actual) != 0) {
+                ++n;
+                if (c < core || c > last) {
+                    ok = false;
+                }
             }
+        }
+        if (n == 0) {
+            ok = false;
         }
     }
     closedir(d);
@@ -308,6 +319,7 @@ struct memory_sampler {
 // common header of a run row; the runner adds its timings, tokens and text
 struct run_context {
     int  core       = -1;
+    int  core_last  = -1;
     int  threads    = 1;
     int  run        = 0;
     bool warmup     = false;
@@ -321,8 +333,8 @@ inline json run_row(const json & c, const run_context & rc, int timeout_ms) {
     return json{
         { "kind", "run" }, { "schema", BENCH_SCHEMA_VERSION }, { "case_id", c.at("id") }, { "run", rc.run }, { "warmup", rc.warmup },
         { "threads", { rc.threads, rc.threads } }, { "poll", 0 }, { "thermal", { rc.thermal_before, thermal_status() } },
-        { "selected_cpu", rc.core }, { "cpu_start", rc.cpu_start }, { "cpu_end", sched_getcpu() },
-        { "affinity_verified", bind_core(rc.core, false) }, { "request_timeout_ms", timeout_ms },
+        { "selected_cpu", rc.core }, { "selected_cpu_last", rc.core_last }, { "cpu_start", rc.cpu_start }, { "cpu_end", sched_getcpu() },
+        { "affinity_verified", bind_core(rc.core, rc.core_last, false) }, { "request_timeout_ms", timeout_ms },
         { "max_freq_khz", { rc.max_freq_before, core_max_freq_khz(rc.core) } },
         { "cool_wait_ms", rc.cool.waited_ms }, { "cool_capped", rc.cool.capped },
     };
@@ -340,10 +352,12 @@ inline const char * run_status(bool eos, const std::string & text) {
 }
 
 // parses the common command line MODEL CASE_JSON CPU MODE ROUNDS THREADS [COOL_WAIT_S]
+// CPU: one CPU (N), a cluster of identical CPUs that share one frequency policy (N-M), or -1 for no binding; the frequency
+// cap is read from the first CPU
 // COOL_WAIT_S > 0: the cool-down gate runs before every call (warm-up and measured), for at most that many seconds
 struct runner_args {
     std::string model, cases_path, mode;
-    int  core = -1, rounds = 6, threads = 1;
+    int  core = -1, core_last = -1, rounds = 6, threads = 1;
     bool memory = false;
     int  warmups = 2;
     int  cool_wait_ms = 0;
@@ -356,7 +370,13 @@ inline runner_args parse_runner_args(int argc, char ** argv) {
     runner_args a;
     a.model      = argv[1];
     a.cases_path = argv[2];
-    a.core       = std::stoi(argv[3]);
+    const std::string cpu = argv[3];
+    const size_t dash = cpu.find('-', 1);
+    a.core       = std::stoi(cpu.substr(0, dash));
+    a.core_last  = dash == std::string::npos ? a.core : std::stoi(cpu.substr(dash + 1));
+    if (a.core >= 0 && a.core_last < a.core) {
+        throw std::invalid_argument("CPU must be N or N-M with M >= N");
+    }
     a.mode       = argv[4];
     a.rounds     = std::stoi(argv[5]);
     a.threads    = std::stoi(argv[6]);
@@ -385,6 +405,7 @@ inline run_context begin_call(const runner_args & a, int run) {
     run_context rc;
     rc.cool            = cool_gate(a.core, a.cool_wait_ms);
     rc.core            = a.core;
+    rc.core_last       = a.core_last;
     rc.threads         = a.threads;
     rc.run             = run;
     rc.warmup          = run < a.warmups;

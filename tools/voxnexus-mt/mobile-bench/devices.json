@@ -1,5 +1,5 @@
 {
- "comment": "bench core overrides; on other phones the core with the largest cpu_capacity is used (protocol.choose_core)",
+ "comment": "bench core overrides; on other phones the core with the largest cpu_capacity is used (protocol.choose_core); core_last: bind to the cluster core..core_last instead of one core",
  "overrides": [
   {
    "soc": "SM8475",
@@ -7,6 +7,14 @@
    "name": "Galaxy Z Flip4",
    "core": 4,
    "reason": "the prime core (CPU7, Cortex-X2) was excluded after a pilot on the cloud units of this phone; every engine uses CPU4 (Cortex-A710), a performance core that was bindable on all units"
+  },
+  {
+   "soc": "SM6225",
+   "product_prefix": "SM-A057",
+   "name": "Galaxy A05s",
+   "core": 4,
+   "core_last": 7,
+   "reason": "the kernel pauses idle Cortex-A73 cores (core control), so a single one cannot always be bound; the one thread is bound to the four Cortex-A73 cores CPU4-7, which share one frequency policy"
   }
  ]
 }

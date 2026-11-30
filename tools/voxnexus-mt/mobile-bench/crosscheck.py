@@ -36,7 +36,7 @@ def main():
     dev = Device(args.serial, args.adb)
     ident = identity(dev)
     cpus = topology(dev)
-    core, source = bench_core(dev, ident, cpus, args.core)
+    core, last, source = bench_core(dev, ident, cpus, args.core)
     hw_max = next(c['max_freq_khz'] for c in cpus if c['id'] == core)
     rem = f'{REMOTE}/{out.name}'
     files = {}
@@ -56,7 +56,7 @@ def main():
     results = []
     for runtime, mid in JOBS:
         waited, status, freq, capped = cool_down(dev, core, hw_max, args.cool_wait)
-        cmd = (f'cd {rem}/stage/{runtime} && LD_LIBRARY_PATH=. taskset {1 << core:x} ./llama-bench -m {rem}/models/{mid}/model.gguf '
+        cmd = (f'cd {rem}/stage/{runtime} && LD_LIBRARY_PATH=. taskset {sum(1 << c for c in range(core, last + 1)):x} ./llama-bench -m {rem}/models/{mid}/model.gguf '
                f'-t 1 -p 64 -n 64 -r 3 --poll 0 -o jsonl')
         text = dev.shell(cmd, timeout=1800, check=False)
         (out / f'{runtime}-{mid}.txt').write_text(text)
@@ -69,7 +69,7 @@ def main():
         log.info('%s %s: pp64 %s tok/s, tg64 %s tok/s', runtime, mid, res['pp64_tps'], res['tg64_tps'])
         time.sleep(15)
     dev.shell(f'rm -rf {rem}', timeout=300, check=False)
-    (out / 'crosscheck.json').write_text(json.dumps({'identity': ident, 'core': core, 'core_source': source, 'results': results}, indent=1) + '\n')
+    (out / 'crosscheck.json').write_text(json.dumps({'identity': ident, 'core': core, 'core_last': last, 'core_source': source, 'results': results}, indent=1) + '\n')
 
 
 if __name__ == '__main__':
