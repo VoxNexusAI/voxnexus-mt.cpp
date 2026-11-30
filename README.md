@@ -25,12 +25,13 @@ Each release on the [Releases](../../releases) page of this repository has two p
 
 | package | runs on | contents |
 | --- | --- | --- |
-| `voxnexus-mt-<version>-linux-x64.tar.gz` | Linux x86-64 with glibc 2.34 or newer (Ubuntu 22.04 or newer) | `bin/voxnexus-mt-cli`, `bin/llama-quantize`, the CPU backend modules `bin/libggml-cpu-*.so` (one per x86-64 CPU generation, chosen at run time), `lib/libvoxnexus-mt.so` with the llama.cpp libraries, the headers in `include/` (`voxnexus-mt.h`) |
+| `voxnexus-mt-<version>-linux-x64.tar.gz` | Linux x86-64 with glibc 2.34 or newer (Ubuntu 22.04 or newer) and the OpenMP runtime `libgomp.so.1` | `bin/voxnexus-mt-cli`, `bin/llama-quantize`, the CPU backend modules `bin/libggml-cpu-*.so` (one per x86-64 CPU generation, chosen at run time), `lib/libvoxnexus-mt.so` with the llama.cpp libraries, the headers in `include/` (`voxnexus-mt.h`) |
 | `voxnexus-mt-<version>-android-arm64-v8a.tar.gz` | Android 9 (API 28) or newer, arm64-v8a | the same for Android, plus `lib/libc++_shared.so`; the CPU backend modules cover ARMv8.0 to ARMv9.2 (NEON, dotprod, i8mm, SVE) |
 
 Linux:
 
 ```sh
+sudo apt install libgomp1   # the OpenMP runtime, if it is not installed yet (Debian, Ubuntu)
 sha256sum -c SHA256SUMS --ignore-missing
 tar xzf voxnexus-mt-v0.1.0-linux-x64.tar.gz
 ./voxnexus-mt-v0.1.0-linux-x64/bin/voxnexus-mt-cli --model ./VoxNexus-MT-0.6B-Q4_0.gguf --source zh --target en --text "请问最近的地铁站在哪里？"
@@ -45,7 +46,7 @@ adb push VoxNexus-MT-0.6B-Q4_0.gguf /data/local/tmp/voxnexus-mt/
 adb shell 'cd /data/local/tmp/voxnexus-mt && LD_LIBRARY_PATH=lib ./bin/voxnexus-mt-cli -m VoxNexus-MT-0.6B-Q4_0.gguf -s en -t zh --text "Where is the nearest subway station?"'
 ```
 
-To use the library in a program, compile against `include/` and link `lib/libvoxnexus-mt.so` (`cc app.c -Iinclude -Llib -lvoxnexus-mt`). The library finds the CPU backend modules in the `bin/` directory of the package; in an Android app, put the modules with the other native libraries, see [the Android notes](tools/voxnexus-mt/README.md#quick-start).
+To use the library in a program, compile against `include/` and link `lib/libvoxnexus-mt.so`, with the `lib/` directory as run path (or in `LD_LIBRARY_PATH`): `cc app.c -I$PKG/include -L$PKG/lib -lvoxnexus-mt -Wl,-rpath,$PKG/lib`, where `PKG` is the absolute path of the unpacked package. The library finds the CPU backend modules in the `bin/` directory of the package; in an Android app, put the modules with the other native libraries, see [the Android notes](tools/voxnexus-mt/README.md#quick-start).
 
 ## Quick start (build from source)
 
