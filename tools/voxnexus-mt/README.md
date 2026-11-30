@@ -163,7 +163,7 @@ Parameters (`voxnexus_mt_default_params()`):
 | `n_gpu_layers` | 0 | layers to offload to a GPU backend, -1 for all |
 | `max_input_tokens` | 512 | encoder capacity, incl. 4 control tokens (BOS, source tag, target tag, EOS) |
 | `max_output_tokens` | 512 | generation limit, `result.truncated` is set when it is reached |
-| `repetition_penalty` | 1.05 | applied once to every generated token id, 1.0 disables it |
+| `repetition_penalty` | 1.05 | applied once to every generated token id, 1.0 disables it; the published quality scores ([evaluation](../../evaluation/README.md)) use 1.0 |
 | `use_mmap` | true | memory-map the model file |
 | `poll` | 0 | 0-100, how long idle CPU worker threads spin before they sleep between graphs; 0 saves power on phones, higher values can lower the latency with several threads |
 
@@ -209,7 +209,7 @@ curl -L -O https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF/resolve/mai
 
 - Pin a revision for a reproducible setup: `hf download ... --revision COMMIT`, or `resolve/COMMIT/` instead of `resolve/main/` in the URL. [evaluation/evaluate.py](../../evaluation/evaluate.py) pins the revision its results were produced with.
 - Check the file: `sha256sum VoxNexus-MT-0.6B-Q4_0.gguf` must print the SHA-256 shown on the file page of the repository. An incomplete download fails to load with `VOXNEXUS_MT_ERROR_MODEL_LOAD`.
-- If the repository asks you to accept license terms, accept them on the model page and log in with `hf auth login` (or set `HF_TOKEN`); for `curl`, add `-H "Authorization: Bearer $HF_TOKEN"`.
+- Both repositories are gated: sign in to Hugging Face and accept the license in the form on the model page (access is granted at once), then log in with `hf auth login` (or set `HF_TOKEN`); for `curl`, add `-H "Authorization: Bearer $HF_TOKEN"`. Without access, the download fails with HTTP 401.
 - Phones: copy the file to the device, e.g. `adb push VoxNexus-MT-0.6B-Q4_0.gguf /data/local/tmp/`. `voxnexus_mt_init()` opens a file path and memory-maps it, so an app keeps the model as a file (for example downloaded to its files directory on first start), not inside the APK.
 - Read the model card and the license before you use or redistribute the weights, see [License](#license).
 
@@ -224,7 +224,7 @@ cmake --build build -j --target llama-quantize
 ./build/bin/llama-quantize --pure voxnexus-mt-0.6b-F32.gguf voxnexus-mt-0.6b-Q4_0.gguf Q4_0
 ```
 
-`--pure` keeps every matrix, including the tied embedding/output matrix, in the chosen type; without it `llama-quantize` stores the output matrix in a larger type. The released Q4_0 model was trained with Q4_0 quantization-aware training: converting its F32 checkpoint and quantizing with `--pure Q4_0` reproduces the trained 4-bit weights exactly. Set the model name of the file with `--model-name`, otherwise it is derived from the directory name. The vision tower of the multimodal T5Gemma 2 checkpoints is not converted.
+`--pure` keeps every matrix, including the tied embedding/output matrix, in the chosen type; without it `llama-quantize` stores the output matrix in a larger type. The released Q4_0 model was trained with Q4_0 quantization-aware training: the F32 weights of the training lie on the Q4_0 grid, so converting them and quantizing with `--pure Q4_0` reproduces the trained 4-bit weights exactly. Those F32 weights are not published. The published checkpoint is BF16, and rounding to BF16 moves the weights off the grid: converted and quantized the same way, it gives a Q4_0 file that differs from the published GGUF in every tensor. Use the published GGUF with this engine. Set the model name of the file with `--model-name`, otherwise it is derived from the directory name. The vision tower of the multimodal T5Gemma 2 checkpoints is not converted.
 
 A converted GGUF has:
 
@@ -253,7 +253,7 @@ Model weights have their own license, see [License](#license).
 
 `voxnexus-mt-bench` measures through the public API: model load, the first call, and warm calls (median over the repetitions) with the time to the first output token, the encoder (prefill) and decoder throughput and the peak memory. The requests are in [bench/samples.tsv](bench/samples.tsv) (37 requests, 20 language directions, 5 to 108 input tokens).
 
-"first port" in the tables below is the first working version of this engine (the T5Gemma 2 graph on stock llama.cpp), "this version" adds the optimizations listed after the tables; both run the same model file.
+"first port" in the tables below is the first working version of this engine (the T5Gemma 2 graph on stock llama.cpp), "this version" adds the optimizations listed after the tables; both run the same model file, a pre-release Q4_0 file of `voxnexus-mt` 0.6B with the tensor types and shapes of the published one (the speed per generated token is the same; some weights, and so some translations, differ).
 
 ```sh
 cmake --build build -j --target voxnexus-mt-bench
@@ -332,4 +332,4 @@ Not tested: macOS (Metal), Windows (MSVC), ARM64 Linux, iOS, 32-bit Arm (armeabi
 
 The code is MIT licensed, like llama.cpp (see [LICENSE](../../LICENSE)). No third-party dependency is added.
 
-The model weights are not covered by this license. `voxnexus-mt` is derived from Google's T5Gemma 2 weights (layer pruning and further training) and is distributed under the Gemma Terms of Use: Gemma is provided under and subject to the Gemma Terms of Use found at https://ai.google.dev/gemma/terms. Read the license of the model card before using a model file.
+The model weights are not covered by this license. They are licensed under the VoxNexus MT Community License 1.0, see the LICENSE and NOTICE files of the [model repositories](#model-files). `voxnexus-mt` is derived from Google's T5Gemma 2 weights (layer pruning and further training) and is also subject to the Gemma Terms of Use: Gemma is provided under and subject to the Gemma Terms of Use found at https://ai.google.dev/gemma/terms. Read the license and the model card before using a model file.

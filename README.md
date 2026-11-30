@@ -2,7 +2,7 @@
 
 On-device machine translation with the VoxNexus translation model `voxnexus-mt`, in C/C++, based on [llama.cpp](https://github.com/ggml-org/llama.cpp).
 
-- **Model**: `voxnexus-mt` 0.6B, an encoder-decoder model of the T5Gemma 2 architecture (12 encoder and 6 decoder layers, 33 languages, Q4_0 quantization-aware trained, 378 MB). Weights on Hugging Face: [cybernexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF) (Q4_0 GGUF for this engine) and [cybernexusai/VoxNexus-MT-0.6B](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B) (BF16 checkpoint for Transformers).
+- **Model**: `voxnexus-mt` 0.6B, an encoder-decoder model of the T5Gemma 2 architecture (12 encoder and 6 decoder layers, 33 languages and script variants, Q4_0 quantization-aware trained, 346 MiB). Weights on Hugging Face: [cybernexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF) (Q4_0 GGUF for this engine) and [cybernexusai/VoxNexus-MT-0.6B](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B) (BF16 checkpoint for Transformers).
 - **Library**: `libvoxnexus-mt`, a small C API (load once, translate, stream, cancel), see [tools/voxnexus-mt/voxnexus-mt.h](tools/voxnexus-mt/voxnexus-mt.h).
 - **Tools**: `voxnexus-mt-cli` (translate text, files or stdin), `voxnexus-mt-bench` (latency and memory benchmark), `voxnexus-mt-simple` (minimal C example).
 - **Platforms**: Linux x86-64 and Android arm64-v8a are tested; one Android build selects the CPU code for the phone (NEON, dotprod, i8mm, SVE) at run time. GPU backends of llama.cpp (CUDA tested) can be used with `--n-gpu-layers -1`.
@@ -17,7 +17,7 @@ Status: version 0.1.0. Prebuilt packages for Linux x86-64 and Android arm64-v8a 
 | [cybernexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF) | `VoxNexus-MT-0.6B-Q4_0.gguf` (Q4_0) | this engine: `voxnexus-mt-cli`, `libvoxnexus-mt`, `voxnexus-mt-bench`, the Android build |
 | [cybernexusai/VoxNexus-MT-0.6B](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B) | BF16 checkpoint (`model.safetensors`, config and tokenizer files) | Transformers, the quality [evaluation](evaluation/README.md) |
 
-How to download, pin and check the files: [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md#model-files). The weights are distributed under the Gemma Terms of Use, see [License](#license) and the model cards.
+Both repositories are gated: sign in to Hugging Face and accept the license in the form on the model page (access is granted at once), then log in with `hf auth login`. How to download, pin and check the files: [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md#model-files). The weights are licensed under the VoxNexus MT Community License 1.0 and the Gemma Terms of Use, see [License](#license) and the model cards.
 
 ## Prebuilt packages
 
@@ -56,16 +56,17 @@ cd voxnexus-mt.cpp
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j --target voxnexus-mt-cli
 
-# download the model (Hugging Face CLI: pip install -U huggingface_hub)
+# download the model (Hugging Face CLI: pip install -U huggingface_hub), after accepting the license on the model page
+hf auth login
 hf download cybernexusai/VoxNexus-MT-0.6B-GGUF VoxNexus-MT-0.6B-Q4_0.gguf --local-dir .
 
 ./build/bin/voxnexus-mt-cli --model ./VoxNexus-MT-0.6B-Q4_0.gguf --source zh --target en --text "请问最近的地铁站在哪里？"
 # Where is the nearest subway station?
 ```
 
-Without the `hf` tool, download the file with `curl -L -O https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF/resolve/main/VoxNexus-MT-0.6B-Q4_0.gguf`.
+Without the `hf` tool, download the file with an [access token](https://huggingface.co/settings/tokens): `curl -L -H "Authorization: Bearer $HF_TOKEN" -O https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF/resolve/main/VoxNexus-MT-0.6B-Q4_0.gguf`.
 
-To convert a Hugging Face checkpoint instead of downloading a GGUF:
+To convert a Hugging Face checkpoint of this architecture instead of downloading a GGUF:
 
 ```sh
 pip install -r requirements/requirements-convert_hf_to_gguf.txt
@@ -73,6 +74,8 @@ python convert_hf_to_gguf.py ./voxnexus-mt-hf --outtype f32 --outfile voxnexus-m
 cmake --build build -j --target llama-quantize
 ./build/bin/llama-quantize --pure voxnexus-mt-0.6b-F32.gguf voxnexus-mt-0.6b-Q4_0.gguf Q4_0
 ```
+
+The published BF16 checkpoint converted this way does not give the published Q4_0 file, see [Models and conversion](tools/voxnexus-mt/README.md#models-and-conversion). Use the published GGUF with this engine.
 
 The C API, the languages, the Android build, the error codes and the benchmark are documented in [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md).
 
@@ -88,6 +91,8 @@ One thread on one big core of each phone, Q4_0, 6 requests (English <-> Chinese,
 | Pixel 10 (Tensor G5) | 131 tok/s | 4207 ms | 507 MiB |
 | Galaxy A34 (Dimensity 1080) | 62 tok/s | 9806 ms | 563 MiB |
 | Galaxy A05s (Snapdragon 680) | 12.4 tok/s | 64691 ms | 431 MiB |
+
+These runs used a pre-release Q4_0 file of the model. The published file has the same tensor types and shapes, so the speed per generated token is the same, but some weights differ and so can the length of a translation by a few tokens (an example: [the benchmark results](tools/voxnexus-mt/mobile-bench/results/2026-11-26/README.md#limits)).
 
 Desktop and GPU numbers, the setup and the effect of each optimization are in [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md#performance).
 
@@ -110,4 +115,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 The code is MIT licensed (see [LICENSE](LICENSE)), like llama.cpp.
 
-The model weights are not part of this repository and not covered by this license. `voxnexus-mt` is derived from Google's T5Gemma 2 weights and is distributed under the Gemma Terms of Use: Gemma is provided under and subject to the Gemma Terms of Use found at https://ai.google.dev/gemma/terms.
+The model weights are not part of this repository and not covered by this license. They are licensed under the VoxNexus MT Community License 1.0, see the LICENSE and NOTICE files of the [model repositories](#model): free for evaluation, research and non-commercial use; commercial use is free after registration for organizations with an annual revenue (including affiliates) of up to USD 1,000,000, larger organizations need an enterprise license. Read the license before you use or redistribute the weights. `voxnexus-mt` is derived from Google's T5Gemma 2 weights and is also subject to the Gemma Terms of Use: Gemma is provided under and subject to the Gemma Terms of Use found at https://ai.google.dev/gemma/terms.
