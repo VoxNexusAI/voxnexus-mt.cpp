@@ -137,7 +137,7 @@ Each group was run again for all three models, so every comparison stays within 
 
 ## Limits
 
-- **Our engine.** The `voxnexus-mt` model file is not published yet, so others cannot reproduce our engine's rows yet. Everything for the competitors can be reproduced: files, prompts, runtimes and the protocol.
+- **Our engine.** Its rows were measured with a pre-release Q4_0 file of the model (SHA-256 `c20000d5...`, see `asset-sha256.json`). The published GGUF (SHA-256 `8e5bb023...`), which `prepare_models.py` now downloads, has the same tensor types and shapes, so the speed per generated token is the same; 14 of its 237 tensors differ, in the last two encoder and decoder layers. With the default settings of the library, 3 of the 6 inputs give the same translation with both files; the other 3 differ in wording, and their lengths change by -2% to +3% (536 against 529 output tokens over the 6 inputs, x86-64 host). These rows were not measured again with the published file. Everything for the competitors can be reproduced as it was run: files, prompts, runtimes and the protocol.
 - **Scope.** One thread on one core, which is not the fastest configuration of any engine. Only speed and memory; translation quality is not measured.
 - **Inputs.** 6 inputs, translated in both directions between English and Chinese. Other languages and longer documents can give other ratios.
 - **Runtimes.** NLLB runs on ONNX Runtime with 4-bit weights, because llama.cpp has no NLLB architecture. HY-MT2 1.25-bit runs on the unmerged pull request that its file needs.

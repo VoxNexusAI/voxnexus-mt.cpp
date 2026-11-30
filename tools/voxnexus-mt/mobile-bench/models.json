@@ -7,21 +7,16 @@
    "runtime": "voxnexus",
    "runner": "voxnexus",
    "template": "voxnexus",
-   "license": "Gemma Terms of Use, https://ai.google.dev/gemma/terms",
+   "license": "VoxNexus MT Community License 1.0 and Gemma Terms of Use, https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF",
    "source": {
-    "kind": "convert",
-    "hf": "local",
-    "note": "the Hugging Face checkpoint is not published yet",
-    "outtype": "f32",
-    "quantize": [
-     "--pure"
-    ],
-    "type": "Q4_0",
-    "model_name": "voxnexus-mt"
+    "kind": "official",
+    "repo": "cybernexusai/VoxNexus-MT-0.6B-GGUF",
+    "revision": "9d18dba1b480e07c03661a55d801f630ba76b549",
+    "file": "VoxNexus-MT-0.6B-Q4_0.gguf",
+    "size": 362850848
    },
    "expected": {
-    "sha256": "c20000d5ea050b128c489db6742253baa68c875b5c0df8b1328598b384bd1106",
-    "weights": "dcb7688f73fcad2208e4c4dc517bd7f33967a0837b1a27fbea0dfc7690012f0d"
+    "sha256": "8e5bb02399d158d5d4ddf0f9a705115b60d8c2af4f301de43d2bcea7e2b9cd97"
    }
   },
   {

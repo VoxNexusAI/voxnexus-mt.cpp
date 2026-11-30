@@ -15,7 +15,7 @@ What is measured: wall time per request, time to the first generated token, gene
 
 | id | model | file | runtime |
 | --- | --- | --- | --- |
-| `voxnexus-mt` | voxnexus-mt 0.6B (this repository) | Q4_0, all tensors (`--pure`) | this repository |
+| `voxnexus-mt` | voxnexus-mt 0.6B (this repository) | published Q4_0 GGUF, all tensors Q4_0 | this repository |
 | `plamo08b-q4` | PLaMo-3-Translate-0.8B | official Q4_0 GGUF | this repository |
 | `plamo2b-q4` | PLaMo-3-Translate-2B | official Q4_0 GGUF | this repository |
 | `gemma1b-qat` | Gemma-3-1B-IT | official QAT Q4_0 GGUF | this repository |
@@ -39,7 +39,7 @@ The model weights are not part of this repository. Their licenses are linked in 
 
 How the model files are made:
 
-- **Official files.** They are used where the vendor publishes a 4-bit GGUF.
+- **Official files.** They are used where the vendor publishes a 4-bit GGUF, and for our engine ([cybernexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF)).
 - **Our own Q4_0.** Otherwise the Hugging Face checkpoint is converted with `convert_hf_to_gguf.py --outtype f16` and `llama-quantize Q4_0` of this repository. This is the default Q4_0 mix: the output or embedding matrix stays in Q6_K where llama.cpp chooses so. The summary lists the type per model.
 - **NLLB.** llama.cpp has no NLLB architecture, so NLLB is exported with optimum. Its weights become 4-bit with ONNX Runtime's `MatMulNBits` and `GatherBlockQuantized`: block 32, symmetric, int8 activations, the analogue of Q4_0 with Q8_0 activations.
 
@@ -161,11 +161,11 @@ $WORK/venv/bin/python report.py $WORK $WORK/report $WORK/runs/*/*
 Notes on the steps:
 
 - **Model files.** `prepare_models.py` downloads the pinned files from Hugging Face and checks every SHA-256.
-  - The gated Gemma repositories need `HF_TOKEN`.
+  - The gated repositories (Gemma and VoxNexus-MT) need `HF_TOKEN` of an account that accepted their licenses on the model pages.
   - `--hf-mirror` and `--search` take local copies instead of downloading; they are checked the same way.
   - It stops when a produced file does not match `models.json`.
 - **Reproducibility.** Conversions run with `PYTHONHASHSEED=0`, and the host `llama-quantize` is built with `GGML_NATIVE=OFF`, so the files do not depend on the build machine. [gguf_digest.py](gguf_digest.py) prints digests of the tensors and the metadata of a GGUF file, to locate a difference.
-- **Our engine.** Its row needs the `voxnexus-mt` checkpoint (`--voxnexus-hf`), which is not published yet. Until then our engine's numbers cannot be reproduced by others; the competitor numbers can.
+- **Our engine.** Its row uses the published GGUF. The results of 2026-11-26 were measured with a pre-release file of the model, see [their limits](results/2026-11-26/README.md#limits).
 - **Phones.** Our runs used cloud phones of Android Device Streaming. `bench.py` only needs an adb serial, so a phone on USB works the same way.
 
 ## Files

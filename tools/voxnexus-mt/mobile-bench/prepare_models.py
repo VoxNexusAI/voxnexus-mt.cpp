@@ -4,7 +4,7 @@
 #   convert   Hugging Face checkpoint (files pinned in hf-files.json) -> convert_hf_to_gguf.py -> llama-quantize (this repository)
 #   onnx-int4 Hugging Face checkpoint -> optimum ONNX export -> 4-bit weights (quantize_nllb.py)
 # Needs the host build of build.sh (llama-quantize) and the Python packages of requirements.txt.
-# usage: prepare_models.py WORK [--only ID,...] [--hf-mirror DIR] [--search DIR] [--voxnexus-hf DIR] [--nllb-python PY]
+# usage: prepare_models.py WORK [--only ID,...] [--hf-mirror DIR] [--search DIR] [--nllb-python PY]
 #                          [--update-expected]
 import argparse
 import hashlib
@@ -15,6 +15,7 @@ import pathlib
 import shutil
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -23,7 +24,6 @@ sys.path.insert(0, str(REPO / 'gguf-py'))
 import gguf  # noqa: E402
 from gguf_digest import digests  # noqa: E402
 
-VOXNEXUS_FILES = ('config.json', 'generation_config.json', 'model.safetensors', 'tokenizer.json', 'tokenizer_config.json')
 log = logging.getLogger('prepare_models')
 
 
@@ -40,7 +40,13 @@ def download(url, dest, size, digest):
     if os.environ.get('HF_TOKEN'):
         headers['Authorization'] = 'Bearer ' + os.environ['HF_TOKEN']
     part = dest.with_name(dest.name + '.partial')
-    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=120) as r, open(part, 'wb') as f:
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=120)
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            raise SystemExit(f'{url}: HTTP {e.code}, the repository is gated: accept its license on the model page and set HF_TOKEN') from e
+        raise
+    with r, open(part, 'wb') as f:
         shutil.copyfileobj(r, f, 1 << 23)
     check(part, size, digest)
     part.replace(dest)
@@ -164,17 +170,9 @@ def produce(work, m, lock, args):
         if m['runtime'] != 'stq1_0':  # gguf-py cannot read the STQ1_0 type
             got.update(describe(model))
     elif s['kind'] == 'convert':
-        if s['hf'] == 'local':
-            if not args.voxnexus_hf:
-                raise SystemExit(f'{m["id"]}: --voxnexus-hf is required until the checkpoint is published')
-            src = work / 'hf' / 'local' / m['id']
-            src.mkdir(parents=True, exist_ok=True)
-            for name in VOXNEXUS_FILES:
-                shutil.copyfile(args.voxnexus_hf / name, src / name)
-        else:
-            src = hf_snapshot(work, s['hf'], lock, args.hf_mirror)
-            if 'tokenizer_model_from' in s:
-                src = tower_tokenizer_model(src, hf_snapshot(work, s['tokenizer_model_from'], lock, args.hf_mirror))
+        src = hf_snapshot(work, s['hf'], lock, args.hf_mirror)
+        if 'tokenizer_model_from' in s:
+            src = tower_tokenizer_model(src, hf_snapshot(work, s['tokenizer_model_from'], lock, args.hf_mirror))
         model = convert(work, m, src, out_dir)
         got['sha256'] = sha256(model)
         got.update(digests(model))
@@ -203,7 +201,6 @@ def main():
     ap.add_argument('--only', default='', help='comma-separated model ids')
     ap.add_argument('--hf-mirror', type=pathlib.Path, help='local copies as DIR/<org>/<name>/<revision>/<file>')
     ap.add_argument('--search', type=pathlib.Path, action='append', default=[], help='directory with official GGUF files')
-    ap.add_argument('--voxnexus-hf', type=pathlib.Path, help='Hugging Face checkpoint of voxnexus-mt')
     ap.add_argument('--nllb-python', type=pathlib.Path, default=pathlib.Path(sys.executable),
                     help='Python with requirements-nllb.txt for the NLLB export (default: this one)')
     ap.add_argument('--update-expected', action='store_true', help='write the produced values to models.json (maintainers)')
