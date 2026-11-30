@@ -8,7 +8,7 @@ On-device machine translation with the VoxNexus translation model `voxnexus-mt`,
 - **Platforms**: Linux x86-64 and Android arm64-v8a are tested; one Android build selects the CPU code for the phone (NEON, dotprod, i8mm, SVE) at run time. GPU backends of llama.cpp (CUDA tested) can be used with `--n-gpu-layers -1`.
 - **Converter**: `convert_hf_to_gguf.py` converts `T5Gemma2ForConditionalGeneration` checkpoints to GGUF.
 
-Status: version 0.1.0, not released yet.
+Status: version 0.1.0. Prebuilt packages for Linux x86-64 and Android arm64-v8a are attached to the [releases](../../releases) of this repository, see [Prebuilt packages](#prebuilt-packages).
 
 ## Model
 
@@ -19,7 +19,35 @@ Status: version 0.1.0, not released yet.
 
 How to download, pin and check the files: [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md#model-files). The weights are distributed under the Gemma Terms of Use, see [License](#license) and the model cards.
 
-## Quick start
+## Prebuilt packages
+
+Each release on the [Releases](../../releases) page of this repository has two packages and a `SHA256SUMS` file. The model is not included, download it as described in [Model](#model).
+
+| package | runs on | contents |
+| --- | --- | --- |
+| `voxnexus-mt-<version>-linux-x64.tar.gz` | Linux x86-64 with glibc 2.34 or newer (Ubuntu 22.04 or newer) | `bin/voxnexus-mt-cli`, `bin/llama-quantize`, the CPU backend modules `bin/libggml-cpu-*.so` (one per x86-64 CPU generation, chosen at run time), `lib/libvoxnexus-mt.so` with the llama.cpp libraries, the headers in `include/` (`voxnexus-mt.h`) |
+| `voxnexus-mt-<version>-android-arm64-v8a.tar.gz` | Android 9 (API 28) or newer, arm64-v8a | the same for Android, plus `lib/libc++_shared.so`; the CPU backend modules cover ARMv8.0 to ARMv9.2 (NEON, dotprod, i8mm, SVE) |
+
+Linux:
+
+```sh
+sha256sum -c SHA256SUMS --ignore-missing
+tar xzf voxnexus-mt-v0.1.0-linux-x64.tar.gz
+./voxnexus-mt-v0.1.0-linux-x64/bin/voxnexus-mt-cli --model ./VoxNexus-MT-0.6B-Q4_0.gguf --source zh --target en --text "请问最近的地铁站在哪里？"
+```
+
+Android (from a computer with `adb`; the tools find their libraries through `LD_LIBRARY_PATH`):
+
+```sh
+tar xzf voxnexus-mt-v0.1.0-android-arm64-v8a.tar.gz
+adb push voxnexus-mt-v0.1.0-android-arm64-v8a /data/local/tmp/voxnexus-mt
+adb push VoxNexus-MT-0.6B-Q4_0.gguf /data/local/tmp/voxnexus-mt/
+adb shell 'cd /data/local/tmp/voxnexus-mt && LD_LIBRARY_PATH=lib ./bin/voxnexus-mt-cli -m VoxNexus-MT-0.6B-Q4_0.gguf -s en -t zh --text "Where is the nearest subway station?"'
+```
+
+To use the library in a program, compile against `include/` and link `lib/libvoxnexus-mt.so` (`cc app.c -Iinclude -Llib -lvoxnexus-mt`). The library finds the CPU backend modules in the `bin/` directory of the package; in an Android app, put the modules with the other native libraries, see [the Android notes](tools/voxnexus-mt/README.md#quick-start).
+
+## Quick start (build from source)
 
 ```sh
 git clone <this repository> voxnexus-mt.cpp

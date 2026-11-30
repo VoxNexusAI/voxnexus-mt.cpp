@@ -13,6 +13,8 @@ The model is not part of this repository. Download the Q4_0 GGUF of `voxnexus-mt
 
 ## Quick start
 
+Prebuilt packages for Linux x86-64 and Android arm64-v8a are attached to the releases of this repository, see [Prebuilt packages](../../README.md#prebuilt-packages). To build from source:
+
 Requirements: CMake 3.14+, a C/C++17 compiler (tested: GCC 14.2 on Linux x86-64).
 
 ```sh
