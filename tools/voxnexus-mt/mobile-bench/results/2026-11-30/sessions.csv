@@ -1,0 +1,5 @@
+session,phone,plan,attempts,units,core,processes,used,used_accepted,anchor_deviation,rerun
+runs/a05s,SM-A057G (SM6225),voxnexus-mt,1,ad0e5d8a8e45,4-7,12,12,12,+0.000,False
+runs/a34x,SM-A346N (MT6877),voxnexus-mt,1,70240ec67d6b,6,12,12,12,+0.000,False
+runs/frankel,Pixel 10 (Tensor G5),voxnexus-mt,1,16ae6e9962e8,7,12,12,12,+0.000,False
+runs/pa3q,SM-S938U1 (SM8750),voxnexus-mt,1,5368a0c3dca6,6,12,12,12,+0.000,False

@@ -165,7 +165,7 @@ Notes on the steps:
   - `--hf-mirror` and `--search` take local copies instead of downloading; they are checked the same way.
   - It stops when a produced file does not match `models.json`.
 - **Reproducibility.** Conversions run with `PYTHONHASHSEED=0`, and the host `llama-quantize` is built with `GGML_NATIVE=OFF`, so the files do not depend on the build machine. [gguf_digest.py](gguf_digest.py) prints digests of the tensors and the metadata of a GGUF file, to locate a difference.
-- **Our engine.** Its row uses the published GGUF. The results of 2026-11-26 were measured with a pre-release file of the model, see [their limits](results/2026-11-26/README.md#limits).
+- **Our engine.** Its row uses the published GGUF. The results of 2026-11-26 were measured with a pre-release file of the model, see [their limits](results/2026-11-26/README.md#limits); our engine alone was measured with the published file on 2026-11-30 (`--plan voxnexus-mt`, [results](results/2026-11-30/README.md)).
 - **Phones.** Our runs used cloud phones of Android Device Streaming. `bench.py` only needs an adb serial, so a phone on USB works the same way.
 
 ## Files

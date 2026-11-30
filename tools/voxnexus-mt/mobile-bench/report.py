@@ -220,6 +220,8 @@ def main():
                           ('gen_tps', 'Generation rate, voxnexus-mt / model (> 1: ours faster)'),
                           ('gen_vs_decoder_step', 'Generation rate, conservative: voxnexus-mt / the decoder step of the model alone'),
                           ('pss_mib', 'Peak PSS, model / voxnexus-mt')):
+        if not order:  # our engine alone: no ratios
+            break
         lines += [f'## {title}', '', '| model | ' + ' | '.join(phones) + ' | geomean |', '|---|' + '---:|' * (len(phones) + 1)]
         for m in order:
             vals = [next((p[metric] for p in pairs if p['model'] == m and p['phone'] == ph and p[metric]), None) for ph in phones]
@@ -274,7 +276,10 @@ def main():
         lines.append(f'| {registry[m]["name"]} | ' + ' | '.join(vals) + ' |')
     lines.append('')
     lines += ['## Model files', '', '| model | runtime | file MiB | output / embedding tensor type |', '|---|---|---:|---|']
+    measured = {c['model'] for c in table.values()}
     for mid, m in registry.items():
+        if mid not in measured:
+            continue
         rep = report.get(mid, {})
         head = ', '.join(f'{k}: {v}' for k, v in (rep.get('lm_head') or {}).items())
         lines.append(f'| {m["name"]} | {m["runtime"]} | {rep.get("bytes", 0)/2**20:.0f} | {head} |')

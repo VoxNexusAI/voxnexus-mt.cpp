@@ -83,16 +83,16 @@ Run translation quality benchmarks with [evaluation](evaluation/README.md).
 
 ## Performance
 
-One thread on one big core of each phone, Q4_0, 6 requests (English <-> Chinese, short, medium and long), medians of 6 rounds after 2 warm-up calls per request (5 rounds on the A05s):
+The published Q4_0 file, one thread on one big core of each phone (on the A05s on its four identical Cortex-A73 cores), the 6 FLORES-200 inputs of the [phone benchmark](tools/voxnexus-mt/mobile-bench/README.md) (English <-> Chinese, short, medium and long, 536 to 538 output tokens in all), 2 warm-up and 6 measured calls per input:
 
 | phone | decode | 6 requests | peak PSS |
 | --- | --- | --- | --- |
-| Galaxy S25 Ultra (Snapdragon 8 Elite) | 175 tok/s | 3208 ms | 520 MiB |
-| Pixel 10 (Tensor G5) | 131 tok/s | 4207 ms | 507 MiB |
-| Galaxy A34 (Dimensity 1080) | 62 tok/s | 9806 ms | 563 MiB |
-| Galaxy A05s (Snapdragon 680) | 12.4 tok/s | 64691 ms | 431 MiB |
+| Galaxy S25 Ultra (Snapdragon 8 Elite) | 200 tok/s | 3915 ms | 517 MiB |
+| Pixel 10 (Tensor G5) | 131 tok/s | 5845 ms | 506 MiB |
+| Galaxy A34 (Dimensity 1080) | 60 tok/s | 13440 ms | 519 MiB |
+| Galaxy A05s (Snapdragon 680) | 12.2 tok/s | 88406 ms | 439 MiB |
 
-These runs used a pre-release Q4_0 file of the model. The published file has the same tensor types and shapes, so the speed per generated token is the same, but some weights differ and so can the length of a translation by a few tokens (an example: [the benchmark results](tools/voxnexus-mt/mobile-bench/results/2026-11-26/README.md#limits)).
+Decode is the generation rate, (output tokens - 1) / (wall time - time to first token), median over the inputs; 6 requests is the sum of the median wall times of the inputs; peak PSS is the largest over the inputs, measured in separate runs. Setup, per-input times and the data: [results of 2026-11-30](tools/voxnexus-mt/mobile-bench/results/2026-11-30/README.md).
 
 Desktop and GPU numbers, the setup and the effect of each optimization are in [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md#performance).
 

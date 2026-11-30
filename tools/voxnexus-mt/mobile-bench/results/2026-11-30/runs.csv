@@ -1,0 +1,289 @@
+phone,session,attempt,model,case,mode,run,wall_ms,ttft_ms,gen_tps,decode_tps,output_tokens,thermal,cpu,cool_wait_ms,cool_capped,max_freq_khz,pss_peak_kb,rss_peak_kb
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-en-zh,speed,2,3421.882,1912.062,11.922,12.585,19,"[0, 0]",5,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-en-zh,speed,3,3422.473,1912.575,11.921,12.585,19,"[0, 0]",5,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-en-zh,speed,4,3422.555,1912.828,11.923,12.586,19,"[0, 0]",5,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-en-zh,speed,5,3428.119,1915.486,11.9,12.564,19,"[0, 0]",5,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-en-zh,speed,6,3424.169,1913.492,11.915,12.58,19,"[0, 0]",5,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-en-zh,speed,7,3423.06,1913.203,11.922,12.585,19,"[0, 0]",5,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-en-zh,memory,2,3433.297,1912.769,11.838,12.592,19,"[0, 0]",5,0,False,"[2400000, 2400000]",430006,437988
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-en-zh,memory,3,3422.006,1913.545,11.933,12.597,19,"[0, 0]",5,0,False,"[2400000, 2400000]",429990,437972
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-en-zh,memory,4,3421.918,1913.183,11.931,12.594,19,"[0, 0]",5,0,False,"[2400000, 2400000]",429986,437968
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-en-zh,memory,5,3422.179,1913.074,11.928,12.592,19,"[0, 0]",5,0,False,"[2400000, 2400000]",429990,437972
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-en-zh,memory,6,3423.322,1913.05,11.918,12.581,19,"[0, 0]",5,0,False,"[2400000, 2400000]",429994,437976
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-en-zh,memory,7,3422.229,1913.299,11.929,12.594,19,"[0, 0]",5,0,False,"[2400000, 2400000]",429990,437972
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-zh-en,speed,2,3735.901,1910.806,12.054,12.607,23,"[0, 0]",5,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-zh-en,speed,3,3737.206,1911.139,12.048,12.598,23,"[0, 0]",5,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-zh-en,speed,4,3738.167,1911.898,12.046,12.596,23,"[0, 0]",5,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-zh-en,speed,5,3737.868,1912.007,12.049,12.599,23,"[0, 0]",5,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-zh-en,speed,6,3737.108,1911.679,12.052,12.602,23,"[0, 0]",5,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-zh-en,speed,7,3737.335,1911.773,12.051,12.601,23,"[0, 0]",5,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-zh-en,memory,2,3738.942,1913.052,12.049,12.598,23,"[0, 0]",6,0,False,"[2400000, 2400000]",430107,438032
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-zh-en,memory,3,3738.76,1913.377,12.052,12.602,23,"[0, 0]",6,0,False,"[2400000, 2400000]",430115,438040
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-zh-en,memory,4,3738.691,1913.204,12.052,12.601,23,"[0, 0]",6,0,False,"[2400000, 2400000]",430111,438036
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-zh-en,memory,5,3740.068,1913.948,12.047,12.598,23,"[0, 0]",6,0,False,"[2400000, 2400000]",430111,438036
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-zh-en,memory,6,3739.559,1913.565,12.048,12.596,23,"[0, 0]",6,0,False,"[2400000, 2400000]",430111,438036
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,short-zh-en,memory,7,3746.493,1913.576,12.003,12.604,23,"[0, 0]",6,0,False,"[2400000, 2400000]",430123,438048
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-en-zh,speed,2,9274.362,4719.057,12.293,12.513,57,"[0, 0]",4,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-en-zh,speed,3,9273.635,4719.257,12.296,12.516,57,"[0, 0]",4,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-en-zh,speed,4,9275.93,4721.71,12.296,12.517,57,"[0, 0]",4,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-en-zh,speed,5,9272.331,4718.846,12.298,12.519,57,"[0, 0]",4,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-en-zh,speed,6,9273.598,4719.02,12.295,12.516,57,"[0, 0]",4,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-en-zh,speed,7,9276.347,4718.76,12.287,12.507,57,"[0, 0]",4,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-en-zh,memory,2,9284.467,4726.812,12.287,12.507,57,"[0, 0]",6,0,False,"[2400000, 2400000]",434155,442068
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-en-zh,memory,3,9284.875,4727.404,12.288,12.507,57,"[0, 0]",6,0,False,"[2400000, 2400000]",434175,442088
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-en-zh,memory,4,9284.863,4727.476,12.288,12.507,57,"[0, 0]",6,0,False,"[2400000, 2400000]",434183,442096
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-en-zh,memory,5,9285.763,4728.84,12.289,12.508,57,"[0, 0]",6,0,False,"[2400000, 2400000]",434183,442096
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-en-zh,memory,6,9286.61,4728.037,12.285,12.504,57,"[0, 0]",6,0,False,"[2400000, 2400000]",434183,442096
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-en-zh,memory,7,9298.044,4738.921,12.283,12.507,57,"[0, 0]",4,0,False,"[2400000, 2400000]",434187,442100
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-zh-en,speed,2,9279.869,5303.893,12.324,12.577,50,"[0, 0]",4,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-zh-en,speed,3,9281.673,5305.133,12.322,12.575,50,"[0, 0]",4,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-zh-en,speed,4,9280.891,5304.618,12.323,12.576,50,"[0, 0]",4,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-zh-en,speed,5,9280.292,5304.795,12.326,12.579,50,"[0, 0]",4,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-zh-en,speed,6,9279.775,5304.193,12.325,12.578,50,"[0, 0]",4,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-zh-en,speed,7,9279.5,5303.734,12.325,12.577,50,"[0, 0]",4,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-zh-en,memory,2,9289.49,5310.342,12.314,12.582,50,"[0, 0]",4,0,False,"[2400000, 2400000]",435218,443008
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-zh-en,memory,3,9290.06,5309.452,12.31,12.581,50,"[0, 0]",4,0,False,"[2400000, 2400000]",435242,443032
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-zh-en,memory,4,9286.345,5310.532,12.325,12.584,50,"[0, 0]",4,0,False,"[2400000, 2400000]",435242,443032
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-zh-en,memory,5,9291.474,5310.494,12.309,12.577,50,"[0, 0]",4,0,False,"[2400000, 2400000]",435246,443036
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-zh-en,memory,6,9289.956,5310.614,12.314,12.566,50,"[0, 0]",4,0,False,"[2400000, 2400000]",435246,443036
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,medium-zh-en,memory,7,9290.133,5311.096,12.315,12.566,50,"[0, 0]",6,0,False,"[2400000, 2400000]",435246,443036
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-en-zh,speed,2,30417.637,14801.572,12.167,12.232,191,"[0, 0]",6,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-en-zh,speed,3,30420.501,14803.267,12.166,12.231,191,"[0, 0]",6,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-en-zh,speed,4,30430.449,14806.098,12.161,12.225,191,"[0, 0]",6,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-en-zh,speed,5,30413.455,14802.917,12.171,12.236,191,"[0, 0]",6,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-en-zh,speed,6,30429.914,14804.458,12.16,12.224,191,"[0, 0]",6,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-en-zh,speed,7,30409.863,14802.123,12.173,12.238,191,"[0, 0]",7,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-en-zh,memory,2,30440.69,14834.147,12.174,12.247,191,"[0, 0]",7,0,False,"[2400000, 2400000]",448041,455832
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-en-zh,memory,3,30434.57,14834.354,12.179,12.246,191,"[0, 0]",7,0,False,"[2400000, 2400000]",448077,455868
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-en-zh,memory,4,30473.491,14838.544,12.152,12.224,191,"[0, 0]",7,0,False,"[2400000, 2400000]",448077,455868
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-en-zh,memory,5,30447.254,14830.5,12.166,12.241,191,"[0, 0]",7,0,False,"[2400000, 2400000]",448081,455872
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-en-zh,memory,6,30433.43,14833.19,12.179,12.252,191,"[0, 0]",7,0,False,"[2400000, 2400000]",448077,455868
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-en-zh,memory,7,30430.0,14825.941,12.176,12.246,191,"[0, 0]",7,0,False,"[2400000, 2400000]",448073,455864
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-zh-en,speed,2,32283.469,16139.547,12.203,12.265,198,"[0, 0]",6,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-zh-en,speed,3,32271.979,16139.846,12.212,12.274,198,"[0, 0]",6,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-zh-en,speed,4,32265.171,16134.362,12.213,12.275,198,"[0, 0]",6,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-zh-en,speed,5,32268.685,16136.714,12.212,12.274,198,"[0, 0]",6,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-zh-en,speed,6,32273.338,16135.974,12.208,12.27,198,"[0, 0]",6,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-zh-en,speed,7,32284.768,16137.926,12.201,12.263,198,"[0, 0]",4,1,False,"[2400000, 2400000]",,
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-zh-en,memory,2,32262.515,16155.964,12.231,12.294,198,"[0, 0]",4,0,False,"[2400000, 2400000]",449879,457760
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-zh-en,memory,3,32270.174,16158.82,12.227,12.29,198,"[0, 0]",4,0,False,"[2400000, 2400000]",449915,457796
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-zh-en,memory,4,32280.21,16158.176,12.219,12.29,198,"[0, 0]",6,0,False,"[2400000, 2400000]",449915,457796
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-zh-en,memory,5,32281.776,16160.761,12.22,12.29,198,"[0, 0]",6,0,False,"[2400000, 2400000]",449911,457792
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-zh-en,memory,6,32286.465,16180.656,12.232,12.294,198,"[0, 0]",6,0,False,"[2400000, 2400000]",449919,457796
+SM-A057G (SM6225),runs/a05s,0,voxnexus-mt,long-zh-en,memory,7,32266.621,16163.419,12.234,12.296,198,"[0, 0]",6,0,False,"[2400000, 2400000]",449915,457792
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-en-zh,speed,2,525.299,223.982,59.738,62.881,19,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-en-zh,speed,3,535.864,225.375,57.973,61.113,19,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-en-zh,speed,4,534.824,226.243,58.331,61.495,19,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-en-zh,speed,5,523.362,226.472,60.629,63.781,19,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-en-zh,speed,6,540.621,226.214,57.251,60.375,19,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-en-zh,speed,7,514.917,224.107,61.896,65.093,19,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-en-zh,memory,2,728.646,312.318,43.235,45.897,19,"[0, 0]",6,0,False,"[2600000, 2600000]",512647,524800
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-en-zh,memory,3,729.209,306.46,42.578,45.475,19,"[0, 0]",6,0,False,"[2600000, 2600000]",512647,524800
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-en-zh,memory,4,741.519,316.052,42.306,44.808,19,"[0, 0]",6,0,False,"[2600000, 2600000]",512647,524800
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-en-zh,memory,5,752.62,314.958,41.128,44.084,19,"[0, 0]",6,0,False,"[2600000, 2600000]",512647,524800
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-en-zh,memory,6,727.878,314.715,43.566,46.14,19,"[0, 0]",6,0,False,"[2600000, 2600000]",512647,524800
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-en-zh,memory,7,726.825,309.198,43.101,45.726,19,"[0, 0]",6,0,False,"[2600000, 2600000]",512647,524800
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-zh-en,speed,2,597.475,225.24,59.102,61.686,23,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-zh-en,speed,3,594.109,224.623,59.542,62.288,23,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-zh-en,speed,4,582.117,224.936,61.594,64.187,23,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-zh-en,speed,5,587.912,225.336,60.677,63.233,23,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-zh-en,speed,6,564.711,225.224,64.804,67.347,23,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-zh-en,speed,7,574.266,217.407,61.649,64.556,23,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-zh-en,memory,2,805.558,306.544,44.087,46.741,23,"[0, 0]",6,0,False,"[2600000, 2600000]",512862,525360
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-zh-en,memory,3,830.422,317.526,42.894,44.797,23,"[0, 0]",6,0,False,"[2600000, 2600000]",512862,525360
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-zh-en,memory,4,828.231,313.385,42.731,44.806,23,"[0, 0]",6,0,False,"[2600000, 2600000]",512862,525360
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-zh-en,memory,5,820.146,307.031,42.875,45.344,23,"[0, 0]",6,0,False,"[2600000, 2600000]",512862,525360
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-zh-en,memory,6,813.006,299.355,42.831,45.064,23,"[0, 0]",6,0,False,"[2600000, 2600000]",512862,525360
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,short-zh-en,memory,7,793.982,314.808,45.912,48.105,23,"[0, 0]",6,0,False,"[2600000, 2600000]",512862,525360
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-en-zh,speed,2,1384.351,493.111,61.712,62.914,56,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-en-zh,speed,3,1356.849,495.951,63.887,64.912,56,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-en-zh,speed,4,1413.404,496.362,59.975,61.03,56,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-en-zh,speed,5,1396.549,494.062,60.943,62.1,56,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-en-zh,speed,6,1372.093,493.085,62.57,63.761,56,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-en-zh,speed,7,1378.987,494.009,62.148,63.189,56,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-en-zh,memory,2,1897.071,686.087,45.418,46.297,56,"[0, 0]",6,0,False,"[2600000, 2600000]",516532,528984
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-en-zh,memory,3,1919.92,680.862,44.389,45.028,56,"[0, 0]",6,0,False,"[2600000, 2600000]",516532,528984
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-en-zh,memory,4,1900.955,695.667,45.632,46.311,56,"[0, 0]",6,0,False,"[2600000, 2600000]",516532,528984
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-en-zh,memory,5,1942.083,689.117,43.896,44.637,56,"[0, 0]",6,0,False,"[2600000, 2600000]",516532,528984
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-en-zh,memory,6,1932.961,689.131,44.218,44.898,56,"[0, 0]",6,0,False,"[2600000, 2600000]",516532,528984
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-en-zh,memory,7,1933.772,684.323,44.019,44.906,56,"[0, 0]",6,0,False,"[2600000, 2600000]",516532,528984
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-zh-en,speed,2,1354.083,534.484,59.785,60.98,50,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-zh-en,speed,3,1315.818,533.886,62.665,63.941,50,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-zh-en,speed,4,1329.087,535.064,61.711,62.899,50,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-zh-en,speed,5,1316.688,532.938,62.52,63.721,50,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-zh-en,speed,6,1319.735,534.762,62.422,63.592,50,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-zh-en,speed,7,1329.402,533.469,61.563,62.725,50,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-zh-en,memory,2,1859.997,732.501,43.459,44.614,50,"[0, 0]",6,0,False,"[2600000, 2600000]",517389,529672
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-zh-en,memory,3,1837.039,747.958,44.992,45.791,50,"[0, 0]",6,0,False,"[2600000, 2600000]",517389,529672
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-zh-en,memory,4,1856.996,744.142,44.031,45.045,50,"[0, 0]",6,0,False,"[2600000, 2600000]",517389,529672
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-zh-en,memory,5,1861.838,734.702,43.473,44.677,50,"[0, 0]",6,0,False,"[2600000, 2600000]",517389,529672
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-zh-en,memory,6,1886.219,749.443,43.104,44.116,50,"[0, 0]",6,0,False,"[2600000, 2600000]",517389,529672
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,medium-zh-en,memory,7,1882.131,735.577,42.737,43.728,50,"[0, 0]",6,0,False,"[2600000, 2600000]",517389,529672
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-en-zh,speed,2,4691.401,1445.507,57.611,57.917,188,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-en-zh,speed,3,4678.003,1443.5,57.814,58.132,188,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-en-zh,speed,4,4590.659,1444.784,59.443,59.768,188,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-en-zh,speed,5,4548.263,1447.542,60.309,60.607,188,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-en-zh,speed,6,4633.658,1444.604,58.638,58.973,188,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-en-zh,speed,7,4624.546,1445.364,58.82,59.161,188,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-en-zh,memory,2,6434.791,2022.015,42.377,42.665,188,"[0, 0]",6,0,False,"[2600000, 2600000]",530935,543248
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-en-zh,memory,3,6431.165,2030.88,42.497,42.761,188,"[0, 0]",6,0,False,"[2600000, 2600000]",530947,543260
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-en-zh,memory,4,6425.872,2022.073,42.463,42.673,188,"[0, 0]",6,0,False,"[2600000, 2600000]",530963,543276
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-en-zh,memory,5,6431.229,2013.759,42.332,42.514,188,"[0, 0]",6,0,False,"[2600000, 2600000]",530963,543276
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-en-zh,memory,6,6357.536,2028.916,43.201,43.469,188,"[0, 0]",6,0,False,"[2600000, 2600000]",530963,543276
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-en-zh,memory,7,6434.474,2022.557,42.385,42.643,188,"[0, 0]",6,0,False,"[2600000, 2600000]",530963,543276
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-zh-en,speed,2,5043.666,1631.125,58.314,58.635,200,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-zh-en,speed,3,5014.711,1618.458,58.594,58.883,200,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-zh-en,speed,4,4980.532,1620.961,59.234,59.522,200,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-zh-en,speed,5,4961.936,1633.374,59.786,60.066,200,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-zh-en,speed,6,4975.252,1632.088,59.524,59.837,200,"[0, 0]",6,2,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-zh-en,speed,7,4998.399,1627.882,59.041,59.345,200,"[0, 0]",6,1,False,"[2600000, 2600000]",,
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-zh-en,memory,2,6943.075,2265.589,42.544,42.824,200,"[0, 0]",6,0,False,"[2600000, 2600000]",531057,544436
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-zh-en,memory,3,6936.406,2268.531,42.632,42.9,200,"[0, 0]",6,0,False,"[2600000, 2600000]",531057,544436
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-zh-en,memory,4,6989.165,2271.698,42.184,42.463,200,"[0, 0]",6,0,False,"[2600000, 2600000]",531057,544436
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-zh-en,memory,5,7007.087,2285.171,42.144,42.374,200,"[0, 0]",6,0,False,"[2600000, 2600000]",531057,544436
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-zh-en,memory,6,6998.539,2276.088,42.139,42.406,200,"[0, 0]",6,0,False,"[2600000, 2600000]",531057,544436
+SM-A346N (MT6877),runs/a34x,0,voxnexus-mt,long-zh-en,memory,7,7052.049,2272.12,41.632,41.921,200,"[0, 0]",6,0,False,"[2600000, 2600000]",531057,544436
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-en-zh,speed,2,222.27,83.39,129.609,136.133,19,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-en-zh,speed,3,217.273,79.987,131.114,137.746,19,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-en-zh,speed,4,219.977,82.8,131.218,137.903,19,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-en-zh,speed,5,222.258,82.299,128.609,135.109,19,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-en-zh,speed,6,219.378,81.615,130.66,137.257,19,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-en-zh,speed,7,221.457,82.977,129.982,136.591,19,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-en-zh,memory,2,262.038,100.878,111.69,118.361,19,"[0, 0]",7,0,False,"[3782000, 3782000]",498656,525440
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-en-zh,memory,3,285.449,122.749,110.633,117.925,19,"[0, 0]",7,0,False,"[3782000, 3782000]",498656,525440
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-en-zh,memory,4,303.756,142.106,111.351,117.741,19,"[0, 0]",7,0,False,"[3782000, 3782000]",498656,525440
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-en-zh,memory,5,309.403,153.419,115.396,118.769,19,"[0, 0]",7,0,False,"[3782000, 3782000]",498656,525440
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-en-zh,memory,6,284.864,120.592,109.574,115.428,19,"[0, 0]",7,0,False,"[3782000, 3782000]",498656,525440
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-en-zh,memory,7,314.325,148.848,108.776,115.543,19,"[0, 0]",7,0,False,"[3782000, 3782000]",498656,525440
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-zh-en,speed,2,248.283,82.632,132.809,138.212,23,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-zh-en,speed,3,247.483,81.319,132.399,137.855,23,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-zh-en,speed,4,250.673,84.114,132.086,137.406,23,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-zh-en,speed,5,249.841,82.954,131.826,137.284,23,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-zh-en,speed,6,249.133,82.523,132.045,137.453,23,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-zh-en,speed,7,249.86,83.285,132.072,137.534,23,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-zh-en,memory,2,296.409,100.453,112.27,117.678,23,"[0, 0]",7,0,False,"[3782000, 3782000]",498549,525320
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-zh-en,memory,3,326.484,130.44,112.219,118.175,23,"[0, 0]",7,0,False,"[3782000, 3782000]",498549,525320
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-zh-en,memory,4,332.979,138.917,113.366,119.335,23,"[0, 0]",7,0,False,"[3782000, 3782000]",498549,525320
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-zh-en,memory,5,337.13,140.867,112.095,118.688,23,"[0, 0]",7,0,False,"[3782000, 3782000]",498549,525320
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-zh-en,memory,6,332.823,136.585,112.109,118.165,23,"[0, 0]",7,0,False,"[3782000, 3782000]",498549,525320
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,short-zh-en,memory,7,337.341,139.603,111.258,117.837,23,"[0, 0]",7,0,False,"[3782000, 3782000]",498549,525320
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-en-zh,speed,2,591.283,171.187,133.303,135.448,57,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-en-zh,speed,3,591.014,172.037,133.659,135.782,57,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-en-zh,speed,4,592.766,171.91,133.062,135.166,57,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-en-zh,speed,5,596.184,172.893,132.297,134.446,57,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-en-zh,speed,6,593.978,171.814,132.65,134.77,57,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-en-zh,speed,7,594.628,172.114,132.54,134.674,57,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-en-zh,memory,2,705.359,210.606,113.188,115.188,57,"[0, 0]",7,0,False,"[3782000, 3782000]",502338,529220
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-en-zh,memory,3,759.786,264.404,113.044,115.44,57,"[0, 0]",7,0,False,"[3782000, 3782000]",502338,529220
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-en-zh,memory,4,747.905,252.194,112.969,114.557,57,"[0, 0]",7,0,False,"[3782000, 3782000]",502338,529220
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-en-zh,memory,5,764.451,267.717,112.737,115.064,57,"[0, 0]",7,0,False,"[3782000, 3782000]",502338,529220
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-en-zh,memory,6,739.469,243.43,112.894,113.65,57,"[0, 0]",7,0,False,"[3782000, 3782000]",502338,529220
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-en-zh,memory,7,758.013,260.768,112.621,114.764,57,"[0, 0]",7,0,False,"[3782000, 3782000]",502338,529220
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-zh-en,speed,2,548.16,179.749,133.004,135.393,50,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-zh-en,speed,3,547.324,179.271,133.133,135.534,50,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-zh-en,speed,4,548.32,179.358,132.805,135.256,50,"[0, 0]",7,2,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-zh-en,speed,5,551.282,181.884,132.648,135.068,50,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-zh-en,speed,6,549.182,179.099,132.403,134.831,50,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-zh-en,speed,7,550.97,180.643,132.315,134.699,50,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-zh-en,memory,2,649.092,215.819,113.093,115.711,50,"[0, 0]",7,0,False,"[3782000, 3782000]",503160,529920
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-zh-en,memory,3,670.886,236.795,112.88,115.335,50,"[0, 0]",7,0,False,"[3782000, 3782000]",503160,529920
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-zh-en,memory,4,690.939,255.079,112.421,115.376,50,"[0, 0]",7,0,False,"[3782000, 3782000]",503160,529920
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-zh-en,memory,5,681.711,250.303,113.581,116.033,50,"[0, 0]",7,0,False,"[3782000, 3782000]",503160,529920
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-zh-en,memory,6,676.617,243.848,113.224,115.97,50,"[0, 0]",7,0,False,"[3782000, 3782000]",503160,529920
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,medium-zh-en,memory,7,686.188,250.098,112.362,115.062,50,"[0, 0]",7,0,False,"[3782000, 3782000]",503160,529920
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-en-zh,speed,2,2028.982,557.245,127.061,127.683,188,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-en-zh,speed,3,2025.762,560.799,127.648,128.264,188,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-en-zh,speed,4,2034.834,561.701,126.94,127.562,188,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-en-zh,speed,5,2030.559,565.129,127.608,128.22,188,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-en-zh,speed,6,2028.522,566.297,127.887,128.505,188,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-en-zh,speed,7,2028.58,568.0,128.031,128.646,188,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-en-zh,memory,2,2415.904,670.49,107.138,107.754,188,"[0, 0]",7,0,False,"[3782000, 3782000]",516649,543592
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-en-zh,memory,3,2432.324,702.497,108.103,108.722,188,"[0, 0]",7,0,False,"[3782000, 3782000]",516649,543592
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-en-zh,memory,4,2449.778,721.4,108.194,108.585,188,"[0, 0]",7,0,False,"[3782000, 3782000]",516653,543596
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-en-zh,memory,5,2434.371,699.04,107.76,108.447,188,"[0, 0]",7,0,False,"[3782000, 3782000]",516653,543596
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-en-zh,memory,6,2455.051,720.795,107.827,108.378,188,"[0, 0]",7,0,False,"[3782000, 3782000]",516653,543596
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-en-zh,memory,7,2426.494,697.455,108.153,108.788,188,"[0, 0]",7,0,False,"[3782000, 3782000]",516653,543596
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-zh-en,speed,2,2190.955,626.845,127.868,128.441,201,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-zh-en,speed,3,2198.287,631.352,127.638,128.212,201,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-zh-en,speed,4,2203.157,632.893,127.367,127.935,201,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-zh-en,speed,5,2204.738,635.078,127.416,127.994,201,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-zh-en,speed,6,2204.502,637.187,127.607,128.177,201,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-zh-en,speed,7,2214.726,639.503,126.966,127.543,201,"[0, 0]",7,1,False,"[3782000, 3782000]",,
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-zh-en,memory,2,2629.17,755.586,106.747,107.063,201,"[0, 0]",7,0,False,"[3782000, 3782000]",518056,544972
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-zh-en,memory,3,2649.08,771.433,106.516,107.002,201,"[0, 0]",7,0,False,"[3782000, 3782000]",518056,544972
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-zh-en,memory,4,2669.296,797.644,106.857,107.324,201,"[0, 0]",7,0,False,"[3782000, 3782000]",518060,544976
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-zh-en,memory,5,2650.242,782.134,107.06,107.254,201,"[0, 0]",7,0,False,"[3782000, 3782000]",518060,544976
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-zh-en,memory,6,2684.486,807.634,106.561,107.196,201,"[0, 0]",7,0,False,"[3782000, 3782000]",518060,544976
+Pixel 10 (Tensor G5),runs/frankel,0,voxnexus-mt,long-zh-en,memory,7,2684.522,814.286,106.938,107.285,201,"[0, 0]",7,0,False,"[3782000, 3782000]",518060,544976
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-en-zh,speed,2,143.94,55.938,204.54,215.895,19,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-en-zh,speed,3,144.813,56.07,202.833,214.313,19,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-en-zh,speed,4,146.406,56.9,201.104,212.211,19,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-en-zh,speed,5,147.162,57.232,200.153,211.179,19,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-en-zh,speed,6,148.006,57.611,199.125,210.218,19,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-en-zh,speed,7,148.379,57.72,198.545,209.506,19,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-en-zh,memory,2,155.881,61.757,191.239,202.706,19,"[0, 0]",6,0,False,"[4473600, 4473600]",507718,528668
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-en-zh,memory,3,153.091,60.98,195.417,207.147,19,"[0, 0]",6,0,False,"[4473600, 4473600]",507726,528676
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-en-zh,memory,4,155.9,60.521,188.72,199.903,19,"[0, 0]",6,0,False,"[4473600, 4473600]",507726,528676
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-en-zh,memory,5,158.601,62.766,187.823,199.065,19,"[0, 0]",6,0,False,"[4473600, 4473600]",507738,528688
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-en-zh,memory,6,156.248,61.311,189.599,200.614,19,"[0, 0]",6,0,False,"[4473600, 4473600]",507738,528688
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-en-zh,memory,7,158.134,61.336,185.953,197.064,19,"[0, 0]",6,0,False,"[4473600, 4473600]",506962,527912
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-zh-en,speed,2,160.998,55.745,209.02,218.561,23,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-zh-en,speed,3,162.437,56.125,206.937,216.325,23,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-zh-en,speed,4,163.504,56.446,205.495,214.81,23,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-zh-en,speed,5,164.379,56.82,204.54,213.802,23,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-zh-en,speed,6,167.308,57.457,200.27,209.457,23,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-zh-en,speed,7,168.21,58.006,199.63,208.654,23,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-zh-en,memory,2,175.834,61.972,193.216,202.716,23,"[0, 0]",6,0,False,"[4473600, 4473600]",508645,529616
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-zh-en,memory,3,177.117,61.945,191.018,200.541,23,"[0, 0]",6,0,False,"[4473600, 4473600]",508653,529624
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-zh-en,memory,4,177.33,61.582,190.067,199.58,23,"[0, 0]",6,0,False,"[4473600, 4473600]",508653,529624
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-zh-en,memory,5,178.671,61.84,188.306,197.619,23,"[0, 0]",6,0,False,"[4473600, 4473600]",508661,529632
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-zh-en,memory,6,180.448,63.076,187.437,196.537,23,"[0, 0]",6,0,False,"[4473600, 4473600]",507889,528860
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,short-zh-en,memory,7,179.699,62.041,186.982,195.995,23,"[0, 0]",6,0,False,"[4473600, 4473600]",507889,528860
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-en-zh,speed,2,388.594,118.52,203.648,207.409,56,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-en-zh,speed,3,394.76,120.054,200.214,203.859,56,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-en-zh,speed,4,395.283,121.178,200.653,204.308,56,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-en-zh,speed,5,400.179,122.015,197.725,201.326,56,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-en-zh,speed,6,400.223,122.822,198.269,201.849,56,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-en-zh,speed,7,401.907,123.024,197.216,200.805,56,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-en-zh,memory,2,419.005,128.132,189.086,192.774,56,"[0, 0]",6,0,False,"[4473600, 4473600]",511620,532552
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-en-zh,memory,3,422.258,127.146,186.37,189.955,56,"[0, 0]",6,0,False,"[4473600, 4473600]",510864,531796
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-en-zh,memory,4,422.504,127.704,186.567,190.141,56,"[0, 0]",6,0,False,"[4473600, 4473600]",510864,531796
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-en-zh,memory,5,428.153,129.416,184.108,187.652,56,"[0, 0]",6,0,False,"[4473600, 4473600]",510892,531824
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-en-zh,memory,6,428.829,128.919,183.388,186.912,56,"[0, 0]",6,0,False,"[4473600, 4473600]",510892,531824
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-en-zh,memory,7,430.809,131.306,183.638,187.161,56,"[0, 0]",6,0,False,"[4473600, 4473600]",510892,531824
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-zh-en,speed,2,364.051,125.73,205.605,209.967,50,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-zh-en,speed,3,363.231,127.242,207.636,211.911,50,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-zh-en,speed,4,370.741,128.132,201.971,206.203,50,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-zh-en,speed,5,369.516,129.348,204.024,208.209,50,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-zh-en,speed,6,371.53,130.269,203.1,207.299,50,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-zh-en,speed,7,373.675,130.847,201.789,205.908,50,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-zh-en,memory,2,391.887,134.308,190.233,194.391,50,"[0, 0]",6,0,False,"[4473600, 4473600]",512862,533648
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-zh-en,memory,3,392.263,132.848,188.886,192.977,50,"[0, 0]",6,0,False,"[4473600, 4473600]",512102,532888
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-zh-en,memory,4,397.358,134.947,186.73,190.788,50,"[0, 0]",6,0,False,"[4473600, 4473600]",512110,532896
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-zh-en,memory,5,395.55,134.548,187.738,191.866,50,"[0, 0]",6,0,False,"[4473600, 4473600]",512126,532912
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-zh-en,memory,6,397.501,134.526,186.329,190.451,50,"[0, 0]",6,0,False,"[4473600, 4473600]",512126,532912
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,medium-zh-en,memory,7,402.683,135.917,183.681,187.654,50,"[0, 0]",6,0,False,"[4473600, 4473600]",512126,532912
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-en-zh,speed,2,1329.598,352.141,191.313,192.379,188,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-en-zh,speed,3,1351.371,356.665,187.995,189.013,188,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-en-zh,speed,4,1337.949,360.248,191.265,192.309,188,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-en-zh,speed,5,1343.762,362.67,190.604,191.643,188,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-en-zh,speed,6,1376.505,364.737,184.825,185.86,188,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-en-zh,speed,7,1381.581,366.805,184.277,185.303,188,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-en-zh,memory,2,1439.786,376.822,175.923,176.956,188,"[0, 0]",6,0,False,"[4473600, 4473600]",525423,546272
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-en-zh,memory,3,1452.188,377.069,173.934,174.918,188,"[0, 0]",6,0,False,"[4473600, 4473600]",525439,546288
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-en-zh,memory,4,1457.787,380.42,173.571,174.42,188,"[0, 0]",6,0,False,"[4473600, 4473600]",525455,546304
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-en-zh,memory,5,1471.085,384.178,172.048,172.879,188,"[0, 0]",6,0,False,"[4473600, 4473600]",525491,546340
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-en-zh,memory,6,1481.214,385.318,170.637,171.456,188,"[0, 0]",6,0,False,"[4473600, 4473600]",525499,546348
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-en-zh,memory,7,1485.308,387.444,170.331,171.299,188,"[0, 0]",6,0,False,"[4473600, 4473600]",525503,546352
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-zh-en,speed,2,1484.946,412.423,185.544,186.501,200,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-zh-en,speed,3,1473.785,417.511,188.398,189.366,200,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-zh-en,speed,4,1484.443,420.812,187.095,188.058,200,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-zh-en,speed,5,1492.261,423.044,186.117,187.075,200,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-zh-en,speed,6,1498.984,425.107,185.31,186.262,200,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-zh-en,speed,7,1504.912,427.017,184.619,185.574,200,"[0, 0]",6,0,False,"[4473600, 4473600]",,
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-zh-en,memory,2,1555.046,437.854,178.125,178.91,200,"[0, 0]",6,0,False,"[4473600, 4473600]",528914,549840
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-zh-en,memory,3,1589.694,436.845,172.616,173.558,200,"[0, 0]",6,0,False,"[4473600, 4473600]",528922,549848
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-zh-en,memory,4,1612.686,442.641,170.079,170.978,200,"[0, 0]",6,0,False,"[4473600, 4473600]",528922,549848
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-zh-en,memory,5,1612.199,444.78,170.461,171.392,200,"[0, 0]",6,0,False,"[4473600, 4473600]",528946,549872
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-zh-en,memory,6,1609.14,447.091,171.249,172.175,200,"[0, 0]",6,0,False,"[4473600, 4473600]",528946,549872
+SM-S938U1 (SM8750),runs/pa3q,0,voxnexus-mt,long-zh-en,memory,7,1626.96,449.57,169.018,169.784,200,"[0, 0]",6,0,False,"[4473600, 4473600]",528946,549872

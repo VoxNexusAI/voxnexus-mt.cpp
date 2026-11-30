@@ -1,0 +1,390 @@
+{
+ "runs/a05s": {
+  "plan": "voxnexus-mt",
+  "models": [
+   "voxnexus-mt"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "50d6c65383dd39566b267dc5e12db4556dbe28fb",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-30T17:57:24Z",
+    "identity": {
+     "ro.soc.model": "SM6225",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-A057G",
+     "ro.build.version.sdk": "35",
+     "ro.build.fingerprint": "samsung/a05seea/a05s:15/AP3A.240905.015.A2/A057GXXS8DYH1:user/release-keys",
+     "unit": "ad0e5d8a8e45",
+     "boot": "2f7f109c760c"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 506,
+      "max_freq_khz": 1900800
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 506,
+      "max_freq_khz": 1900800
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 506,
+      "max_freq_khz": 1900800
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 506,
+      "max_freq_khz": 1900800
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2400000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2400000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2400000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2400000
+     }
+    ],
+    "core": 4,
+    "core_last": 7,
+    "core_source": "devices.json: the kernel pauses idle Cortex-A73 cores (core control), so a single one cannot always be bound; the one thread is bound to the four Cortex-A73 cores CPU4-7, which share one frequency policy",
+    "core_hw_max_khz": 2400000,
+    "harness_commit": "50d6c65383dd39566b267dc5e12db4556dbe28fb",
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ]
+   }
+  ]
+ },
+ "runs/a34x": {
+  "plan": "voxnexus-mt",
+  "models": [
+   "voxnexus-mt"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "50d6c65383dd39566b267dc5e12db4556dbe28fb",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-30T18:02:46Z",
+    "identity": {
+     "ro.soc.model": "MT6877",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-A346N",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "samsung/a34xks/a34x:16/BP2A.250605.031.A3/A346NKSSAEYI8:user/release-keys",
+     "unit": "70240ec67d6b",
+     "boot": "f06dab14ab8e"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 266,
+      "max_freq_khz": 2000000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2600000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 2600000
+     }
+    ],
+    "core": 6,
+    "core_last": 6,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 2600000,
+    "harness_commit": "50d6c65383dd39566b267dc5e12db4556dbe28fb",
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ]
+   }
+  ]
+ },
+ "runs/frankel": {
+  "plan": "voxnexus-mt",
+  "models": [
+   "voxnexus-mt"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "50d6c65383dd39566b267dc5e12db4556dbe28fb",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-30T17:57:06Z",
+    "identity": {
+     "ro.soc.model": "Tensor G5",
+     "ro.product.manufacturer": "Google",
+     "ro.product.model": "Pixel 10",
+     "ro.build.version.sdk": "36",
+     "ro.build.fingerprint": "google/frankel/frankel:16/BD1A.250702.001/13724644:user/release-keys",
+     "unit": "16ae6e9962e8",
+     "boot": "fead59c99d39"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 207,
+      "max_freq_khz": 2246000
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 207,
+      "max_freq_khz": 2246000
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 824,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 825,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 825,
+      "max_freq_khz": 3052000
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 3782000
+     }
+    ],
+    "core": 7,
+    "core_last": 7,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 3782000,
+    "harness_commit": "50d6c65383dd39566b267dc5e12db4556dbe28fb",
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ]
+   }
+  ]
+ },
+ "runs/pa3q": {
+  "plan": "voxnexus-mt",
+  "models": [
+   "voxnexus-mt"
+  ],
+  "rounds": 6,
+  "warmups": 2,
+  "pause_s": 15,
+  "cool_wait_s": 180,
+  "cool_min_cap": 0.95,
+  "harness_commit": "50d6c65383dd39566b267dc5e12db4556dbe28fb",
+  "attempts": [
+   {
+    "attempt": 0,
+    "started_utc": "2026-11-30T17:57:15Z",
+    "identity": {
+     "ro.soc.model": "SM8750",
+     "ro.product.manufacturer": "samsung",
+     "ro.product.model": "SM-S938U1",
+     "ro.build.version.sdk": "35",
+     "ro.build.fingerprint": "samsung/pa3quew/pa3q:15/AP3A.240905.015.A2/S938U1UEU1AYB3_OYM1AYB3:user/release-keys",
+     "unit": "5368a0c3dca6",
+     "boot": "256233193071"
+    },
+    "cpus": [
+     {
+      "id": 0,
+      "online": true,
+      "capacity": 765,
+      "max_freq_khz": 3532800
+     },
+     {
+      "id": 1,
+      "online": true,
+      "capacity": 765,
+      "max_freq_khz": 3532800
+     },
+     {
+      "id": 2,
+      "online": true,
+      "capacity": 765,
+      "max_freq_khz": 3532800
+     },
+     {
+      "id": 3,
+      "online": true,
+      "capacity": 765,
+      "max_freq_khz": 3532800
+     },
+     {
+      "id": 4,
+      "online": true,
+      "capacity": 765,
+      "max_freq_khz": 3532800
+     },
+     {
+      "id": 5,
+      "online": true,
+      "capacity": 765,
+      "max_freq_khz": 3532800
+     },
+     {
+      "id": 6,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 4473600
+     },
+     {
+      "id": 7,
+      "online": true,
+      "capacity": 1024,
+      "max_freq_khz": 4473600
+     }
+    ],
+    "core": 6,
+    "core_last": 6,
+    "core_source": "largest cpu_capacity",
+    "core_hw_max_khz": 4473600,
+    "harness_commit": "50d6c65383dd39566b267dc5e12db4556dbe28fb",
+    "harness_clean": true,
+    "groups": [
+     "short-en-zh|speed",
+     "short-en-zh|memory",
+     "short-zh-en|speed",
+     "short-zh-en|memory",
+     "medium-en-zh|speed",
+     "medium-en-zh|memory",
+     "medium-zh-en|speed",
+     "medium-zh-en|memory",
+     "long-en-zh|speed",
+     "long-en-zh|memory",
+     "long-zh-en|speed",
+     "long-zh-en|memory"
+    ]
+   }
+  ]
+ }
+}

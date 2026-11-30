@@ -1,0 +1,98 @@
+[
+ {
+  "build": {
+   "harness_commit": "50d6c65383dd39566b267dc5e12db4556dbe28fb",
+   "harness_clean": true,
+   "android_ndk": "29.0.14206865",
+   "cmake_options": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DBUILD_SHARED_LIBS=ON",
+    "-DGGML_NATIVE=OFF",
+    "-DGGML_OPENMP=OFF",
+    "-DGGML_LLAMAFILE=OFF",
+    "-DGGML_BACKEND_DL=ON",
+    "-DGGML_CPU_ALL_VARIANTS=ON",
+    "-DGGML_CPU_REPACK=ON",
+    "-DGGML_CPU_KLEIDIAI=OFF",
+    "-DLLAMA_BUILD_TESTS=OFF",
+    "-DLLAMA_BUILD_EXAMPLES=OFF",
+    "-DLLAMA_BUILD_SERVER=OFF",
+    "-DLLAMA_OPENSSL=OFF",
+    "-DLLAMA_CURL=OFF"
+   ],
+   "trees": {
+    "voxnexus": "50d6c65383dd39566b267dc5e12db4556dbe28fb",
+    "stq1_0": "f8b355a9eab32a23df26ae61ff1aacf2bb44ca38",
+    "upstream": "af5c58347fdbc2cd19e65b278e81c8f528f8a175",
+    "sentencepiece": "31646a467d2051eb904e0b45de3a73e91fe1c1e3"
+   },
+   "stage": {
+    "ort": {
+     "libc++_shared.so": "0c52cfab2df0d957d8b346a2bdc5ae8d71feca2591924d77e1cd724d5bf74352",
+     "libonnxruntime.so": "3a602b463d434d20fbf69cd1b8bdfd2f86a2cb67d08de97aec8f62476fa4ab87",
+     "ort-runner": "ca372a6eabd901ce9d2d1e04ce9112420e9bd81d2e58f7fbdbf0f6d7898c26ae"
+    },
+    "stq1_0": {
+     "libc++_shared.so": "0c52cfab2df0d957d8b346a2bdc5ae8d71feca2591924d77e1cd724d5bf74352",
+     "libggml-base.so": "c4f121e3570e4a8eb4550cde5174e8f2f6ccb0c64399153baea821eb93beba6f",
+     "libggml-cpu-android_armv8.0_1.so": "8573081010d668dc25610f2a31ba0d00f069b555a508cae5414a73138670e33b",
+     "libggml-cpu-android_armv8.2_1.so": "4a0b6af6e9a42c4c82aaa10a10b8e2a776eb7cd986f388def679042dabd97cef",
+     "libggml-cpu-android_armv8.2_2.so": "1f126b293a7ae7fcb130f97584bc3307fcdb8b7ac39ecbcc7fcdf3c56169aa59",
+     "libggml-cpu-android_armv8.6_1.so": "70108a39571245e32f6a991011147fec1d2ff127048251dccf161f9d565cd8d2",
+     "libggml-cpu-android_armv9.0_1.so": "72fb24c131c262de3df3dc724bc331a09cd1e7e4ec5c9b7ca8b99da5af8c78e6",
+     "libggml-cpu-android_armv9.2_1.so": "5338980a6b607b10f11be57bf4b8f1d3e0c19c2dbd63e15dce3da1d225f1a43f",
+     "libggml-cpu-android_armv9.2_2.so": "be59c968feafcca6eb35335b921540f07d04e1de44eb750f42be6e1afe53e3cc",
+     "libggml.so": "cf8e99d1b2f8bf163f930d4dd209aedd5d4ebd89a781cfbe72b64efc71087e5c",
+     "libllama-bench-impl.so": "9b10193f17d6dea8aa26bd2a962c949e894a07abea8e82ad57a71964ce1314b8",
+     "libllama-common.so": "fde62d80d09d5b09cc40bdbba29f425f3b35628806924a402137ec8abfb19705",
+     "libllama.so": "a4c5d4b1a7f64b64628b44b5123d715d71579fa1af99cc61ebc62e7a581d97e7",
+     "llama-bench": "b41a0691578a5a18fa719064b27469dbfab6457852b01e24e73fa8125fbf70b6",
+     "llama-runner": "7f93e4137d4ddcd4e74602756152a6e31e9c0094975a05ecc3dce81bbf397104"
+    },
+    "upstream": {
+     "libc++_shared.so": "0c52cfab2df0d957d8b346a2bdc5ae8d71feca2591924d77e1cd724d5bf74352",
+     "libggml-base.so": "c97d21acb25c8cf6207f2ae1f8bf74024dc6d03fee4283b9819e866fa10640ad",
+     "libggml-cpu-android_armv8.0_1.so": "66a00721c9f0688fdf6a272a6af6ea43d5540d0c7643c7871ead3afa16f5f27a",
+     "libggml-cpu-android_armv8.2_1.so": "8e6d32692f7ab07288574f5f1165720445df9c23554ffc63cb95fea74549b353",
+     "libggml-cpu-android_armv8.2_2.so": "25fbc47c0e0c88bc05753209aa53dc5da9d26a31f3ffee4b1e1530dcef8713ae",
+     "libggml-cpu-android_armv8.6_1.so": "da141d901c1797f19ff41e66b21441cd84f6ed079b5d46cc27aabb3b7f8bf315",
+     "libggml-cpu-android_armv9.0_1.so": "3b69befc22017b2a6540e940a73c91ce7362aff21518fdd450ff8d13a86917c6",
+     "libggml-cpu-android_armv9.2_1.so": "936bb5e9f503d279e60c5942d7fb2b805d2282b3e150afc644fcc3598acb5eff",
+     "libggml-cpu-android_armv9.2_2.so": "aa4327ce0b9a6cdf5d06813eda5f4b6cda563007c520eea59edd3273479ce023",
+     "libggml.so": "2147ba014a30c0af40e88cc8946e93857c05951cecc62cb13db4d2d949588bab",
+     "libllama-bench-impl.so": "1d8bff21840d5d2525dac9a100f8691723eefd6b835bd94762d3e524fe46a432",
+     "libllama-common.so": "e60d12dfdba8ae19bd503de8a5e1d0ac22506a959b665ef4b4b8e090fe0c775a",
+     "libllama.so": "7d488dc37a479c558afb29c1225af112f84e75e9263d86d5d189b96f2ba1ee1e",
+     "llama-bench": "be28ed8bd6afc6d7e3a35f256dfa69de478671f99ccec398389b41f0b88ff64c",
+     "llama-runner": "c6fc0f6a8587b70ef941993e596236fa6ef6e37449e4e84a4e72c3b2b3c2cb5b"
+    },
+    "voxnexus": {
+     "libc++_shared.so": "0c52cfab2df0d957d8b346a2bdc5ae8d71feca2591924d77e1cd724d5bf74352",
+     "libggml-base.so": "b3ed51b6b7a00c157b57d175ebee46b8e24bb859862c53d3828a35bd768e35a0",
+     "libggml-cpu-android_armv8.0_1.so": "452757bb0739ea910748ebe3294d79a22edbb3c1c642fd4b13474a31f410971f",
+     "libggml-cpu-android_armv8.2_1.so": "55af8d4985bfb532f11a1bf87df8a5e83bb8b381255a583fcf1d6698c2e32a86",
+     "libggml-cpu-android_armv8.2_2.so": "e61f873c357a1216340f1ecf08a4f5c993e4ccbb7425eed5fef0f27735d4f7bb",
+     "libggml-cpu-android_armv8.6_1.so": "b327d754ee2494c56c8c05be8aaadf72d8bbc33539e3afaf6daff8fe91155371",
+     "libggml-cpu-android_armv9.0_1.so": "9c3ce7a53651e805b9d78eadbe0cf630f1d8921210c754acfc2ec3b73bf3c48e",
+     "libggml-cpu-android_armv9.2_1.so": "a5e6210d78836716b2d3f01e4a1bb935f19923afeeca14a10992ee1a9ce42c8c",
+     "libggml-cpu-android_armv9.2_2.so": "fc637f32f77d9bea3997ce727dd6ec538290e97c053420168f4ee8ef12e3f1aa",
+     "libggml.so": "4e80ea31a7ceed5ceae8d532b77b4f6d0d3a9bf51317a07b1c7495da4ccb434e",
+     "libllama-bench-impl.so": "ca7e3e7505d563babd56cdfa2c4e4593ead130fc4d57c9fd1785e2bb1cbb9ebe",
+     "libllama-common.so": "98af1e1dd8e69b4adf03d225600ad7294d7fcc965cbf648da33bcb091971db19",
+     "libllama.so": "1bf631faa663667e8d084ce699372b7cd309648cb608e6728480f9e8baaca0a0",
+     "libvoxnexus-mt.so": "46115340ae6636bb094f0c75b05f9a377c3702b599a92ade479e8110195bf7c5",
+     "llama-bench": "2b33cae70358d225a78be08eaefc466728c16b3f000faf8f8b08bd6f5e024225",
+     "llama-runner": "c99d4e3b859a5555226e670b351af9dd025fde064267701ca51bbaedc40b51c3",
+     "voxnexus-mt-bench": "e47982490b695f44fa027d8b8094ede6bb21e79444e6b837edef1208bed340e0",
+     "voxnexus-runner": "637732e75127531dbc4030eead897f4f2829bcbfb86d40e144b915c365696af1"
+    }
+   }
+  },
+  "sessions": [
+   "runs/a05s",
+   "runs/a34x",
+   "runs/frankel",
+   "runs/pa3q"
+  ]
+ }
+]

@@ -280,7 +280,7 @@ Measured on 2x Intel Xeon Platinum 8481C (Sapphire Rapids, AVX-512 and AMX), Lin
 
 The one-shot command of the quick start (process start, model load, one short translation, exit), unpinned with the default threads, takes 404 ms (median of 10; first port: 1380 ms, between 406 and 1435 ms). With one thread on one core it takes 506 ms (first port: 509 ms): the padded LM head costs about 60 ms of loading on one core, which a short sentence does not win back.
 
-Android phones (arm64 build above, one thread on the fastest cores, cloud devices): 6 requests (English <-> Chinese, short, medium and long), every request warmed up twice and then measured, medians of 6 rounds (5 on the A05s). Peak PSS is sampled every 20 ms in separate runs.
+Android phones (arm64 build above, one thread on the fastest cores, cloud devices; the published model file, measured with the [phone benchmark](mobile-bench/README.md), is in the [results of 2026-11-30](mobile-bench/results/2026-11-30/README.md)): 6 requests (English <-> Chinese, short, medium and long), every request warmed up twice and then measured, medians of 6 rounds (5 on the A05s). Peak PSS is sampled every 20 ms in separate runs.
 
 | phone | CPU (core used) | decode, first port -> this version | 6 requests, first port -> this version | peak PSS, first port -> this version |
 | --- | --- | --- | --- | --- |
