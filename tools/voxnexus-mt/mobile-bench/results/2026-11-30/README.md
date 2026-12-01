@@ -1,6 +1,6 @@
 # Results of 2026-11-30: voxnexus-mt with the published model file
 
-These are measurements of our engine alone, with the published Q4_0 file, on four Android phones: one CPU core, one thread, the 6 FLORES-200 inputs of [the benchmark](../../README.md). The phone table of the [top-level README](../../../../../README.md#performance) comes from these runs. There are no competitors in these runs; for the comparison with other translation models see [the results of 2026-11-26](../2026-11-26/README.md).
+These are measurements of our engine alone, with the published Q4_0 file, on four Android phones: one CPU core, one thread, the 6 FLORES-200 inputs of [the benchmark](../../README.md). There are no competitors in these runs. The table of the [top-level README](../../../../../README.md#performance), which is also on the model card, compares our engine with 12 other deployments on other phones, with a pre-release model file: see [the results of 2026-11-26](../2026-11-26/README.md#model-card-table).
 
 ## Setup
 
@@ -41,4 +41,4 @@ The generation rate is (output tokens - 1) / (wall time - time to first token), 
 
 - **Outputs.** The two short inputs and `medium-zh-en` give the same translation on all four phones. The other three differ between CPU variants, which round differently: 536 output tokens in all on the S25 Ultra and the A34 (same translations), 538 on the Pixel 10 and the A05s.
 - **Repeat.** A first round on other units of the S25 Ultra, the Pixel 10 and the A34, with a build of commit `51ca7e4d4` (same engine sources; the runners bound one core the same way), gave 187.9, 131.6 and 60.1 tok/s. The 6% between the two S25 Ultra units is in the range of the differences between cloud units of one phone model.
-- **Earlier table.** The phone table of the README before this run was measured on 2026-11-24 and 2026-11-25 with a pre-release model file and 6 other requests. Its generation rates are close to these; its times for 6 requests are not comparable.
+- **Engine versions.** The table "first port -> this version" of [tools/voxnexus-mt/README.md](../../../README.md#performance) was measured on 2026-11-24 and 2026-11-25 with a pre-release model file and 6 other requests. Its generation rates are close to these; its times for 6 requests are not comparable.

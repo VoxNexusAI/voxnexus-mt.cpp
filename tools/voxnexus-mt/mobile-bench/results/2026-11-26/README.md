@@ -78,6 +78,28 @@ Absolute values of our engine on one thread:
 
 NLLB-200-distilled-600M is the only model with a shorter time to first token than ours. Its encoder is smaller than our 12-layer encoder.
 
+## Model card table
+
+The table of the [top-level README](../../../../../README.md#performance), which is also on the model card, averages these cells over the 4 phones and the 6 inputs:
+
+| column | computed from |
+| --- | --- |
+| decode tok/s, first token ms, request ms, output tokens | `decode_tps`, `ttft_ms`, `wall_ms` and `output_tokens` of the speed cells with `used` = True (`cells.csv`), averaged |
+| relative throughput | `decode_tps` of the model / that of voxnexus-mt in the same session, phone and input, geometric mean over the 24 pairs |
+| mean peak PSS | the largest `pss_peak_kb` of the measured memory calls of each session (`runs.csv`, cells with `used` = True), averaged over the sessions |
+
+- **`decode_tps`.** The speed each runner measures for its decoder steps: steps / decode time. For our engine the decode time comes from the library API and includes sampling; for the other runners it is the decoder step alone (see "Both ratios" above).
+- **The 12 other rows** come from these files alone.
+- **Our row** also averages 12 sessions run on 2026-11-26 and 2026-11-27 on the same four phones, with the same model file and protocol, whose other rows are not published: 36 sessions and 216 cells in all. The 24 sessions here give:
+
+| | top-level README | these 24 sessions |
+| --- | ---: | ---: |
+| decode tok/s | 97.77 | 97.54 |
+| first token ms | 489.1 | 490.3 |
+| request ms | 1,570.7 | 1,572.5 |
+| output tokens | 88.6 | 88.6 |
+| mean peak PSS MiB | 515.4 | 515.7 |
+
 ## Thermal and frequency
 
 - **Gate.** Every measured and warm-up speed call waited for thermal status 0 and a frequency cap of at least 95% of the core's maximum. All 2592 measured speed calls started at 95.5% of the cap or more, and no wait reached the 180 s limit. The gates waited 2.8 h inside the processes and 1.8 h between them.

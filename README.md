@@ -83,16 +83,28 @@ Run translation quality benchmarks with [evaluation](evaluation/README.md).
 
 ## Performance
 
-The published Q4_0 file, one thread on one big core of each phone (on the A05s on its four identical Cortex-A73 cores), the 6 FLORES-200 inputs of the [phone benchmark](tools/voxnexus-mt/mobile-bench/README.md) (English <-> Chinese, short, medium and long, 536 to 538 output tokens in all), 2 warm-up and 6 measured calls per input:
+voxnexus-mt and 12 other translation deployments on four Android phones (Galaxy S24, Galaxy Z Flip4, Pixel 10, Galaxy A34), with one CPU thread for prefill and decoding, on the 6 English <-> Chinese FLORES-200 inputs of the [phone benchmark](tools/voxnexus-mt/mobile-bench/README.md). The values are means over the phones and the inputs; the same table is on the [model card](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF).
 
-| phone | decode | 6 requests | peak PSS |
-| --- | --- | --- | --- |
-| Galaxy S25 Ultra (Snapdragon 8 Elite) | 200 tok/s | 3915 ms | 517 MiB |
-| Pixel 10 (Tensor G5) | 131 tok/s | 5845 ms | 506 MiB |
-| Galaxy A34 (Dimensity 1080) | 60 tok/s | 13440 ms | 519 MiB |
-| Galaxy A05s (Snapdragon 680) | 12.2 tok/s | 88406 ms | 439 MiB |
+| model | format | file source | decode tok/s | relative throughput | first token ms | request ms | output tokens | mean peak PSS MiB |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| VoxNexus-MT-0.6B | Q4_0 | ours (GGUF) | 97.77 | 1.00x | 489.1 | 1,570.7 | 88.6 | 515.4 |
+| NLLB-200-Distilled-600M | ORT int4 | converted ONNX | 62.36 | 0.639x | 264.1 | 1,405.9 | 56.9 | 932.8 |
+| NLLB-200-1.3B | ORT int4 | converted ONNX | 32.20 | 0.332x | 754.6 | 3,251.4 | 65.2 | 1,527.7 |
+| PLaMo-3-Translate-0.8B | Q4_0 | official GGUF | 30.14 | 0.309x | 1,029.1 | 4,751.9 | 92.7 | 668.6 |
+| MiLMMT-46-1B-v1.0 | Q4_0 | converted GGUF | 25.84 | 0.264x | 1,072.1 | 4,731.5 | 79.6 | 807.4 |
+| Gemma-3-1B-IT QAT | Q4_0 | official GGUF | 13.11 | 0.138x | 1,163.0 | 8,012.6 | 80.7 | 1,065.2 |
+| Hy-MT2-1.8B | Q4_0 | converted GGUF | 13.06 | 0.135x | 2,202.4 | 9,017.8 | 75.6 | 1,163.5 |
+| Hy-MT2-1.8B | 1.25bit | official GGUF | 11.61 | 0.121x | 6,753.3 | 14,474.4 | 77.3 | 584.4 |
+| Index-Translate-2B | Q4_0 | converted GGUF | 11.14 | 0.116x | 2,454.5 | 10,542.1 | 79.0 | 1,302.9 |
+| Qwen3.5-2B | Q4_0 | converted GGUF | 10.99 | 0.115x | 2,451.8 | 11,143.7 | 83.1 | 1,304.5 |
+| PLaMo-3-Translate-2B | Q4_0 | official GGUF | 9.41 | 0.097x | 4,115.5 | 15,799.7 | 91.3 | 1,801.8 |
+| GemmaX2-28-2B-v0.2 | Q4_0 | converted GGUF | 8.48 | 0.086x | 2,811.5 | 14,687.6 | 84.4 | 1,753.2 |
+| Tower-Plus-2B | Q4_0 | converted GGUF | 8.33 | 0.085x | 3,152.5 | 14,738.1 | 80.1 | 1,753.3 |
 
-Decode is the generation rate, (output tokens - 1) / (wall time - time to first token), median over the inputs; 6 requests is the sum of the median wall times of the inputs; peak PSS is the largest over the inputs, measured in separate runs. Setup, per-input times and the data: [results of 2026-11-30](tools/voxnexus-mt/mobile-bench/results/2026-11-30/README.md).
+- **Columns.** Decode tok/s is the speed each runner measures for its decoder steps (`decode_tps`, steps / decode time); for voxnexus-mt the decode time comes from the library API and includes sampling, for the others it is the decoder step alone. Relative throughput is the decode speed over that of voxnexus-mt on the same phone, input and session, as the geometric mean over these pairs. First token and request are the times from the call to the first and to the last generated token. Output tokens are counted with each model's own tokenizer. Mean peak PSS is the largest PSS of each session, measured in separate runs, averaged over the sessions.
+- **Data.** Each cell (one phone, input and session) is the median of 6 measured calls after 2 warm-up calls, with a cool-down gate before every call. The cells of the 12 other deployments and 24 sessions of voxnexus-mt are in the [results of 2026-11-26](tools/voxnexus-mt/mobile-bench/results/2026-11-26/README.md#model-card-table), with the wall-time ratios per phone. The voxnexus-mt row also averages 12 later sessions on the same phones with the same model file and protocol, whose other rows are not published; the 24 published sessions alone give 97.54 tok/s, 490.3 ms, 1,572.5 ms, 88.6 tokens and 515.7 MiB.
+- **Phones.** The speed depends mostly on the phone: voxnexus-mt decodes at about 62 tok/s on the A34 and the Z Flip4 and about 133 tok/s on the Pixel 10 and the S24, so the means are not the speed of any one phone.
+- **Model file.** These runs used a pre-release Q4_0 file of the model, with the same tensor types and shapes as the published one. The published file was measured on its own on 2026-11-30, per phone: [results of 2026-11-30](tools/voxnexus-mt/mobile-bench/results/2026-11-30/README.md).
 
 Desktop and GPU numbers, the setup and the effect of each optimization are in [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md#performance).
 

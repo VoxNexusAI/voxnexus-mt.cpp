@@ -131,7 +131,7 @@ The runner checks that the runtime tokenizer gives the same ids. The official Ge
 
 Each cell is the median of the 6 measured calls. A competitor's ratio to our engine is the geometric mean over the 6 inputs of the per-input ratios within the same session.
 
-The runners also record their own model timings (`prefill_ms`, `decode_ms`), which are only diagnostic. For our engine `decode_ms` comes from the public API and includes sampling; for the other runners it does not.
+The runners also record their own model timings: `prefill_ms`, `decode_ms` and `decode_tps` (decoder steps / `decode_ms`). For our engine `decode_ms` comes from the public API and includes sampling; for the other runners it does not. The decode speed of the [top-level README](../../../README.md#performance) and of the model card is `decode_tps`, see [how that table is computed](results/2026-11-26/README.md#model-card-table).
 
 ## Reproduce
 
