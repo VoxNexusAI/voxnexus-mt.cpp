@@ -2,7 +2,7 @@
 
 On-device machine translation with the VoxNexus translation model `voxnexus-mt`, in C/C++, based on [llama.cpp](https://github.com/ggml-org/llama.cpp).
 
-- **Model**: `voxnexus-mt` 0.6B, an encoder-decoder model of the T5Gemma 2 architecture (12 encoder and 6 decoder layers, 33 languages and script variants, Q4_0 quantization-aware trained, 346 MiB). Weights on Hugging Face: [cybernexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF) (Q4_0 GGUF for this engine) and [cybernexusai/VoxNexus-MT-0.6B](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B) (BF16 checkpoint for Transformers).
+- **Model**: `voxnexus-mt` 0.6B, an encoder-decoder model of the T5Gemma 2 architecture (12 encoder and 6 decoder layers, 33 languages and script variants, Q4_0 quantization-aware trained, 346 MiB). Weights on Hugging Face: [voxnexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF) (Q4_0 GGUF for this engine) and [voxnexusai/VoxNexus-MT-0.6B](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B) (BF16 checkpoint for Transformers).
 - **Library**: `libvoxnexus-mt`, a small C API (load once, translate, stream, cancel), see [tools/voxnexus-mt/voxnexus-mt.h](tools/voxnexus-mt/voxnexus-mt.h).
 - **Tools**: `voxnexus-mt-cli` (translate text, files or stdin), `voxnexus-mt-bench` (latency and memory benchmark), `voxnexus-mt-simple` (minimal C example).
 - **Platforms**: Linux x86-64 and Android arm64-v8a are tested; one Android build selects the CPU code for the phone (NEON, dotprod, i8mm, SVE) at run time. GPU backends of llama.cpp (CUDA tested) can be used with `--n-gpu-layers -1`.
@@ -14,8 +14,8 @@ Status: version 0.1.1. Prebuilt packages for Linux x86-64 and Android arm64-v8a 
 
 | Hugging Face repository | files | use with |
 | --- | --- | --- |
-| [cybernexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF) | `VoxNexus-MT-0.6B-Q4_0.gguf` (Q4_0) | this engine: `voxnexus-mt-cli`, `libvoxnexus-mt`, `voxnexus-mt-bench`, the Android build |
-| [cybernexusai/VoxNexus-MT-0.6B](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B) | BF16 checkpoint (`model.safetensors`, config and tokenizer files) | Transformers, the quality [evaluation](evaluation/README.md) |
+| [voxnexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF) | `VoxNexus-MT-0.6B-Q4_0.gguf` (Q4_0) | this engine: `voxnexus-mt-cli`, `libvoxnexus-mt`, `voxnexus-mt-bench`, the Android build |
+| [voxnexusai/VoxNexus-MT-0.6B](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B) | BF16 checkpoint (`model.safetensors`, config and tokenizer files) | Transformers, the quality [evaluation](evaluation/README.md) |
 
 Both repositories are gated: sign in to Hugging Face and accept the license in the form on the model page (access is granted at once), then log in with `hf auth login`. How to download, pin and check the files: [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md#model-files). The weights are licensed under the VoxNexus MT Community License 1.0 and the Gemma Terms of Use, see [License](#license) and the model cards.
 
@@ -58,13 +58,13 @@ cmake --build build -j --target voxnexus-mt-cli
 
 # download the model (Hugging Face CLI: pip install -U huggingface_hub), after accepting the license on the model page
 hf auth login
-hf download cybernexusai/VoxNexus-MT-0.6B-GGUF VoxNexus-MT-0.6B-Q4_0.gguf --local-dir .
+hf download voxnexusai/VoxNexus-MT-0.6B-GGUF VoxNexus-MT-0.6B-Q4_0.gguf --local-dir .
 
 ./build/bin/voxnexus-mt-cli --model ./VoxNexus-MT-0.6B-Q4_0.gguf --source zh --target en --text "请问最近的地铁站在哪里？"
 # Where is the nearest subway station?
 ```
 
-Without the `hf` tool, download the file with an [access token](https://huggingface.co/settings/tokens): `curl -L -H "Authorization: Bearer $HF_TOKEN" -O https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF/resolve/main/VoxNexus-MT-0.6B-Q4_0.gguf`.
+Without the `hf` tool, download the file with an [access token](https://huggingface.co/settings/tokens): `curl -L -H "Authorization: Bearer $HF_TOKEN" -O https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF/resolve/main/VoxNexus-MT-0.6B-Q4_0.gguf`.
 
 To convert a Hugging Face checkpoint of this architecture instead of downloading a GGUF:
 
@@ -83,7 +83,7 @@ Run translation quality benchmarks with [evaluation](evaluation/README.md).
 
 ## Performance
 
-voxnexus-mt and 12 other translation deployments on four Android phones (Galaxy S24, Galaxy Z Flip4, Pixel 10, Galaxy A34), with one CPU thread for prefill and decoding, on the 6 English <-> Chinese FLORES-200 inputs of the [phone benchmark](tools/voxnexus-mt/mobile-bench/README.md). The values are means over the phones and the inputs; the same table is on the [model card](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF).
+voxnexus-mt and 12 other translation deployments on four Android phones (Galaxy S24, Galaxy Z Flip4, Pixel 10, Galaxy A34), with one CPU thread for prefill and decoding, on the 6 English <-> Chinese FLORES-200 inputs of the [phone benchmark](tools/voxnexus-mt/mobile-bench/README.md). The values are means over the phones and the inputs; the same table is on the [model card](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF).
 
 | model | format | file source | decode tok/s | relative throughput | first token ms | request ms | output tokens | mean peak PSS MiB |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |

@@ -7,10 +7,10 @@
    "runtime": "voxnexus",
    "runner": "voxnexus",
    "template": "voxnexus",
-   "license": "VoxNexus MT Community License 1.0 and Gemma Terms of Use, https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF",
+   "license": "VoxNexus MT Community License 1.0 and Gemma Terms of Use, https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF",
    "source": {
     "kind": "official",
-    "repo": "cybernexusai/VoxNexus-MT-0.6B-GGUF",
+    "repo": "voxnexusai/VoxNexus-MT-0.6B-GGUF",
     "revision": "9d18dba1b480e07c03661a55d801f630ba76b549",
     "file": "VoxNexus-MT-0.6B-Q4_0.gguf",
     "size": 362850848

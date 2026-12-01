@@ -1,6 +1,6 @@
 # Evaluate VoxNexus-MT-0.6B
 
-Use `evaluate.py` to download the published weights and benchmark data, generate translations, and score them. The [BF16 model](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B) runs with Transformers. The [Q4_0 GGUF model](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF) loads directly in `voxnexus-mt-cli`.
+Use `evaluate.py` to download the published weights and benchmark data, generate translations, and score them. The [BF16 model](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B) runs with Transformers. The [Q4_0 GGUF model](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF) loads directly in `voxnexus-mt-cli`.
 
 For other models and the shared language sets used in the technical report, see [Competitor evaluation](COMPETITORS.md).
 
@@ -18,7 +18,7 @@ python3 -m venv .venv-score
 
 To use a specific PyTorch build, such as CPU-only wheels, install it in each environment before installing the corresponding requirements. See the [PyTorch installation guide](https://pytorch.org/get-started/locally/). Generation and neural scoring use separate environments because their Transformers requirements differ. For a lexical-only run, the generation environment is sufficient.
 
-Both VoxNexus-MT repositories are gated: accept the license on the [BF16](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B) and [GGUF](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF) model pages and run `.venv-generate/bin/hf auth login` before the first run.
+Both VoxNexus-MT repositories are gated: accept the license on the [BF16](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B) and [GGUF](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF) model pages and run `.venv-generate/bin/hf auth login` before the first run.
 
 For neural scoring, request access to [COMETKiwi-XXL](https://huggingface.co/Unbabel/wmt23-cometkiwi-da-xxl) and [XCOMET-XXL](https://huggingface.co/Unbabel/XCOMET-XXL), then run `.venv-generate/bin/hf auth login` with the same account. Allow about 100 GB of disk space for scoring checkpoints. A CUDA GPU is recommended for neural scoring.
 

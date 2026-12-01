@@ -9,7 +9,7 @@ It provides:
 - `voxnexus-mt-simple`: a minimal C program that uses the library ([example/simple.c](example/simple.c))
 - `voxnexus-mt-bench`: a latency benchmark ([voxnexus-mt-bench.cpp](voxnexus-mt-bench.cpp))
 
-The model is not part of this repository. Download the Q4_0 GGUF of `voxnexus-mt` from Hugging Face, [cybernexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF) (see [Model files](#model-files)), or convert a checkpoint yourself (see [Models and conversion](#models-and-conversion)).
+The model is not part of this repository. Download the Q4_0 GGUF of `voxnexus-mt` from Hugging Face, [voxnexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF) (see [Model files](#model-files)), or convert a checkpoint yourself (see [Models and conversion](#models-and-conversion)).
 
 ## Quick start
 
@@ -24,7 +24,7 @@ cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j --target voxnexus-mt-cli voxnexus-mt-simple
 
 # download the model (Hugging Face CLI: pip install -U huggingface_hub)
-hf download cybernexusai/VoxNexus-MT-0.6B-GGUF VoxNexus-MT-0.6B-Q4_0.gguf --local-dir .
+hf download voxnexusai/VoxNexus-MT-0.6B-GGUF VoxNexus-MT-0.6B-Q4_0.gguf --local-dir .
 mv VoxNexus-MT-0.6B-Q4_0.gguf model.gguf
 
 ./build/bin/voxnexus-mt-cli --model ./model.gguf --source zh --target en --text "请问最近的地铁站在哪里？"
@@ -196,15 +196,15 @@ The weights of `voxnexus-mt` 0.6B are on Hugging Face:
 
 | repository | files | use with |
 | --- | --- | --- |
-| [cybernexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF) | `VoxNexus-MT-0.6B-Q4_0.gguf` (Q4_0) | this engine: `voxnexus-mt-cli`, `libvoxnexus-mt`, `voxnexus-mt-simple`, `voxnexus-mt-bench`, the Android build |
-| [cybernexusai/VoxNexus-MT-0.6B](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B) | BF16 checkpoint: `model.safetensors`, `config.json`, `generation_config.json`, `tokenizer.json`, `tokenizer_config.json`, `hf_textonly.py` | Transformers; the quality evaluation in [evaluation/](../../evaluation/README.md) |
+| [voxnexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF) | `VoxNexus-MT-0.6B-Q4_0.gguf` (Q4_0) | this engine: `voxnexus-mt-cli`, `libvoxnexus-mt`, `voxnexus-mt-simple`, `voxnexus-mt-bench`, the Android build |
+| [voxnexusai/VoxNexus-MT-0.6B](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B) | BF16 checkpoint: `model.safetensors`, `config.json`, `generation_config.json`, `tokenizer.json`, `tokenizer_config.json`, `hf_textonly.py` | Transformers; the quality evaluation in [evaluation/](../../evaluation/README.md) |
 
 Download the GGUF with the Hugging Face CLI (`pip install -U huggingface_hub`) or any HTTP client:
 
 ```sh
-hf download cybernexusai/VoxNexus-MT-0.6B-GGUF VoxNexus-MT-0.6B-Q4_0.gguf --local-dir .
+hf download voxnexusai/VoxNexus-MT-0.6B-GGUF VoxNexus-MT-0.6B-Q4_0.gguf --local-dir .
 # or
-curl -L -O https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF/resolve/main/VoxNexus-MT-0.6B-Q4_0.gguf
+curl -L -O https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF/resolve/main/VoxNexus-MT-0.6B-Q4_0.gguf
 ```
 
 - Pin a revision for a reproducible setup: `hf download ... --revision COMMIT`, or `resolve/COMMIT/` instead of `resolve/main/` in the URL. [evaluation/evaluate.py](../../evaluation/evaluate.py) pins the revision its results were produced with.

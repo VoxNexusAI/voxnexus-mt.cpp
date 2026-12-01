@@ -39,7 +39,7 @@ The model weights are not part of this repository. Their licenses are linked in 
 
 How the model files are made:
 
-- **Official files.** They are used where the vendor publishes a 4-bit GGUF, and for our engine ([cybernexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/cybernexusai/VoxNexus-MT-0.6B-GGUF)).
+- **Official files.** They are used where the vendor publishes a 4-bit GGUF, and for our engine ([voxnexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF)).
 - **Our own Q4_0.** Otherwise the Hugging Face checkpoint is converted with `convert_hf_to_gguf.py --outtype f16` and `llama-quantize Q4_0` of this repository. This is the default Q4_0 mix: the output or embedding matrix stays in Q6_K where llama.cpp chooses so. The summary lists the type per model.
 - **NLLB.** llama.cpp has no NLLB architecture, so NLLB is exported with optimum. Its weights become 4-bit with ONNX Runtime's `MatMulNBits` and `GatherBlockQuantized`: block 32, symmetric, int8 activations, the analogue of Q4_0 with Q8_0 activations.
 
