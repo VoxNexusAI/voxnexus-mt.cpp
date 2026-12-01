@@ -5,7 +5,7 @@ add_library(voxnexus-mt
             voxnexus-mt.h)
 
 set_target_properties(voxnexus-mt PROPERTIES
-    VERSION 0.1.0
+    VERSION 0.1.1
     SOVERSION 0
     MACHO_CURRENT_VERSION 0
     PUBLIC_HEADER ${CMAKE_CURRENT_SOURCE_DIR}/voxnexus-mt.h)
