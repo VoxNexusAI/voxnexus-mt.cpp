@@ -14,7 +14,6 @@ Contributions to this repository follow [CONTRIBUTING.md](CONTRIBUTING.md). In s
 
 - The contributor must understand the change fully and be able to explain any line to a reviewer without AI help.
 - AI use is disclosed in the pull request (follow the [pull request template](.github/pull_request_template.md)).
-- Every commit is signed off under the Developer Certificate of Origin (`git commit -s`). The sign-off is the contributor's own statement: do not add a `Signed-off-by:` line unless the contributor asks you to commit with sign-off.
 - General llama.cpp changes belong upstream, not here. Keep changes to upstream files small, because every such change makes the next upstream merge harder ([docs/upstream-sync.md](docs/upstream-sync.md)).
 
 Agents:
@@ -84,7 +83,7 @@ n_tokens = 0;
 
 ## Useful resources
 
-- [CONTRIBUTING.md](CONTRIBUTING.md) - scope, DCO, style and tests for this repository
+- [CONTRIBUTING.md](CONTRIBUTING.md) - scope, style and tests for this repository
 - [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md) - the voxnexus-mt library and tools
 - [docs/upstream-sync.md](docs/upstream-sync.md) - merging a new llama.cpp release
 - [docs/development/HOWTO-add-model.md](docs/development/HOWTO-add-model.md) - how model architectures are added
