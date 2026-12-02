@@ -11,7 +11,7 @@ These are measurements of our engine alone, with the published Q4_0 file, on fou
 | Galaxy A34 (SM-A346N) | MediaTek MT6877 | 16 | CPU6 (largest capacity) | 2.60 GHz | armv8.2 (dotprod) |
 | Galaxy A05s (SM-A057G) | Snapdragon 680 (SM6225) | 15 | CPU4-7 (`devices.json`) | 2.40 GHz | armv8.0 |
 
-- **Model.** `VoxNexus-MT-0.6B-Q4_0.gguf` of [voxnexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF) at revision `e5c0ab2c`, SHA-256 `8e5bb023...` (`models.json`).
+- **Model.** `VoxNexus-MT-0.6B-Q4_0.gguf` of [voxnexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF) at revision `9d18dba1`, SHA-256 `8e5bb023...` (`asset-sha256.json`). The file is identical to the one at the current revision `e5c0ab2c` (same SHA-256), which `models.json` pins; `9d18dba1` is from the repository history before the public release and no longer resolves on Hugging Face.
 - **Build and harness** (`build-info.json`, `sessions.json`). One build from a clean tree at commit `50d6c6538` for all four phones; `bench.py` ran at the same commit.
 - **Command.** `bench.py WORK --plan voxnexus-mt --serial SERIAL --out DIR` with the defaults: 2 warm-up and 6 measured calls per process, one process per input and mode, the cool-down gate before every speed call.
 - **Phones.** Cloud phones of Android Device Streaming, one session per phone, from 17:57 to 18:24 UTC. All 48 processes (4 phones x 6 inputs x 2 modes) were accepted on the first attempt, and no measured speed call ended with the frequency cap below 95% of the maximum.
