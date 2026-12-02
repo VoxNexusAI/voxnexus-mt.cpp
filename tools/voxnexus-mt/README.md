@@ -65,6 +65,8 @@ Copy the libraries of `build-android/bin` (the `libggml-cpu-android_*.so` varian
 
 With `GGML_BACKEND_DL=ON` (this Android build and the release packages) the CPU backend is not linked into the library: it is one of the `libggml-cpu-*.so` modules, chosen for the CPU when the first model is loaded. `voxnexus_mt_init()` looks for them next to the executable, in the current directory, next to `libvoxnexus-mt` and in the `bin/` directory beside the `lib/` directory of `libvoxnexus-mt` (the layout of `cmake --install` and of the release packages). In an Android app, put them with the other native libraries and let the installer extract them (`jniLibs { useLegacyPackaging = true }`), because they are opened from the file system; without extraction, call `ggml_backend_load_all_from_path()` with a directory that holds them before `voxnexus_mt_init()`.
 
+[VoxNexus MT for Android](https://github.com/VoxNexusAI/voxnexus-mt-android) is a complete app on top of this library: Gradle builds the engine from source with all CPU variants for arm64, and the app imports the model file with the system file picker.
+
 ## Languages
 
 The languages are read from the model: every `<src=xxx_Xxxx>` / `<tgt=xxx_Xxxx>` token pair of the vocabulary is one language. Use the short code, an alias or the model tag; case and `-`/`_` do not matter:

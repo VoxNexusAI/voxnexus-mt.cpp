@@ -7,6 +7,7 @@ On-device machine translation with the VoxNexus translation model `voxnexus-mt`,
 - **Tools**: `voxnexus-mt-cli` (translate text, files or stdin), `voxnexus-mt-bench` (latency and memory benchmark), `voxnexus-mt-simple` (minimal C example).
 - **Platforms**: Linux x86-64 and Android arm64-v8a are tested; one Android build selects the CPU code for the phone (NEON, dotprod, i8mm, SVE) at run time. GPU backends of llama.cpp (CUDA tested) can be used with `--n-gpu-layers -1`.
 - **Converter**: `convert_hf_to_gguf.py` converts `T5Gemma2ForConditionalGeneration` checkpoints to GGUF.
+- **Demos**: try the model in the browser on [Hugging Face Spaces](https://huggingface.co/spaces/voxnexusai/voxnexus-mt-0.6b-demo), or on your phone with [VoxNexus MT for Android](https://github.com/VoxNexusAI/voxnexus-mt-android), an offline translation app built on this engine (APK on its [releases](https://github.com/VoxNexusAI/voxnexus-mt-android/releases) page).
 
 Status: version 0.1.1. Prebuilt packages for Linux x86-64 and Android arm64-v8a are attached to the [releases](../../releases) of this repository, see [Prebuilt packages](#prebuilt-packages).
 
