@@ -32,9 +32,9 @@ FLORES_URL = 'https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz'
 FLORES_SHA = 'b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6'
 WMT_REVISION = 'fd7405c06494bc66a57b25f55d217a72f96e60dc'
 BF16_REPO = 'voxnexusai/VoxNexus-MT-0.6B'
-BF16_REVISION = 'ef87e51470ed5e6cebf7def1ff665edac83dbab9'
+BF16_REVISION = 'b21235ee6b27a93ae94f784be74620a8200aa9c3'
 GGUF_REPO = 'voxnexusai/VoxNexus-MT-0.6B-GGUF'
-GGUF_REVISION = '9d18dba1b480e07c03661a55d801f630ba76b549'
+GGUF_REVISION = 'e5c0ab2c6e19fe5964a72e528474d7a5d388b95d'
 GGUF_NAME = 'VoxNexus-MT-0.6B-Q4_0.gguf'
 HF_FILES = ['config.json', 'generation_config.json', 'hf_textonly.py', 'tokenizer.json',
             'tokenizer_config.json', 'model.safetensors']

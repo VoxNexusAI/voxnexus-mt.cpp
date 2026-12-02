@@ -11,7 +11,7 @@
    "source": {
     "kind": "official",
     "repo": "voxnexusai/VoxNexus-MT-0.6B-GGUF",
-    "revision": "9d18dba1b480e07c03661a55d801f630ba76b549",
+    "revision": "e5c0ab2c6e19fe5964a72e528474d7a5d388b95d",
     "file": "VoxNexus-MT-0.6B-Q4_0.gguf",
     "size": 362850848
    },
