@@ -264,7 +264,7 @@ taskset -c 0-15 ./build/bin/voxnexus-mt-bench -m ./model.gguf -i tools/voxnexus-
 
 `--cold` drops the model file from the page cache before loading (Linux), `-o out.jsonl` writes every translation for comparisons.
 
-Measured on 2x Intel Xeon Platinum 8481C (Sapphire Rapids, AVX-512 and AMX), Linux 6.12, GCC 14.2, Release build, CPU runs pinned to one physical core (`taskset -c 0`, one thread) or to 16 physical cores of one socket (`taskset -c 0-15`), and on an NVIDIA H100 80GB (CUDA 13.2). Model: `voxnexus-mt` 0.6B (12 encoder and 6 decoder layers, 128219 tokens), Q4_0, 378 MB. Greedy decoding, the 37 requests of `bench/samples.tsv`. Every request runs once to warm up and then 5 times; the table shows medians of the 5 warm runs over 2 interleaved rounds. The model file is in the page cache.
+Measured on 2x Intel Xeon Platinum 8481C (Sapphire Rapids, AVX-512 and AMX), Linux 6.12, GCC 14.2, Release build, CPU runs pinned to one physical core (`taskset -c 0`, one thread) or to 16 physical cores of one socket (`taskset -c 0-15`), and on an NVIDIA H100 80GB (CUDA 13.2). Model: `voxnexus-mt` 0.6B (12 encoder and 6 decoder layers, 128219 tokens), Q4_0, 346 MiB. Greedy decoding, the 37 requests of `bench/samples.tsv`. Every request runs once to warm up and then 5 times; the table shows medians of the 5 warm runs over 2 interleaved rounds. The model file is in the page cache.
 
 | build | threads (decode/encoder) | warm total, 37 requests | median request | median time to first token | prefill | decode | model load | peak RSS |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
