@@ -1,5 +1,5 @@
 {
-  "report": "v8.27",
+  "report": "VoxNexus-MT-0.6B",
   "metrics": [
     "spBLEU",
     "chrF++",

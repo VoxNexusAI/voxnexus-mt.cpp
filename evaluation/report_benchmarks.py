@@ -136,7 +136,7 @@ def main():
         print(f"{row['model']}{suffix} Table {row['table']} {row['coverage']} {row['panel']} differs from the report",
               row['recomputed'], row['scores'])
     print(f"Checked {len(selected)} models, {len(rows)} panels and {len(rows) * len(report['metrics'])} metric cells "
-          f"against report {report['report']}. Panels with differences: {len(differences)}.")
+          f"against the {report['report']} technical report. Panels with differences: {len(differences)}.")
     if differences:
         raise SystemExit(1)
 
