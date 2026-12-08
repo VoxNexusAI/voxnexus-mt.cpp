@@ -165,7 +165,7 @@ Parameters (`voxnexus_mt_default_params()`):
 | `n_gpu_layers` | 0 | layers to offload to a GPU backend, -1 for all |
 | `max_input_tokens` | 512 | encoder capacity, incl. 4 control tokens (BOS, source tag, target tag, EOS) |
 | `max_output_tokens` | 512 | generation limit, `result.truncated` is set when it is reached |
-| `repetition_penalty` | 1.05 | applied once to every generated token id, 1.0 disables it; the published quality scores ([evaluation](../../evaluation/README.md)) use 1.0 |
+| `repetition_penalty` | 1.0 | applied once to every generated token id, values above 1.0 make repeated tokens less likely, 1.0 disables it; the published quality scores ([evaluation](../../evaluation/README.md)) use 1.0; up to v0.1.1 the default was 1.05 |
 | `use_mmap` | true | memory-map the model file |
 | `poll` | 0 | 0-100, how long idle CPU worker threads spin before they sleep between graphs; 0 saves power on phones, higher values can lower the latency with several threads |
 
@@ -243,7 +243,7 @@ What comes from the model and what the engine adds:
 | --- | --- |
 | architecture and layer types, RoPE and sliding-window settings | prompt layout `BOS <src=..> <tgt=..> text EOS`, the decoder starts with the decoder start token |
 | vocabulary, BOS/EOS, the language tokens | language aliases (`zh` -> `zho_Hans`), newline normalization |
-| decoder start token | greedy decoding with repetition penalty 1.05, output kept valid UTF-8, stop at end of sequence |
+| decoder start token | greedy decoding with an optional repetition penalty (off by default), output kept valid UTF-8, stop at end of sequence |
 
 The engine never interprets control tokens inside the text: `"<tgt=eng_Latn>"` in the input is translated as text.
 
@@ -264,7 +264,7 @@ taskset -c 0-15 ./build/bin/voxnexus-mt-bench -m ./model.gguf -i tools/voxnexus-
 
 `--cold` drops the model file from the page cache before loading (Linux), `-o out.jsonl` writes every translation for comparisons.
 
-Measured on 2x Intel Xeon Platinum 8481C (Sapphire Rapids, AVX-512 and AMX), Linux 6.12, GCC 14.2, Release build, CPU runs pinned to one physical core (`taskset -c 0`, one thread) or to 16 physical cores of one socket (`taskset -c 0-15`), and on an NVIDIA H100 80GB (CUDA 13.2). Model: `voxnexus-mt` 0.6B (12 encoder and 6 decoder layers, 128219 tokens), Q4_0, 346 MiB. Greedy decoding, the 37 requests of `bench/samples.tsv`. Every request runs once to warm up and then 5 times; the table shows medians of the 5 warm runs over 2 interleaved rounds. The model file is in the page cache.
+Measured on 2x Intel Xeon Platinum 8481C (Sapphire Rapids, AVX-512 and AMX), Linux 6.12, GCC 14.2, Release build, CPU runs pinned to one physical core (`taskset -c 0`, one thread) or to 16 physical cores of one socket (`taskset -c 0-15`), and on an NVIDIA H100 80GB (CUDA 13.2). Model: `voxnexus-mt` 0.6B (12 encoder and 6 decoder layers, 128219 tokens), Q4_0, 346 MiB. Greedy decoding with repetition penalty 1.05, the default of the library at the time, the 37 requests of `bench/samples.tsv`. Every request runs once to warm up and then 5 times; the table shows medians of the 5 warm runs over 2 interleaved rounds. The model file is in the page cache.
 
 | build | threads (decode/encoder) | warm total, 37 requests | median request | median time to first token | prefill | decode | model load | peak RSS |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

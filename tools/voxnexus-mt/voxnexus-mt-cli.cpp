@@ -31,7 +31,7 @@ static void print_usage(const char * prog) {
         "  -ngl, --n-gpu-layers N          layers to offload to the GPU, -1 for all (default: 0)\n"
         "        --max-input-tokens N      encoder capacity (default: 512)\n"
         "        --max-output-tokens N     generation limit (default: 512)\n"
-        "        --repetition-penalty F    1.0 disables it (default: 1.05)\n"
+        "        --repetition-penalty F    > 1.0 discourages repeats (default: 1.0, off)\n"
         "        --output-nul              terminate each translation with a NUL byte\n"
         "        --stats                   print token counts and timings to stderr\n"
         "  -v,   --verbose                 print the llama.cpp log\n"

@@ -597,7 +597,7 @@ struct voxnexus_mt_params voxnexus_mt_default_params(void) {
     p.n_gpu_layers       = 0;
     p.max_input_tokens   = k_default_max_tokens;
     p.max_output_tokens  = k_default_max_tokens;
-    p.repetition_penalty = 1.05f;
+    p.repetition_penalty = 1.0f;
     p.poll               = 0;
     p.use_mmap           = true;
     return p;

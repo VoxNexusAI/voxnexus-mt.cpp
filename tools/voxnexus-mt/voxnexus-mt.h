@@ -63,7 +63,7 @@ struct voxnexus_mt_params {
     int32_t n_gpu_layers;       // layers to offload to a GPU backend, 0: CPU only, -1: all
     int32_t max_input_tokens;   // encoder capacity incl. 4 control tokens, default 512
     int32_t max_output_tokens;  // generation limit, default 512
-    float   repetition_penalty; // applied once to every generated token id, 1.0: off, default 1.05
+    float   repetition_penalty; // applied once to every generated token id, 1.0: off (default)
     bool    use_mmap;           // memory-map the model file, default true
     int32_t poll;               // 0-100: how long idle CPU worker threads spin before they sleep, default 0 (sleep, saves power)
 };
