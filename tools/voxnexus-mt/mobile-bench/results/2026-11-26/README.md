@@ -80,7 +80,7 @@ NLLB-200-distilled-600M is the only model with a shorter time to first token tha
 
 ## Model card table
 
-The table of the [top-level README](../../../../../README.md#performance), which is also on the model card, averages these cells over the 4 phones and the 6 inputs:
+The table of the [top-level README](../../../../../README.md#performance), of which the model card shows an extended version, averages these cells over the 4 phones and the 6 inputs:
 
 | column | computed from |
 | --- | --- |

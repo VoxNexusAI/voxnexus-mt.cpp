@@ -1,6 +1,6 @@
 # Results of 2026-11-30: voxnexus-mt with the published model file
 
-These are measurements of our engine alone, with the published Q4_0 file, on four Android phones: one CPU core, one thread, the 6 FLORES-200 inputs of [the benchmark](../../README.md). There are no competitors in these runs. The table of the [top-level README](../../../../../README.md#performance), which is also on the model card, compares our engine with 12 other deployments on other phones, with a pre-release model file: see [the results of 2026-11-26](../2026-11-26/README.md#model-card-table).
+These are measurements of our engine alone, with the published Q4_0 file, on four Android phones: one CPU core, one thread, the 6 FLORES-200 inputs of [the benchmark](../../README.md). There are no competitors in these runs. The table of the [top-level README](../../../../../README.md#performance), of which the model card shows an extended version, compares our engine with 12 other deployments on other phones, with a pre-release model file: see [the results of 2026-11-26](../2026-11-26/README.md#model-card-table).
 
 ## Setup
 

@@ -84,7 +84,7 @@ Run translation quality benchmarks with [evaluation](evaluation/README.md).
 
 ## Performance
 
-voxnexus-mt and 12 other translation deployments on four Android phones (Galaxy S24, Galaxy Z Flip4, Pixel 10, Galaxy A34), with one CPU thread for prefill and decoding, on the 6 English <-> Chinese FLORES-200 inputs of the [phone benchmark](tools/voxnexus-mt/mobile-bench/README.md). The values are means over the phones and the inputs; the same table is on the [model card](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF).
+voxnexus-mt and 12 other translation deployments on four Android phones (Galaxy S24, Galaxy Z Flip4, Pixel 10, Galaxy A34), with one CPU thread for prefill and decoding, on the 6 English <-> Chinese FLORES-200 inputs of the [phone benchmark](tools/voxnexus-mt/mobile-bench/README.md). The values are means over the phones and the inputs; an extended version of this comparison is on the [model card](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF).
 
 | model | format | file source | decode tok/s | relative throughput | first token ms | request ms | output tokens | mean peak PSS MiB |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
