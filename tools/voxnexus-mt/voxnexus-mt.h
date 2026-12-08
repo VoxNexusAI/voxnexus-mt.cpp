@@ -16,7 +16,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define VOXNEXUS_MT_VERSION "0.1.1"
+#define VOXNEXUS_MT_VERSION "0.1.2"
 
 #ifdef VOXNEXUS_MT_SHARED
 #    if defined(_WIN32) && !defined(__MINGW32__)

@@ -84,7 +84,7 @@ The runner checks that the runtime tokenizer gives the same ids. The official Ge
 
 - one CPU core (the one with the largest `cpu_capacity`, or the override in [devices.json](devices.json)), 1 thread for both prompt processing and decoding. On the Galaxy A05s the kernel pauses idle big cores (core control), so that a single one cannot always be bound: there the thread is bound to the cluster of its four identical Cortex-A73 cores, which share one frequency policy, and may move between them
 - idle threads sleep (`poll` 0)
-- greedy decoding with the model's own repetition penalty; for our engine the default of the library, 1.05 up to v0.1.1 (the results of 2026-11-26 and 2026-11-30) and 1.0 since
+- greedy decoding with the model's own repetition penalty; for our engine the default of the library, 1.05 up to v0.1.1 (the results of 2026-11-26 and 2026-11-30) and 1.0 since v0.1.2
 - at most 512 output tokens
 - 180 s per request
 

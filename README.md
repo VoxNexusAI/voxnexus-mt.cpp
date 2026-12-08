@@ -9,7 +9,7 @@ On-device machine translation with the VoxNexus translation model `voxnexus-mt`,
 - **Converter**: `convert_hf_to_gguf.py` converts `T5Gemma2ForConditionalGeneration` checkpoints to GGUF.
 - **Demos**: try the model in the browser on [Hugging Face Spaces](https://huggingface.co/spaces/voxnexusai/voxnexus-mt-0.6b-demo), or on your phone with [VoxNexus MT for Android](https://github.com/VoxNexusAI/voxnexus-mt-android), an offline translation app built on this engine (APK on its [releases](https://github.com/VoxNexusAI/voxnexus-mt-android/releases) page).
 
-Status: version 0.1.1. Prebuilt packages for Linux x86-64 and Android arm64-v8a are attached to the [releases](../../releases) of this repository, see [Prebuilt packages](#prebuilt-packages).
+Status: version 0.1.2. Prebuilt packages for Linux x86-64 and Android arm64-v8a are attached to the [releases](../../releases) of this repository, see [Prebuilt packages](#prebuilt-packages).
 
 ## Model
 
@@ -34,15 +34,15 @@ Linux:
 ```sh
 sudo apt install libgomp1   # the OpenMP runtime, if it is not installed yet (Debian, Ubuntu)
 sha256sum -c SHA256SUMS --ignore-missing
-tar xzf voxnexus-mt-v0.1.1-linux-x64.tar.gz
-./voxnexus-mt-v0.1.1-linux-x64/bin/voxnexus-mt-cli --model ./VoxNexus-MT-0.6B-Q4_0.gguf --source zh --target en --text "请问最近的地铁站在哪里？"
+tar xzf voxnexus-mt-v0.1.2-linux-x64.tar.gz
+./voxnexus-mt-v0.1.2-linux-x64/bin/voxnexus-mt-cli --model ./VoxNexus-MT-0.6B-Q4_0.gguf --source zh --target en --text "请问最近的地铁站在哪里？"
 ```
 
 Android (from a computer with `adb`; the tools find their libraries through `LD_LIBRARY_PATH`):
 
 ```sh
-tar xzf voxnexus-mt-v0.1.1-android-arm64-v8a.tar.gz
-adb push voxnexus-mt-v0.1.1-android-arm64-v8a /data/local/tmp/voxnexus-mt
+tar xzf voxnexus-mt-v0.1.2-android-arm64-v8a.tar.gz
+adb push voxnexus-mt-v0.1.2-android-arm64-v8a /data/local/tmp/voxnexus-mt
 adb push VoxNexus-MT-0.6B-Q4_0.gguf /data/local/tmp/voxnexus-mt/
 adb shell 'cd /data/local/tmp/voxnexus-mt && LD_LIBRARY_PATH=lib ./bin/voxnexus-mt-cli -m VoxNexus-MT-0.6B-Q4_0.gguf -s en -t zh --text "Where is the nearest subway station?"'
 ```
@@ -105,7 +105,7 @@ voxnexus-mt and 12 other translation deployments on four Android phones (Galaxy 
 - **Columns.** Decode tok/s is the speed each runner measures for its decoder steps (`decode_tps`, steps / decode time); for voxnexus-mt the decode time comes from the library API and includes sampling, for the others it is the decoder step alone. Relative throughput is the decode speed over that of voxnexus-mt on the same phone, input and session, as the geometric mean over these pairs. First token and request are the times from the call to the first and to the last generated token. Output tokens are counted with each model's own tokenizer. Mean peak PSS is the largest PSS of each session, measured in separate runs, averaged over the sessions.
 - **Data.** Each cell (one phone, input and session) is the median of 6 measured calls after 2 warm-up calls, with a cool-down gate before every call. The cells of the 12 other deployments and 24 sessions of voxnexus-mt are in the [results of 2026-11-26](tools/voxnexus-mt/mobile-bench/results/2026-11-26/README.md#model-card-table), with the wall-time ratios per phone. The voxnexus-mt row also averages 12 later sessions on the same phones with the same model file and protocol, whose other rows are not published; the 24 published sessions alone give 97.54 tok/s, 490.3 ms, 1,572.5 ms, 88.6 tokens and 515.7 MiB.
 - **Phones.** The speed depends mostly on the phone: voxnexus-mt decodes at about 62 tok/s on the A34 and the Z Flip4 and about 133 tok/s on the Pixel 10 and the S24, so the means are not the speed of any one phone.
-- **Decoding.** Greedy, with each model's own repetition penalty; voxnexus-mt ran with 1.05, the default of the library up to v0.1.1 (1.0 since).
+- **Decoding.** Greedy, with each model's own repetition penalty; voxnexus-mt ran with 1.05, the default of the library up to v0.1.1 (1.0 since v0.1.2).
 - **Model file.** These runs used a pre-release Q4_0 file of the model, with the same tensor types and shapes as the published one. The published file was measured on its own on 2026-11-30, per phone: [results of 2026-11-30](tools/voxnexus-mt/mobile-bench/results/2026-11-30/README.md).
 
 Desktop and GPU numbers, the setup and the effect of each optimization are in [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md#performance).
