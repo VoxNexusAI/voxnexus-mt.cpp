@@ -139,6 +139,31 @@ jobs:
             -DLLAMA_OPENSSL=OFF
           cmake --build build --config Release -j $(nproc)
 
+  # 32-bit Arm: the engine, its tools and tests only, some llama.cpp tools do not build without warnings for 32 bits
+  android-armeabi-v7a:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build
+        run: |
+          export ANDROID_NDK="${ANDROID_NDK_LATEST_HOME:?no NDK on the runner}"
+          grep Pkg.Revision "$ANDROID_NDK/source.properties"
+          cmake -B build \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=armeabi-v7a \
+            -DANDROID_PLATFORM=android-28 \
+            -DANDROID_STL=c++_shared \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_SHARED_LIBS=ON \
+            -DGGML_NATIVE=OFF \
+            -DGGML_OPENMP=OFF \
+            -DGGML_LLAMAFILE=OFF \
+            -DLLAMA_OPENSSL=OFF
+          cmake --build build --config Release -j $(nproc) --target voxnexus-mt-cli voxnexus-mt-bench test-voxnexus-mt test-q4_0-repack
+
   python:
     runs-on: ubuntu-latest
 

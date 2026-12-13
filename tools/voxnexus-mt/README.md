@@ -63,6 +63,19 @@ cmake --build build-android -j --target voxnexus-mt-cli \
 
 Copy the libraries of `build-android/bin` (the `libggml-cpu-android_*.so` variants next to the executable) and `libc++_shared.so` of the NDK to the device, and run with `LD_LIBRARY_PATH` set to that directory.
 
+32-bit Android (armeabi-v7a) has one CPU backend, linked into the library, and no run-time variants. It needs NEON and VFPv4 (Cortex-A7, Cortex-A53 and later):
+
+```sh
+cmake -B build-android-v7 -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK/build/cmake/android.toolchain.cmake" \
+    -DANDROID_ABI=armeabi-v7a -DANDROID_PLATFORM=android-28 -DANDROID_STL=c++_shared \
+    -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_LLAMAFILE=OFF -DLLAMA_OPENSSL=OFF \
+    -DBUILD_SHARED_LIBS=ON -DLLAMA_BUILD_SERVER=OFF -DLLAMA_BUILD_EXAMPLES=OFF
+cmake --build build-android-v7 -j --target voxnexus-mt-cli
+```
+
+Without DotProd (this 32-bit build and the ARMv8.0 variant of the arm64 build) the Q4_0 weights use the same repacked layout as with DotProd, with NEON kernels that give the same results bit for bit.
+
 With `GGML_BACKEND_DL=ON` (this Android build and the release packages) the CPU backend is not linked into the library: it is one of the `libggml-cpu-*.so` modules, chosen for the CPU when the first model is loaded. `voxnexus_mt_init()` looks for them next to the executable, in the current directory, next to `libvoxnexus-mt` and in the `bin/` directory beside the `lib/` directory of `libvoxnexus-mt` (the layout of `cmake --install` and of the release packages). In an Android app, put them with the other native libraries and let the installer extract them (`jniLibs { useLegacyPackaging = true }`), because they are opened from the file system; without extraction, call `ggml_backend_load_all_from_path()` with a directory that holds them before `voxnexus_mt_init()`.
 
 [VoxNexus MT for Android](https://github.com/VoxNexusAI/voxnexus-mt-android) is a complete app on top of this library: Gradle builds the engine from source with all CPU variants for arm64, and the app imports the model file with the system file picker.

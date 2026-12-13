@@ -45,4 +45,11 @@ if (LLAMA_BUILD_TESTS)
     # the model tests run when VOXNEXUS_MT_TEST_MODEL points to a compatible GGUF
     add_test(NAME test-voxnexus-mt COMMAND test-voxnexus-mt ${PROJECT_SOURCE_DIR}/models/ggml-vocab-llama-bpe.gguf)
     set_property(TEST test-voxnexus-mt PROPERTY LABELS main)
+
+    add_executable(test-q4_0-repack tests/test-q4_0-repack.cpp)
+    target_link_libraries(test-q4_0-repack PRIVATE ggml)
+    target_compile_features(test-q4_0-repack PRIVATE cxx_std_17)
+
+    add_test(NAME test-q4_0-repack COMMAND test-q4_0-repack)
+    set_property(TEST test-q4_0-repack PROPERTY LABELS main)
 endif()
