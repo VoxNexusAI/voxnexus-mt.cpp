@@ -250,6 +250,81 @@ void ggml_gemv_q4_0_4x4_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const vo
 #if ! ((defined(_MSC_VER)) && ! defined(__clang__)) && defined(__aarch64__) && defined(__ARM_NEON) && defined(__ARM_FEATURE_DOTPROD)
     const block_q4_0x4 * b_ptr = (const block_q4_0x4 *) vx;
 
+    // the input is the same for every row: its scales as float (4 times) and its bytes are laid out once, 48 bytes per block
+    // 4 blocks per pass: their dot products do not depend on each other, the float additions keep the order of the blocks
+    const int nb_max = 256;
+    if (nb <= nb_max) {
+        struct { float d[4]; int8_t qs[QK8_0]; } in[nb_max];
+        for (int b = 0; b < nb; b++) {
+            const block_q8_0 * a = (const block_q8_0 *) vy + b;
+            vst1q_f32(in[b].d, vcvt_f32_f16(vld1_dup_f16((const __fp16 *) &a->d)));
+            memcpy(in[b].qs, a->qs, QK8_0);
+        }
+
+        const int8x16_t m4 = vdupq_n_s8((int8_t) 0xf0);
+
+        for (int c = 0; c < nc; c += ncols_interleaved) {
+            float32x4_t acc = vdupq_n_f32(0);
+            int b = 0;
+
+#define GGML_Q4_0_4X4_DOT(r, i)                                                         \
+            {                                                                           \
+                const int8x16_t b0 = vld1q_s8((const int8_t *) b_ptr[i].qs);            \
+                const int8x16_t b1 = vld1q_s8((const int8_t *) b_ptr[i].qs + 16);       \
+                const int8x16_t b2 = vld1q_s8((const int8_t *) b_ptr[i].qs + 32);       \
+                const int8x16_t b3 = vld1q_s8((const int8_t *) b_ptr[i].qs + 48);       \
+                const int8x16_t a0 = vld1q_s8(in[b + (i)].qs);                          \
+                const int8x16_t a1 = vld1q_s8(in[b + (i)].qs + qk/2);                   \
+                r = vdotq_laneq_s32(r, vshlq_n_s8(b0, 4), a0, 0);                       \
+                r = vdotq_laneq_s32(r, vshlq_n_s8(b1, 4), a0, 1);                       \
+                r = vdotq_laneq_s32(r, vshlq_n_s8(b2, 4), a0, 2);                       \
+                r = vdotq_laneq_s32(r, vshlq_n_s8(b3, 4), a0, 3);                       \
+                r = vdotq_laneq_s32(r, vandq_s8(b0, m4), a1, 0);                        \
+                r = vdotq_laneq_s32(r, vandq_s8(b1, m4), a1, 1);                        \
+                r = vdotq_laneq_s32(r, vandq_s8(b2, m4), a1, 2);                        \
+                r = vdotq_laneq_s32(r, vandq_s8(b3, m4), a1, 3);                        \
+            }
+#define GGML_Q4_0_4X4_SCALE(i) vmulq_f32(vld1q_f32(in[b + (i)].d), vcvt_f32_f16(vld1_f16((const __fp16 *) b_ptr[i].d)))
+
+            for (; b + 4 <= nb; b += 4) {
+                int32x4_t r0 = vdupq_n_s32(0);
+                int32x4_t r1 = vdupq_n_s32(0);
+                int32x4_t r2 = vdupq_n_s32(0);
+                int32x4_t r3 = vdupq_n_s32(0);
+
+                GGML_Q4_0_4X4_DOT(r0, 0)
+                GGML_Q4_0_4X4_DOT(r1, 1)
+                GGML_Q4_0_4X4_DOT(r2, 2)
+                GGML_Q4_0_4X4_DOT(r3, 3)
+
+                const float32x4_t s0 = GGML_Q4_0_4X4_SCALE(0);
+                const float32x4_t s1 = GGML_Q4_0_4X4_SCALE(1);
+                const float32x4_t s2 = GGML_Q4_0_4X4_SCALE(2);
+                const float32x4_t s3 = GGML_Q4_0_4X4_SCALE(3);
+
+                acc = vfmaq_f32(acc, vcvtq_n_f32_s32(r0, 4), s0);
+                acc = vfmaq_f32(acc, vcvtq_n_f32_s32(r1, 4), s1);
+                acc = vfmaq_f32(acc, vcvtq_n_f32_s32(r2, 4), s2);
+                acc = vfmaq_f32(acc, vcvtq_n_f32_s32(r3, 4), s3);
+
+                b_ptr += 4;
+            }
+            for (; b < nb; b++) {
+                int32x4_t r0 = vdupq_n_s32(0);
+                GGML_Q4_0_4X4_DOT(r0, 0)
+                acc = vfmaq_f32(acc, vcvtq_n_f32_s32(r0, 4), GGML_Q4_0_4X4_SCALE(0));
+                b_ptr++;
+            }
+
+#undef GGML_Q4_0_4X4_DOT
+#undef GGML_Q4_0_4X4_SCALE
+
+            vst1q_f32(s, acc);
+            s += ncols_interleaved;
+        }
+        return;
+    }
+
     for (int c = 0; c < nc; c += ncols_interleaved) {
         const block_q8_0 * a_ptr = (const block_q8_0 *) vy;
         float32x4_t acc = vdupq_n_f32(0);
