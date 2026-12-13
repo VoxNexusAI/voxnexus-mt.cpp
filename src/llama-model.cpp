@@ -2378,6 +2378,20 @@ void llama_model_base::load_tensors_output_pad() {
     // the padding rows are zero, their logits are dropped by the graph
     std::vector<uint8_t> data(ggml_nbytes(t), 0);
     ggml_backend_tensor_get(output, data.data(), 0, ggml_nbytes(output));
+
+    // the copy read every page of a mapped output; with tied weights it is also the token embedding, whose lookups need few rows
+    // drop the pages, they are read back on demand (locked pages cannot be dropped)
+    const bool use_mlock = this->params.load_mode == LLAMA_LOAD_MODE_MLOCK || this->params.load_mode == LLAMA_LOAD_MODE_MMAP_MLOCK;
+    if (!use_mlock) {
+        const uint8_t * first = (const uint8_t *) output->data;
+        for (auto & mapping : pimpl->mappings) {
+            const uint8_t * addr = (const uint8_t *) mapping->addr();
+            if (first >= addr && first + ggml_nbytes(output) <= addr + mapping->size()) {
+                mapping->release(first - addr, first - addr + ggml_nbytes(output));
+            }
+        }
+    }
+
     ggml_backend_tensor_set(t, data.data(), 0, data.size());
 
     LLAMA_LOG_INFO("%s: output padded from %lld to %lld rows in %s (%.2f MiB)\n", __func__,
