@@ -252,6 +252,9 @@ function(ggml_add_cpu_backend_variant_impl tag_name)
                     endif()
                     list(APPEND ARCH_FLAGS "-march=${ARM_MCPU}${ARCH_TAGS}")
                     ggml_add_cpu_backend_features(${GGML_CPU_NAME} arm ${ARCH_DEFINITIONS})
+                elseif (CMAKE_SYSTEM_PROCESSOR MATCHES "^armv7")
+                    # 32-bit Arm: FMA and half-float conversions need VFPv4 (Cortex-A7 and later), the NEON default has neither
+                    list(APPEND ARCH_FLAGS -mfpu=neon-vfpv4)
                 endif()
             endif()
 

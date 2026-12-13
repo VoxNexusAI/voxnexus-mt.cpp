@@ -4992,6 +4992,12 @@ static const ggml::cpu::tensor_traits * ggml_repack_get_optimal_repack_type(cons
                 return &q4_0_4x4_q8_0;
             }
         }
+#if defined(__ARM_NEON) && defined(__ARM_FEATURE_FMA) && !defined(__ARM_FEATURE_DOTPROD) && !defined(_MSC_VER)
+        // without DotProd the 4x4 kernels use widening multiplies (arch/arm/repack-neon.h)
+        if (cur->ne[1] % 4 == 0) {
+            return &q4_0_4x4_q8_0;
+        }
+#endif
         if (ggml_cpu_has_vxe()) {
             if (cur->ne[1] % 4 == 0) {
                 return &q4_0_4x4_q8_0;
