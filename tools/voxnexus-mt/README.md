@@ -74,7 +74,7 @@ cmake -B build-android-v7 -DCMAKE_BUILD_TYPE=Release \
 cmake --build build-android-v7 -j --target voxnexus-mt-cli
 ```
 
-Without DotProd (this 32-bit build and the ARMv8.0 variant of the arm64 build) the Q4_0 weights use the same repacked layout as with DotProd, with NEON kernels that give the same results bit for bit.
+Without DotProd (this 32-bit build and the ARMv8.0 variant of the arm64 build) the Q4_0 weights use the same repacked layout as with DotProd, with NEON kernels that give the same results bit for bit. The 32-bit build checks at run time whether the CPU has the SDOT instruction (Cortex-A55 and later cores also run 32-bit code) and then uses kernels written with it; they give the same results too.
 
 With `GGML_BACKEND_DL=ON` (this Android build and the release packages) the CPU backend is not linked into the library: it is one of the `libggml-cpu-*.so` modules, chosen for the CPU when the first model is loaded. `voxnexus_mt_init()` looks for them next to the executable, in the current directory, next to `libvoxnexus-mt` and in the `bin/` directory beside the `lib/` directory of `libvoxnexus-mt` (the layout of `cmake --install` and of the release packages). In an Android app, put them with the other native libraries and let the installer extract them (`jniLibs { useLegacyPackaging = true }`), because they are opened from the file system; without extraction, call `ggml_backend_load_all_from_path()` with a directory that holds them before `voxnexus_mt_init()`.
 
