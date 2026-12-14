@@ -108,8 +108,22 @@ voxnexus-mt and 12 other translation deployments on four Android phones (Galaxy 
 - **Phones.** The speed depends mostly on the phone: voxnexus-mt decodes at about 62 tok/s on the A34 and the Z Flip4 and about 133 tok/s on the Pixel 10 and the S24, so the means are not the speed of any one phone.
 - **Decoding.** Greedy, with each model's own repetition penalty; voxnexus-mt ran with 1.05, the default of the library up to v0.1.1 (1.0 since v0.1.2).
 - **Model file.** These runs used a pre-release Q4_0 file of the model, with the same tensor types and shapes as the published one. The published file was measured on its own on 2026-11-30, per phone: [results of 2026-11-30](tools/voxnexus-mt/mobile-bench/results/2026-11-30/README.md).
+- **Version.** The table was measured before v0.1.3. On 2026-12-14 the build of the table and v0.1.3 ran in the same sessions on these four phones, with the same model file and protocol: the mean peak PSS went from 515.7 to 442.2 MiB (436 - 447 MiB per phone), the decode speed from 98.9 to 99.9 tok/s (only the A34 changes, 61.6 to 64.9 tok/s) and the request time from 1,554 to 1,542 ms; the time to the first token is the same.
 
 Desktop and GPU numbers, the setup and the effect of each optimization are in [tools/voxnexus-mt/README.md](tools/voxnexus-mt/README.md#performance).
+
+### Entry-level phones
+
+v0.1.3 is faster on phones without the i8mm instructions and runs on 32-bit Android. The table has voxnexus-mt alone, with the build of the table above and with v0.1.3, with one CPU thread on one core and the same 6 inputs, model file and decoding settings as above; each phone ran both builds in the same sessions on 2026-12-14. The values are means over the 6 inputs, the peak PSS is the largest of the 6.
+
+| phone | build | decode tok/s | first token s | request s | peak PSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| moto g05 (Helio G81, Cortex-A75, 4 GB, arm64-v8a) | build of the table above | 22.5 | 2.76 | 6.78 | 516 |
+| | v0.1.3 | 29.2 | 2.72 | 5.84 | 445 |
+| TECNO POP 7 (Unisoc SC9863A, Cortex-A55, 2 GB, armeabi-v7a) | the same code built for 32-bit | 2.2 | 42.9 | 84.7 | 409 |
+| | v0.1.3 | 11.0 | 5.24 | 13.8 | 419 |
+
+On the POP 7 a short sentence (23 input tokens) takes 3.2 s and a paragraph of about 190 input tokens 30 s. The sessions of this section and of the version note above are not part of the published results.
 
 ## Relationship to llama.cpp
 
