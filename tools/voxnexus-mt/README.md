@@ -326,9 +326,10 @@ Tested:
 - Linux x86-64 (kernel 6.12), GCC 14.2, CMake 3.31: CPU backend with the native instruction set (AVX-512, AMX) and with `-DGGML_NATIVE=OFF` (AVX2); CUDA 13.2 backend on NVIDIA H100 (`-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=90`)
 - the build from a clean source tree with the commands of the quick start, the CLI, `voxnexus-mt-simple`, a separate C program against the build tree and against `cmake --install`
 - Android arm64-v8a, NDK r29 (Clang), CPU backend with run-time CPU variants: Galaxy S25 Ultra (Android 15), Pixel 10 (Android 16), Galaxy A34 (Android 16), Galaxy A05s (Android 15); `test-voxnexus-mt`, the CLI and the benchmark ran on all four
+- Android armeabi-v7a (32-bit), NDK r29 (Clang), one CPU backend: TECNO POP 7 (Unisoc SC9863A, Cortex-A55, 2 GB of memory, Android 12); `test-voxnexus-mt`, `test-q4_0-repack` and the CLI
 - one model: the 0.6B T5Gemma 2 architecture in Q4_0
 
-Not tested: macOS (Metal), Windows (MSVC), ARM64 Linux, iOS, 32-bit Arm (armeabi-v7a), Vulkan and the other GPU backends, 32-bit x86 and big-endian targets, Clang on x86, other quantizations (F16, BF16, Q8_0, K-quants) and other sizes of the architecture.
+Not tested: macOS (Metal), Windows (MSVC), ARM64 Linux, iOS, 32-bit Arm CPUs without the SDOT instruction (Cortex-A7, Cortex-A53), Vulkan and the other GPU backends, 32-bit x86 and big-endian targets, Clang on x86, other quantizations (F16, BF16, Q8_0, K-quants) and other sizes of the architecture.
 
 ## Implementation
 

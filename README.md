@@ -5,11 +5,11 @@ On-device machine translation with the VoxNexus translation model `voxnexus-mt`,
 - **Model**: `voxnexus-mt` 0.6B, an encoder-decoder model of the T5Gemma 2 architecture (12 encoder and 6 decoder layers, 33 languages and script variants, Q4_0 quantization-aware trained, 346 MiB). Weights on Hugging Face: [voxnexusai/VoxNexus-MT-0.6B-GGUF](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B-GGUF) (Q4_0 GGUF for this engine) and [voxnexusai/VoxNexus-MT-0.6B](https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B) (BF16 checkpoint for Transformers).
 - **Library**: `libvoxnexus-mt`, a small C API (load once, translate, stream, cancel), see [tools/voxnexus-mt/voxnexus-mt.h](tools/voxnexus-mt/voxnexus-mt.h).
 - **Tools**: `voxnexus-mt-cli` (translate text, files or stdin), `voxnexus-mt-bench` (latency and memory benchmark), `voxnexus-mt-simple` (minimal C example).
-- **Platforms**: Linux x86-64 and Android arm64-v8a are tested; one Android build selects the CPU code for the phone (NEON, dotprod, i8mm, SVE) at run time. 32-bit Android (armeabi-v7a) builds from source. GPU backends of llama.cpp (CUDA tested) can be used with `--n-gpu-layers -1`.
+- **Platforms**: Linux x86-64, Android arm64-v8a and 32-bit Android (armeabi-v7a) are tested; one arm64 Android build selects the CPU code for the phone (NEON, dotprod, i8mm, SVE) at run time, the 32-bit build needs NEON and VFPv4 and uses the SDOT instruction when the CPU has it. GPU backends of llama.cpp (CUDA tested) can be used with `--n-gpu-layers -1`.
 - **Converter**: `convert_hf_to_gguf.py` converts `T5Gemma2ForConditionalGeneration` checkpoints to GGUF.
 - **Demos**: try the model in the browser on [Hugging Face Spaces](https://huggingface.co/spaces/voxnexusai/voxnexus-mt-0.6b-demo), or on your phone with [VoxNexus MT for Android](https://github.com/VoxNexusAI/voxnexus-mt-android), an offline translation app built on this engine (APK on its [releases](https://github.com/VoxNexusAI/voxnexus-mt-android/releases) page).
 
-Status: version 0.1.2. Prebuilt packages for Linux x86-64 and Android arm64-v8a are attached to the [releases](../../releases) of this repository, see [Prebuilt packages](#prebuilt-packages).
+Status: version 0.1.3. Prebuilt packages for Linux x86-64, Android arm64-v8a and Android armeabi-v7a are attached to the [releases](../../releases) of this repository, see [Prebuilt packages](#prebuilt-packages).
 
 ## Model
 
@@ -22,27 +22,28 @@ Both repositories are gated: sign in to Hugging Face and accept the license in t
 
 ## Prebuilt packages
 
-Each release on the [Releases](../../releases) page of this repository has two packages and a `SHA256SUMS` file. The model is not included, download it as described in [Model](#model).
+Each release on the [Releases](../../releases) page of this repository has three packages and a `SHA256SUMS` file. The model is not included, download it as described in [Model](#model).
 
 | package | runs on | contents |
 | --- | --- | --- |
 | `voxnexus-mt-<version>-linux-x64.tar.gz` | Linux x86-64 with glibc 2.34 or newer (Ubuntu 22.04 or newer) and the OpenMP runtime `libgomp.so.1` | `bin/voxnexus-mt-cli`, `bin/llama-quantize`, the CPU backend modules `bin/libggml-cpu-*.so` (one per x86-64 CPU generation, chosen at run time), `lib/libvoxnexus-mt.so` with the llama.cpp libraries, the headers in `include/` (`voxnexus-mt.h`) |
 | `voxnexus-mt-<version>-android-arm64-v8a.tar.gz` | Android 9 (API 28) or newer, arm64-v8a | the same for Android, plus `lib/libc++_shared.so`; the CPU backend modules cover ARMv8.0 to ARMv9.2 (NEON, dotprod, i8mm, SVE) |
+| `voxnexus-mt-<version>-android-armeabi-v7a.tar.gz` | Android 9 (API 28) or newer, armeabi-v7a (32-bit) with NEON and VFPv4 (Cortex-A7, Cortex-A53 and later) | the same tools, libraries and headers, plus `lib/libc++_shared.so`; one CPU backend, `lib/libggml-cpu.so`, and no modules in `bin/` |
 
 Linux:
 
 ```sh
 sudo apt install libgomp1   # the OpenMP runtime, if it is not installed yet (Debian, Ubuntu)
 sha256sum -c SHA256SUMS --ignore-missing
-tar xzf voxnexus-mt-v0.1.2-linux-x64.tar.gz
-./voxnexus-mt-v0.1.2-linux-x64/bin/voxnexus-mt-cli --model ./VoxNexus-MT-0.6B-Q4_0.gguf --source zh --target en --text "请问最近的地铁站在哪里？"
+tar xzf voxnexus-mt-v0.1.3-linux-x64.tar.gz
+./voxnexus-mt-v0.1.3-linux-x64/bin/voxnexus-mt-cli --model ./VoxNexus-MT-0.6B-Q4_0.gguf --source zh --target en --text "请问最近的地铁站在哪里？"
 ```
 
-Android (from a computer with `adb`; the tools find their libraries through `LD_LIBRARY_PATH`):
+Android (from a computer with `adb`; the tools find their libraries through `LD_LIBRARY_PATH`). `adb shell getprop ro.product.cpu.abi` prints the ABI of the phone; on a 32-bit phone use the `android-armeabi-v7a` package in the same way:
 
 ```sh
-tar xzf voxnexus-mt-v0.1.2-android-arm64-v8a.tar.gz
-adb push voxnexus-mt-v0.1.2-android-arm64-v8a /data/local/tmp/voxnexus-mt
+tar xzf voxnexus-mt-v0.1.3-android-arm64-v8a.tar.gz
+adb push voxnexus-mt-v0.1.3-android-arm64-v8a /data/local/tmp/voxnexus-mt
 adb push VoxNexus-MT-0.6B-Q4_0.gguf /data/local/tmp/voxnexus-mt/
 adb shell 'cd /data/local/tmp/voxnexus-mt && LD_LIBRARY_PATH=lib ./bin/voxnexus-mt-cli -m VoxNexus-MT-0.6B-Q4_0.gguf -s en -t zh --text "Where is the nearest subway station?"'
 ```
