@@ -19,6 +19,23 @@
 #include "../../repack.h"
 #include "repack-neon.h"
 
+#if defined(__APPLE__) && defined(__aarch64__) && defined(GGML_Q4_0_4X4_NEON)
+#include <TargetConditionals.h>
+#if TARGET_OS_IOS && !TARGET_OS_SIMULATOR && !TARGET_OS_MACCATALYST
+#include <sys/sysctl.h>
+#define GGML_Q4_0_4X4_IOS_SDOT
+
+static bool ggml_ios_has_dotprod() {
+    static const bool supported = [] {
+        int value = 0;
+        size_t size = sizeof(value);
+        return sysctlbyname("hw.optional.arm.FEAT_DotProd", &value, &size, nullptr, 0) == 0 && value != 0;
+    }();
+    return supported;
+}
+#endif
+#endif
+
 #if defined(__GNUC__)
 #pragma GCC diagnostic ignored "-Woverlength-strings"
 #endif
@@ -228,7 +245,11 @@ void ggml_quantize_mat_q8_0_4x8(const float * GGML_RESTRICT x, void * GGML_RESTR
 #endif
 }
 
+#if defined(GGML_Q4_0_4X4_IOS_SDOT)
+static __attribute__((target("dotprod"))) void ggml_gemv_q4_0_4x4_q8_0_sdot(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc) {
+#else
 void ggml_gemv_q4_0_4x4_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc) {
+#endif
     const int qk = QK8_0;
     const int nb = n / qk;
     const int ncols_interleaved = 4;
@@ -247,7 +268,7 @@ void ggml_gemv_q4_0_4x4_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const vo
     UNUSED(ncols_interleaved);
     UNUSED(blocklen);
 
-#if ! ((defined(_MSC_VER)) && ! defined(__clang__)) && defined(__aarch64__) && defined(__ARM_NEON) && defined(__ARM_FEATURE_DOTPROD)
+#if defined(GGML_Q4_0_4X4_IOS_SDOT) || (! ((defined(_MSC_VER)) && ! defined(__clang__)) && defined(__aarch64__) && defined(__ARM_NEON) && defined(__ARM_FEATURE_DOTPROD))
     const block_q4_0x4 * b_ptr = (const block_q4_0x4 *) vx;
 
     // the input is the same for every row: its scales as float (4 times) and its bytes are laid out once, 48 bytes per block
@@ -363,9 +384,19 @@ void ggml_gemv_q4_0_4x4_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const vo
 #elif defined(GGML_Q4_0_4X4_NEON)
     ggml_gemv_q4_0_4x4_q8_0_neon(n, s, vx, vy, nc);
     return;
-#endif // #if ! ((defined(_MSC_VER)) && ! defined(__clang__)) && defined(__aarch64__) && defined(__ARM_NEON) && defined(__ARM_FEATURE_DOTPROD)
+#endif
     ggml_gemv_q4_0_4x4_q8_0_generic(n, s, bs, vx, vy, nr, nc);
 }
+
+#if defined(GGML_Q4_0_4X4_IOS_SDOT)
+void ggml_gemv_q4_0_4x4_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc) {
+    if (ggml_ios_has_dotprod()) {
+        ggml_gemv_q4_0_4x4_q8_0_sdot(n, s, bs, vx, vy, nr, nc);
+    } else {
+        ggml_gemv_q4_0_4x4_q8_0_neon(n, s, vx, vy, nc);
+    }
+}
+#endif
 
 void ggml_gemv_q4_0_4x8_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc) {
     const int qk = QK8_0;
@@ -2165,7 +2196,11 @@ void ggml_gemv_q1_0_4x8_q8_0(int                        n,
     ggml_gemv_q1_0_4x8_q8_0_generic(n, s, bs, vx, vy, nr, nc);
 }
 
+#if defined(GGML_Q4_0_4X4_IOS_SDOT)
+static __attribute__((target("dotprod"))) void ggml_gemm_q4_0_4x4_q8_0_sdot(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc) {
+#else
 void ggml_gemm_q4_0_4x4_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc) {
+#endif
     const int qk = QK8_0;
     const int nb = n / qk;
     const int ncols_interleaved = 4;
@@ -2185,7 +2220,7 @@ void ggml_gemm_q4_0_4x4_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const vo
     UNUSED(ncols_interleaved);
     UNUSED(blocklen);
 
-#if ! ((defined(_MSC_VER)) && ! defined(__clang__)) && defined(__aarch64__) && defined(__ARM_NEON) && defined(__ARM_FEATURE_DOTPROD)
+#if defined(GGML_Q4_0_4X4_IOS_SDOT) || (! ((defined(_MSC_VER)) && ! defined(__clang__)) && defined(__aarch64__) && defined(__ARM_NEON) && defined(__ARM_FEATURE_DOTPROD))
     const void * b_ptr = vx;
     const void * a_ptr = vy;
     float * res_ptr = s;
@@ -2645,9 +2680,19 @@ void ggml_gemm_q4_0_4x4_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const vo
 #elif defined(GGML_Q4_0_4X4_NEON)
     ggml_gemm_q4_0_4x4_q8_0_neon(n, s, bs, vx, vy, nr, nc);
     return;
-#endif // #if ! ((defined(_MSC_VER)) && ! defined(__clang__)) && defined(__aarch64__) && defined(__ARM_NEON)
+#endif
     ggml_gemm_q4_0_4x4_q8_0_generic(n, s, bs, vx, vy, nr, nc);
 }
+
+#if defined(GGML_Q4_0_4X4_IOS_SDOT)
+void ggml_gemm_q4_0_4x4_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc) {
+    if (ggml_ios_has_dotprod()) {
+        ggml_gemm_q4_0_4x4_q8_0_sdot(n, s, bs, vx, vy, nr, nc);
+    } else {
+        ggml_gemm_q4_0_4x4_q8_0_neon(n, s, bs, vx, vy, nr, nc);
+    }
+}
+#endif
 
 void ggml_gemm_q4_0_4x8_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc) {
     const int qk = QK8_0;

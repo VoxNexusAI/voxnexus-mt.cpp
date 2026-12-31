@@ -47,6 +47,8 @@ Exit status: `0` success, `1` translation or model error, `2` invalid command li
 
 The default build uses the CPU and the instruction set of the build machine (`GGML_NATIVE=ON`). GPU backends are enabled with the usual llama.cpp options (e.g. `-DGGML_CUDA=ON`, see [docs/build.md](../../docs/build.md)) and selected at run time with `--n-gpu-layers -1`.
 
+On iOS devices, a generic arm64 build (`GGML_NATIVE=OFF`, `GGML_CPU_REPACK=ON`, no `GGML_CPU_ARM_ARCH` override) checks for DotProd at run time. The Q4_0 4x4 matrix and vector kernels use SDOT when supported and fall back to NEON if the feature is absent or the check fails. Both paths use the same GGUF and repacked weights.
+
 Android (arm64-v8a, NDK r29): one build runs on all phones, the CPU code for the instruction set of the phone (NEON, dotprod, i8mm, SVE) is chosen at run time:
 
 ```sh
@@ -327,9 +329,10 @@ Tested:
 - the build from a clean source tree with the commands of the quick start, the CLI, `voxnexus-mt-simple`, a separate C program against the build tree and against `cmake --install`
 - Android arm64-v8a, NDK r29 (Clang), CPU backend with run-time CPU variants: Galaxy S25 Ultra (Android 15), Pixel 10 (Android 16), Galaxy A34 (Android 16), Galaxy A05s (Android 15); `test-voxnexus-mt`, the CLI and the benchmark ran on all four
 - Android armeabi-v7a (32-bit), NDK r29 (Clang), one CPU backend: TECNO POP 7 (Unisoc SC9863A, Cortex-A55, 2 GB of memory, Android 12); `test-voxnexus-mt`, `test-q4_0-repack` and the CLI
+- iOS arm64 (generic build with run-time DotProd dispatch), Apple Clang: iPhone 16 (A18, iOS 26.7.2); `test-q4_0-repack` and the translation library
 - one model: the 0.6B T5Gemma 2 architecture in Q4_0
 
-Not tested: macOS (Metal), Windows (MSVC), ARM64 Linux, iOS, 32-bit Arm CPUs without the SDOT instruction (Cortex-A7, Cortex-A53), Vulkan and the other GPU backends, 32-bit x86 and big-endian targets, Clang on x86, other quantizations (F16, BF16, Q8_0, K-quants) and other sizes of the architecture.
+Not tested: macOS (Metal), Windows (MSVC), ARM64 Linux, iOS devices without DotProd (A12 and earlier), 32-bit Arm CPUs without the SDOT instruction (Cortex-A7, Cortex-A53), Vulkan and the other GPU backends, 32-bit x86 and big-endian targets, Clang on x86, other quantizations (F16, BF16, Q8_0, K-quants) and other sizes of the architecture.
 
 ## Implementation
 
