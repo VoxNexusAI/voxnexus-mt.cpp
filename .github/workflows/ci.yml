@@ -90,6 +90,46 @@ jobs:
           # ref: https://github.com/ggml-org/llama.cpp/pull/19802#issuecomment-4013704023
           ctest --test-dir build -L main -E "test-llama-context|test-speculative-rejection-sampling" --output-on-failure --timeout 900
 
+  ios-arm64:
+    runs-on: macos-latest
+
+    steps:
+      - name: Clone
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build
+        run: |
+          cmake -B build \
+            -DCMAKE_SYSTEM_NAME=iOS \
+            -DCMAKE_OSX_SYSROOT=iphoneos \
+            -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=16.0 \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_SHARED_LIBS=OFF \
+            -DLLAMA_FATAL_WARNINGS=ON \
+            -DGGML_NATIVE=OFF \
+            -DGGML_METAL=OFF \
+            -DGGML_BLAS=OFF \
+            -DGGML_OPENMP=OFF \
+            -DLLAMA_OPENSSL=OFF \
+            -DLLAMA_BUILD_TESTS=OFF \
+            -DLLAMA_BUILD_SERVER=OFF \
+            -DLLAMA_BUILD_APP=OFF \
+            -DLLAMA_BUILD_EXAMPLES=OFF \
+            -DLLAMA_TOOLS_INSTALL=OFF
+          cmake --build build --config Release -j $(sysctl -n hw.logicalcpu) \
+            --target voxnexus-mt
+
+      - name: Verify SDOT dispatch isolation
+        run: |
+          obj="build/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/arm/repack.cpp.o"
+          sdot_syms=$(xcrun objdump -d "$obj" | awk '/^[0-9a-f]+ <.*>:/{fn=$0} /\tsdot\t/{print fn}' | sort -u)
+          echo "$sdot_syms"
+          echo "$sdot_syms" | grep -q "ggml_gemv_q4_0_4x4_q8_0_sdot"
+          echo "$sdot_syms" | grep -q "ggml_gemm_q4_0_4x4_q8_0_sdot"
+          bad=$(echo "$sdot_syms" | grep -vE "ggml_gem[vm]_q4_0_4x4_q8_0_sdot" || true)
+          test -z "$bad"
+
   windows-msvc:
     runs-on: windows-latest
 
